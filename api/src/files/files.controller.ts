@@ -50,6 +50,16 @@ export class FilesController {
     return this.files.complete(userId, id);
   }
 
+  /** Start indexing a previously uploaded document. */
+  @Post('files/:id/index')
+  @HttpCode(202)
+  index(
+    @CurrentUserId() userId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.files.index(userId, id);
+  }
+
   /** Request an S3 GET URL. */
   @Get('files/:id/download-url')
   @Header('Cache-Control', 'no-store')

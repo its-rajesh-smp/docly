@@ -4,7 +4,7 @@ Run `docker compose up -d --build` from the repository root, then `pnpm install`
 
 Vite proxies /api to the API_PORT configured at the repository root (default 8080). For deployment, proxy /api to NestJS with that prefix stripped, or set VITE_API_URL to a reachable API origin with appropriate CORS. Keep AWS credentials on the server.
 
-The Redux session uses per-tab sessionStorage. Signing out clears the token and TanStack Query cache. Chat is inactive.
+The Redux session uses per-tab sessionStorage. Signing out clears the token and TanStack Query cache. Chat displays one question at a time. New completed uploads are automatically indexed with Gemini. For older files, click Index for chat. Wait until all confirmed files in the folder show Ready.
 
 ## Uploads
 

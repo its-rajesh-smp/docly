@@ -2,12 +2,21 @@
 import { ItemMenu } from "@/components/ui/ItemMenu"
 import type { DriveFile } from "../../types/file"
 interface Props {
+  index: (id: string) => void
+  indexing: boolean
   files: DriveFile[]
   select: (file: DriveFile, deleting: boolean) => void
   act: (file: DriveFile) => void
   active?: string
 }
-export function DocumentList({ files, select, act, active }: Props) {
+export function DocumentList({
+  files,
+  select,
+  act,
+  active,
+  index,
+  indexing,
+}: Props) {
   return (
     <ul className="mt-5 space-y-2">
       {files.map((file) => {
@@ -33,7 +42,30 @@ export function DocumentList({ files, select, act, active }: Props) {
                 {!file.uploadedAt && (
                   <span className="text-amber-700"> · Pending</span>
                 )}
+                {file.uploadedAt && file.indexStatus === "READY" && (
+                  <span className="text-emerald-700"> · Ready</span>
+                )}
+                {file.indexStatus === "INDEXING" && (
+                  <span className="text-primary"> · Indexing…</span>
+                )}
               </p>
+              {file.uploadedAt &&
+                ["FAILED", "NOT_INDEXED"].includes(file.indexStatus) && (
+                  <>
+                    {file.indexError && (
+                      <p className="text-xs text-red-600">{file.indexError}</p>
+                    )}
+                    <button
+                      disabled={indexing}
+                      className="text-xs font-medium text-primary underline"
+                      onClick={() => index(file.id)}
+                    >
+                      {file.indexStatus === "FAILED"
+                        ? "Retry indexing"
+                        : "Index for chat"}
+                    </button>
+                  </>
+                )}
             </div>
             <button
               disabled={!!active}

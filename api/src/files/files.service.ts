@@ -19,7 +19,7 @@ export class FilesService {
   async upload(userId: string, folderId: string, dto: UploadFileDto) {
     await this.checkFolder(userId, folderId);
     const id = uuidv4();
-    const signed = await this.s3.upload(this.key(userId, folderId, id), dto);
+    const signed = await this.s3.upload(this.s3.key(userId, folderId, id), dto);
     const file = await this.db.file.create({ data: { ...dto, id, folderId } });
     return { file, ...signed };
   }
@@ -37,10 +37,22 @@ export class FilesService {
   async complete(userId: string, id: string) {
     const file = await this.owned(userId, id);
     if (file.uploadedAt) return file;
-    await this.s3.confirm(this.key(userId, file.folderId, id), file);
+    await this.s3.confirm(this.s3.key(userId, file.folderId, id), file);
     return this.db.file.update({
       where: { id, folder: { userId } },
-      data: { uploadedAt: new Date() },
+      data: { uploadedAt: new Date(), indexStatus: 'INDEXING' },
+    });
+  }
+
+  /** Queue older uploads or retry unsuccessful indexing. */
+  async index(userId: string, id: string) {
+    const file = await this.owned(userId, id);
+    if (!file.uploadedAt) throw new ConflictException('Upload is pending');
+    if (file.indexStatus === 'READY' || file.indexStatus === 'INDEXING')
+      return file;
+    return this.db.file.update({
+      where: { id, folder: { userId } },
+      data: { indexStatus: 'INDEXING', indexError: null },
     });
   }
 
@@ -48,7 +60,7 @@ export class FilesService {
   async download(userId: string, id: string) {
     const file = await this.owned(userId, id);
     if (!file.uploadedAt) throw new ConflictException('Upload is pending');
-    return this.s3.download(this.key(userId, file.folderId, id), file.name);
+    return this.s3.download(this.s3.key(userId, file.folderId, id), file.name);
   }
 
   /** Rename metadata without changing the storage key. */
@@ -63,12 +75,8 @@ export class FilesService {
   /** Keep metadata available for retry if S3 deletion fails. */
   async remove(userId: string, id: string) {
     const file = await this.owned(userId, id);
-    await this.s3.remove(this.key(userId, file.folderId, id));
+    await this.s3.remove(this.s3.key(userId, file.folderId, id));
     await this.db.file.delete({ where: { id, folder: { userId } } });
-  }
-
-  private key(userId: string, folderId: string, id: string) {
-    return ['users', userId, 'folders', folderId, 'files', id].join('/');
   }
 
   private async checkFolder(userId: string, id: string) {

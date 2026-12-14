@@ -22,6 +22,21 @@ export class S3Service implements OnModuleDestroy {
     requestChecksumCalculation: 'WHEN_REQUIRED',
   });
 
+  /** Derive a stable storage key independent of display name. */
+  key(userId: string, folderId: string, id: string) {
+    return ['users', userId, 'folders', folderId, 'files', id].join('/');
+  }
+
+  /** Fetch a confirmed object for server-side indexing. */
+  async read(key: string) {
+    const result = await this.client.send(
+      new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+      { abortSignal: AbortSignal.timeout(60000) },
+    );
+    if (!result.Body) throw new Error('Missing file body');
+    return result.Body.transformToByteArray();
+  }
+
   /** Bind the upload to one key, exact byte count, and media type. */
   async upload(key: string, file: UploadFileDto) {
     const expiresIn = 300;

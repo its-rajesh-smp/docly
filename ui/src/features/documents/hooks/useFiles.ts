@@ -6,12 +6,13 @@ import { getAPIError } from "@/utils/error"
 import { complete, download, upload } from "../services/files"
 import type { DriveFile } from "../types/file"
 
-export function useFiles(folderId: string) {
-  const queryKey = ["files", folderId]
-  const client = useQueryClient()
-  const refresh = () => client.invalidateQueries({ queryKey })
-  const files = useQuery({
-    queryKey,
+export function useFileList(folderId: string) {
+  return useQuery<DriveFile[]>({
+    queryKey: ["files", folderId],
+    refetchInterval: (query) =>
+      query.state.data?.some((file) => file.indexStatus === "INDEXING")
+        ? 2000
+        : false,
     queryFn: async ({ signal }) =>
       (
         await api.get<DriveFile[]>("/folders/" + folderId + "/files", {
@@ -19,6 +20,12 @@ export function useFiles(folderId: string) {
         })
       ).data,
   })
+}
+
+export function useFiles(folderId: string) {
+  const queryKey = ["files", folderId]
+  const client = useQueryClient()
+  const refresh = () => client.invalidateQueries({ queryKey })
   const save = useMutation({
     mutationFn: async ({
       id,
@@ -43,7 +50,13 @@ export function useFiles(folderId: string) {
       }
     },
   })
-  return { files, save, action }
+  const index = useMutation({
+    mutationFn: async (id: string) => {
+      await api.post("/files/" + id + "/index")
+    },
+    onSuccess: refresh,
+  })
+  return { save, action, index }
 }
 
 export function useUploads(folderId: string) {

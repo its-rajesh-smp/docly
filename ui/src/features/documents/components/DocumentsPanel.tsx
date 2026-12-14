@@ -2,13 +2,19 @@
 import { RequestError } from "@/components/ui/RequestError"
 import { ItemDialog } from "@/features/folders/components/forms/ItemDialog"
 import type { Folder } from "@/features/folders/types/folder"
-import { useFiles, useUploads } from "../hooks/useFiles"
+import { useFiles, useUploads, type useFileList } from "../hooks/useFiles"
 import type { DriveFile } from "../types/file"
 import { DocumentList } from "./ui/DocumentList"
 import { UploadDropzone } from "./ui/UploadDropzone"
 
-export function DocumentsPanel({ folder }: { folder: Folder }) {
-  const { files, save, action } = useFiles(folder.id)
+export function DocumentsPanel({
+  folder,
+  files,
+}: {
+  folder: Folder
+  files: ReturnType<typeof useFileList>
+}) {
+  const { save, action, index } = useFiles(folder.id)
   const { batch, progress } = useUploads(folder.id)
   const [dialog, setDialog] = useState<{ file: DriveFile; deleting: boolean }>()
   return (
@@ -16,6 +22,9 @@ export function DocumentsPanel({ folder }: { folder: Folder }) {
       <h2 className="text-lg font-semibold">
         Files {files.data && "(" + files.data.length + ")"}
       </h2>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Indexing sends extracted text to Gemini for document chat.
+      </p>
       <UploadDropzone
         busy={batch.isPending}
         progress={progress}
@@ -39,7 +48,10 @@ export function DocumentsPanel({ folder }: { folder: Folder }) {
           No files in this folder yet.
         </p>
       )}
+      {index.isError && <RequestError error={index.error} />}
       <DocumentList
+        index={index.mutate}
+        indexing={index.isPending}
         files={files.data ?? []}
         active={action.isPending ? action.variables.id : undefined}
         act={(file) => {
