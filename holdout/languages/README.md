@@ -18,3 +18,16 @@ The separate scan folder contains OpenCV handwritten digits, Tesseract eurotext 
 ## Observed results
 
 All 90 text documents indexed. The correct document ranked first for all 20 answerable questions. All ten local-language and ten English responses contained the expected value and cited the right file. Both unsupported questions received refusals. All 12 image-only PDFs failed extraction and both scan folders returned HTTP 409. Run `node summary.ts` for the text responses. These findings do not address earlier table and identifier failures.
+
+## Vision regression
+
+After generating the fixtures above, run from holdout/languages.
+
+```sh
+node vision.ts
+node routing.ts
+cd vision
+node --env-file=../../../.env ../../run.ts --vision
+```
+
+Routing uses a mock OCR callback. The API test uses paid live Gemini requests. Compare the four replies and cited passages in vision/results.json with the initial transcription-only run in vision/first-run.json. The photo and language results above are historical pre-OCR baselines.

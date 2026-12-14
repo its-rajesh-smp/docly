@@ -6,13 +6,20 @@ export async function checks({
   report,
   save,
 }: Parameters<typeof original>[0]) {
-  await owner.request(
+  const scanStatus = report.files.some(
+    (f: { name: string; indexStatus: string }) =>
+      f.name.startsWith("scan-") && f.indexStatus !== "READY",
+  )
+    ? 409
+    : 200;
+  const scanResponse = await owner.request(
     "POST",
     groups.scan + "/chat",
     { question: "What numbers appear in these scans?" },
-    409,
+    scanStatus,
   );
-  report.scanStatus = 409;
+  report.scanStatus = scanResponse.status;
+  await scanResponse.text();
   for (const q of JSON.parse(readFileSync("questions.json", "utf8"))) {
     const r = await owner.request("POST", groups.main + "/chat", {
       question: q.question,

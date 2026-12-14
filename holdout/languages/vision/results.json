@@ -1,0 +1,155 @@
+{
+  "started": "2026-12-14T09:57:02.785Z",
+  "files": [
+    {
+      "name": "german.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "text.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "mixed.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "handwritten_text.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    }
+  ],
+  "checks": [
+    {
+      "question": "What does the whiteboard say?",
+      "answer": "The whiteboard says: \"You must be the change you want to see in the world!\" [1].",
+      "sources": [
+        {
+          "name": "handwritten_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: handwritten whiteboard]\nYou must be the change\nyou want to see in the world!"
+        },
+        {
+          "name": "text.pdf",
+          "locator": "Page 1",
+          "content": "The lighthouse code is 31582."
+        },
+        {
+          "name": "german.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: printed text on paper]\nDie Bremer Werft reparierte 9406 Boote."
+        },
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 3",
+          "content": "[OCR visual context: printed label]\nLabel\nNutrition Facts\nServing size: 1 bar (40g)\nServing Per Package: 4\nAmount Per Serving\nCalories 190\n'ories from Fat 110\nnt Daily Values are based on\ncalorie diet.\nAmount Per Serving\nTotal Fat 13g\nSaturated Fat 1.5g\nTrans Fat Og\nCholesterol Omg\nSodium 20mg\nVitamin A 50%\nVitam"
+        },
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 1",
+          "content": "Product packaging"
+        }
+      ]
+    },
+    {
+      "question": "How much sodium is in one serving?",
+      "answer": "There is 20mg of sodium in one serving [1].",
+      "sources": [
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 3",
+          "content": "[OCR visual context: printed label]\nLabel\nNutrition Facts\nServing size: 1 bar (40g)\nServing Per Package: 4\nAmount Per Serving\nCalories 190\n'ories from Fat 110\nnt Daily Values are based on\ncalorie diet.\nAmount Per Serving\nTotal Fat 13g\nSaturated Fat 1.5g\nTrans Fat Og\nCholesterol Omg\nSodium 20mg\nVitamin A 50%\nVitam"
+        },
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 1",
+          "content": "Product packaging"
+        },
+        {
+          "name": "text.pdf",
+          "locator": "Page 1",
+          "content": "The lighthouse code is 31582."
+        },
+        {
+          "name": "german.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: printed text on paper]\nDie Bremer Werft reparierte 9406 Boote."
+        },
+        {
+          "name": "handwritten_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: handwritten whiteboard]\nYou must be the change\nyou want to see in the world!"
+        }
+      ]
+    },
+    {
+      "question": "What is the lighthouse code?",
+      "answer": "The lighthouse code is 31582 [1].",
+      "sources": [
+        {
+          "name": "text.pdf",
+          "locator": "Page 1",
+          "content": "The lighthouse code is 31582."
+        },
+        {
+          "name": "german.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: printed text on paper]\nDie Bremer Werft reparierte 9406 Boote."
+        },
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 3",
+          "content": "[OCR visual context: printed label]\nLabel\nNutrition Facts\nServing size: 1 bar (40g)\nServing Per Package: 4\nAmount Per Serving\nCalories 190\n'ories from Fat 110\nnt Daily Values are based on\ncalorie diet.\nAmount Per Serving\nTotal Fat 13g\nSaturated Fat 1.5g\nTrans Fat Og\nCholesterol Omg\nSodium 20mg\nVitamin A 50%\nVitam"
+        },
+        {
+          "name": "handwritten_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: handwritten whiteboard]\nYou must be the change\nyou want to see in the world!"
+        },
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 1",
+          "content": "Product packaging"
+        }
+      ]
+    },
+    {
+      "question": "How many boats did the Bremer shipyard repair?",
+      "answer": "The Bremer shipyard repaired 9,406 boats [1].",
+      "sources": [
+        {
+          "name": "german.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: printed text on paper]\nDie Bremer Werft reparierte 9406 Boote."
+        },
+        {
+          "name": "text.pdf",
+          "locator": "Page 1",
+          "content": "The lighthouse code is 31582."
+        },
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 3",
+          "content": "[OCR visual context: printed label]\nLabel\nNutrition Facts\nServing size: 1 bar (40g)\nServing Per Package: 4\nAmount Per Serving\nCalories 190\n'ories from Fat 110\nnt Daily Values are based on\ncalorie diet.\nAmount Per Serving\nTotal Fat 13g\nSaturated Fat 1.5g\nTrans Fat Og\nCholesterol Omg\nSodium 20mg\nVitamin A 50%\nVitam"
+        },
+        {
+          "name": "mixed.pdf",
+          "locator": "Page 1",
+          "content": "Product packaging"
+        },
+        {
+          "name": "handwritten_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: handwritten whiteboard]\nYou must be the change\nyou want to see in the world!"
+        }
+      ]
+    }
+  ],
+  "uploadMs": 89,
+  "indexMs": 60297,
+  "vectorStats": "5|4|768|768",
+  "finished": "2026-12-14T09:58:17.461Z"
+}

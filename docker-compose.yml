@@ -31,6 +31,7 @@ services:
       AWS_BUCKET_NAME: ${AWS_BUCKET_NAME:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+      GEMINI_OCR_MODEL: ${GEMINI_OCR_MODEL:-gemini-2.5-flash-lite}
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
       PORT: "3000"

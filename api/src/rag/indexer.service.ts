@@ -50,7 +50,11 @@ export class IndexerService
       try {
         const bytes = await this.s3.read(this.s3.key(userId, folderId, id));
         reason = 'Could not extract text. Check the file format.';
-        const chunks = await extract(bytes, file.contentType);
+        const chunks = await extract(bytes, file.contentType, async (page) => {
+          if (!(await this.db.file.count({ where: { id } })))
+            throw new Error('File removed');
+          return this.gemini.transcribe(page);
+        });
         reason =
           'Embedding failed. Check Gemini availability or quota and retry.';
         const rows: Prisma.Sql[] = [];

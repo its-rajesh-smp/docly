@@ -51,8 +51,9 @@ const storage = createServer(async (req, res) => {
 });
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const multilingual = process.argv.includes("--languages");
+const vision = process.argv.includes("--vision");
 const photos = process.argv.includes("--photos");
-assert.equal(manifest.length, photos ? 2 : 100);
+assert.equal(manifest.length, vision ? 4 : photos ? 2 : 100);
 assert(process.env.GEMINI_API_KEY, "GEMINI_API_KEY is required");
 const report: any = { started: new Date(), files: [], checks: [] };
 function save() {
@@ -210,14 +211,39 @@ try {
   const { checks } = multilingual
     ? await import("./languages/checks.ts")
     : await import("./checks.ts");
-  if (photos) {
-    await owner.request(
-      "POST",
-      groups.scan + "/chat",
-      { question: "How much sodium is in one serving?" },
-      409,
-    );
-    report.scanStatus = 409;
+  if (vision || photos) {
+    const prompts = [
+      "What does the whiteboard say?",
+      "How much sodium is in one serving?",
+      "What is the lighthouse code?",
+      "How many boats did the Bremer shipyard repair?",
+    ];
+    for (const question of photos ? prompts.slice(0, 2) : prompts) {
+      const response: Response = await owner.request(
+        "POST",
+        (photos ? groups.scan : groups.main) + "/chat",
+        {
+          question,
+        },
+      );
+      const frames = (await response.text())
+        .split("\n\n")
+        .filter(Boolean)
+        .map((s) => JSON.parse(s.slice(6)));
+      assert(frames.at(-1).done);
+      const answer = frames.map((f) => f.text || "").join("");
+      console.log(answer);
+      report.checks.push({
+        question,
+        answer,
+        sources: frames[0].sources.map(({ name, locator, content }: any) => ({
+          name,
+          locator,
+          content,
+        })),
+      });
+      save();
+    }
   } else
     await checks({
       owner,

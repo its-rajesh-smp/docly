@@ -1,0 +1,30 @@
+[
+  {
+    "name": "handwritten_text.pdf",
+    "group": "main",
+    "size": 33224,
+    "sha256": "50284cde3a281adf4d8ab7e61443082698635bbef477aa7764d039a4731a58c8",
+    "contentType": "application/pdf"
+  },
+  {
+    "name": "mixed.pdf",
+    "group": "main",
+    "size": 114881,
+    "sha256": "faaae0fe3b5dc1021b4264615abdead73d51bf59d5471562acd59b5ce82f812e",
+    "contentType": "application/pdf"
+  },
+  {
+    "name": "text.pdf",
+    "group": "main",
+    "size": 1281,
+    "sha256": "77ef3c360fe48d855e907676f0b35ccd2b9b4de992886fe141fff596f1d3e7e5",
+    "contentType": "application/pdf"
+  },
+  {
+    "name": "german.pdf",
+    "group": "main",
+    "size": 17994,
+    "sha256": "4a1e0cfd0bb1a356c174fb77e8648210bed45e779a667a72eaa3f09fbcb55909",
+    "contentType": "application/pdf"
+  }
+]
