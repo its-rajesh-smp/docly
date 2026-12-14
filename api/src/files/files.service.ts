@@ -1,3 +1,4 @@
+import { RagService } from '../rag/rag.service.js';
 import {
   Injectable,
   ConflictException,
@@ -13,6 +14,7 @@ export class FilesService {
   constructor(
     private readonly db: PrismaService,
     private readonly s3: S3Service,
+    private readonly rag: RagService,
   ) {}
 
   /** Reserve a fresh ID only after checking the parent folder. */
@@ -37,10 +39,23 @@ export class FilesService {
   async complete(userId: string, id: string) {
     const file = await this.owned(userId, id);
     if (file.uploadedAt) return file;
-    await this.s3.confirm(this.s3.key(userId, file.folderId, id), file);
-    return this.db.file.update({
-      where: { id, folder: { userId } },
-      data: { uploadedAt: new Date() },
+    const key = this.s3.key(userId, file.folderId, id);
+    await this.s3.confirm(key, file);
+    const rows = await this.rag.process(key, file.contentType);
+    return this.db.$transaction(async (tx) => {
+      const completed = await tx.file.update({
+        where: { id, folder: { userId } },
+        data: { uploadedAt: new Date() },
+      });
+      await tx.$executeRaw`DELETE FROM document_embeddings WHERE "fileId" = ${id}::uuid`;
+      for (let i = 0; i < rows.length; i += 100) {
+        const batch = JSON.stringify(rows.slice(i, i + 100));
+        await tx.$executeRaw`INSERT INTO document_embeddings ("fileId",position,kind,content,metadata,embedding)
+        SELECT ${id}::uuid,position,kind,content,metadata,embedding::vector
+        FROM jsonb_to_recordset(${batch}::jsonb)
+        AS r(position integer,kind text,content text,metadata jsonb,embedding text)`;
+      }
+      return completed;
     });
   }
 
@@ -63,7 +78,9 @@ export class FilesService {
   /** Keep metadata available for retry if S3 deletion fails. */
   async remove(userId: string, id: string) {
     const file = await this.owned(userId, id);
-    await this.s3.remove(this.s3.key(userId, file.folderId, id));
+    const key = this.s3.key(userId, file.folderId, id);
+    await this.rag.remove(key);
+    await this.s3.remove(key);
     await this.db.file.delete({ where: { id, folder: { userId } } });
   }
 

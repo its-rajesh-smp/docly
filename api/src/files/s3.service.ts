@@ -54,6 +54,53 @@ export class S3Service implements OnModuleDestroy {
     };
   }
 
+  async read(key: string) {
+    return this.run(async () => {
+      const { Body } = await this.client.send(
+        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+      );
+      if (!Body) throw new Error('Missing S3 body');
+      return Buffer.from(await Body.transformToByteArray());
+    });
+  }
+
+  async removeImages(key: string) {
+    await this.run(async () => {
+      const manifest = await this.client
+        .send(
+          new GetObjectCommand({ Bucket: this.bucket, Key: key + '/rag.json' }),
+        )
+        .catch((error: unknown) => {
+          if (error instanceof Error && error.name === 'NoSuchKey') return null;
+          throw error;
+        });
+      if (!manifest?.Body) return;
+      const { images } = JSON.parse(
+        await manifest.Body.transformToString(),
+      ) as { images: { imageKey?: string }[] };
+      for (const { imageKey } of images) {
+        if (imageKey?.startsWith(key + '/images/')) await this.remove(imageKey);
+      }
+    });
+  }
+
+  async writeJson(key: string, value: unknown) {
+    await this.write(key, JSON.stringify(value), 'application/json');
+  }
+
+  async write(key: string, body: Buffer | string, contentType: string) {
+    await this.run(() =>
+      this.client.send(
+        new PutObjectCommand({
+          Bucket: this.bucket,
+          Key: key,
+          Body: body,
+          ContentType: contentType,
+        }),
+      ),
+    );
+  }
+
   /** Check S3 metadata before allowing downloads. */
   async confirm(key: string, file: UploadFileDto) {
     const result = await this.run(() =>

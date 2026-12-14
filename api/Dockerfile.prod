@@ -1,13 +1,14 @@
 # Shared base for the build and dependency stages
-FROM node:24-alpine AS base
+FROM node:24-trixie-slim AS base
 WORKDIR /app
 # Install the pinned pnpm version
-RUN apk add --no-cache openssl && npm install -g pnpm@12.29.0
+RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/* && npm install -g pnpm@12.29.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Building Stage
 FROM base AS build
 RUN pnpm install --frozen-lockfile
+RUN node --input-type=module -e "import 'unpdf'; import '@napi-rs/canvas'"
 COPY . .
 # Compile TypeScript
 RUN pnpm exec prisma generate && pnpm run build
@@ -17,7 +18,7 @@ FROM base AS dependencies
 RUN pnpm install --prod --frozen-lockfile
 
 # Production Stage
-FROM node:24-alpine
+FROM node:24-trixie-slim
 WORKDIR /app
 ENV NODE_ENV=production
 # Copy only the files needed at runtime
@@ -28,3 +29,4 @@ USER node
 EXPOSE 3000
 # Run the compiled output directly
 CMD ["node", "dist/main.js"]
+

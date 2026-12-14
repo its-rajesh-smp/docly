@@ -1,11 +1,11 @@
-﻿import axios from "axios"
+import axios from "axios"
 import { api } from "@/lib/api"
 import { store } from "@/stores/session"
 import { uploadSchema } from "../schemas/upload"
 import type { UploadTicket } from "../types/file"
 
 export async function complete(id: string) {
-  await api.post("/files/" + id + "/complete")
+  await api.post("/files/" + id + "/complete", undefined, { timeout: 300000 })
 }
 export async function upload(
   folderId: string,

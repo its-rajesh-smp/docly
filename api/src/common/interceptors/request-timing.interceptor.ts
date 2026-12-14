@@ -15,6 +15,8 @@ export class RequestTimingInterceptor implements NestInterceptor {
     const start = performance.now();
     const handler = context.getClass().name + '.' + context.getHandler().name;
 
+    if (handler === 'AuthController.health') return next.handle();
+
     return next
       .handle()
       .pipe(
