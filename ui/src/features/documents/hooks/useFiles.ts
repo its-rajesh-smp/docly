@@ -9,10 +9,6 @@ import type { DriveFile } from "../types/file"
 export function useFileList(folderId: string) {
   return useQuery<DriveFile[]>({
     queryKey: ["files", folderId],
-    refetchInterval: (query) =>
-      query.state.data?.some((file) => file.indexStatus === "INDEXING")
-        ? 2000
-        : false,
     queryFn: async ({ signal }) =>
       (
         await api.get<DriveFile[]>("/folders/" + folderId + "/files", {
@@ -50,13 +46,7 @@ export function useFiles(folderId: string) {
       }
     },
   })
-  const index = useMutation({
-    mutationFn: async (id: string) => {
-      await api.post("/files/" + id + "/index")
-    },
-    onSuccess: refresh,
-  })
-  return { save, action, index }
+  return { save, action }
 }
 
 export function useUploads(folderId: string) {

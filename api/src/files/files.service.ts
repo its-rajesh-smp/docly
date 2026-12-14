@@ -40,19 +40,7 @@ export class FilesService {
     await this.s3.confirm(this.s3.key(userId, file.folderId, id), file);
     return this.db.file.update({
       where: { id, folder: { userId } },
-      data: { uploadedAt: new Date(), indexStatus: 'INDEXING' },
-    });
-  }
-
-  /** Queue older uploads or retry unsuccessful indexing. */
-  async index(userId: string, id: string) {
-    const file = await this.owned(userId, id);
-    if (!file.uploadedAt) throw new ConflictException('Upload is pending');
-    if (file.indexStatus === 'READY' || file.indexStatus === 'INDEXING')
-      return file;
-    return this.db.file.update({
-      where: { id, folder: { userId } },
-      data: { indexStatus: 'INDEXING', indexError: null },
+      data: { uploadedAt: new Date() },
     });
   }
 

@@ -14,17 +14,14 @@ export function DocumentsPanel({
   folder: Folder
   files: ReturnType<typeof useFileList>
 }) {
-  const { save, action, index } = useFiles(folder.id)
+  const { save, action } = useFiles(folder.id)
   const { batch, progress } = useUploads(folder.id)
   const [dialog, setDialog] = useState<{ file: DriveFile; deleting: boolean }>()
   return (
-    <aside className="border-b bg-zinc-50/70 p-5 md:border-r md:border-b-0 lg:p-7">
+    <section>
       <h2 className="text-lg font-semibold">
         Files {files.data && "(" + files.data.length + ")"}
       </h2>
-      <p className="mt-2 text-xs text-muted-foreground">
-        Indexing sends extracted text to Gemini for document chat.
-      </p>
       <UploadDropzone
         busy={batch.isPending}
         progress={progress}
@@ -48,10 +45,7 @@ export function DocumentsPanel({
           No files in this folder yet.
         </p>
       )}
-      {index.isError && <RequestError error={index.error} />}
       <DocumentList
-        index={index.mutate}
-        indexing={index.isPending}
         files={files.data ?? []}
         active={action.isPending ? action.variables.id : undefined}
         act={(file) => {
@@ -77,6 +71,6 @@ export function DocumentsPanel({
           }}
         />
       )}
-    </aside>
+    </section>
   )
 }

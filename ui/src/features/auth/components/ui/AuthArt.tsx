@@ -20,18 +20,11 @@ export function AuthArt() {
       <div className="px-12 pt-[min(7vh,60px)]">
         <Wordmark />
         <p className="mt-[6vh] max-w-lg text-[22px] font-medium leading-[1.45] tracking-tight">
-          You remember reading it somewhere.
-          <br />
-          Docly helps you find the page.
+          Your documents, organized in folders.
         </p>
         <p className="mt-3 text-[15px] text-stone-600">
-          Your documents, one folder at a time.
+          Upload your files and download them whenever you need them.
         </p>
-        <div className="my-[min(4vh,36px)] h-px w-16 bg-black/15" />
-        <div className="space-y-4 text-[15px] text-stone-600">
-          <p>Ask a question in your own words.</p>
-          <p className="pl-6">Follow the answer back to its source.</p>
-        </div>
       </div>
       <img
         alt=""

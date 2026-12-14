@@ -36,9 +36,6 @@ model User {
 }
 
 model File {
-  chunks      Chunk[]
-  indexStatus String    @default("NOT_INDEXED")
-  indexError  String?
   id          String    @id @default(uuid()) @db.Uuid
   folderId    String    @db.Uuid
   folder      Folder    @relation(fields: [folderId], references: [id], onDelete: Restrict)
@@ -51,19 +48,4 @@ model File {
 
   @@index([folderId, createdAt])
   @@map("files")
-}
-
-model Chunk {
-  fileId    String                     @db.Uuid
-  file      File                       @relation(fields: [fileId], references: [id], onDelete: Cascade)
-  position  Int
-  locator   String
-  content   String
-  embedding Unsupported("vector(768)")
-
-  identifiers String[] @default(dbgenerated("docly_identifiers(content)"))
-
-  @@id([fileId, position])
-  @@index([identifiers], type: Gin)
-  @@map("chunks")
 }
