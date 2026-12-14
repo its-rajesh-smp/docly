@@ -1,8 +1,9 @@
 ﻿import { Layers, LogOut } from "lucide-react"
 import { Link } from "react-router-dom"
-import { useDrive } from "@/features/folders/stores/drive"
+import { signOut } from "@/lib/api"
+import { useProfile } from "@/features/auth/hooks/useAuth"
 export function AppHeader({ name }: { name?: string }) {
-  const reset = useDrive((s) => s.reset)
+  const { data: user } = useProfile()
   return (
     <header className="flex h-17 items-center gap-4 border-b px-5 md:px-8">
       <Link to="/folders" className="flex items-center gap-2 text-xl font-bold">
@@ -17,9 +18,12 @@ export function AppHeader({ name }: { name?: string }) {
           /<h1 className="truncate font-medium">{name}</h1>
         </div>
       )}
+      <span className="ml-auto hidden max-w-56 truncate text-sm text-muted-foreground md:block">
+        {user?.name || user?.email}
+      </span>
       <Link
-        onClick={reset}
-        className="ml-auto flex shrink-0 items-center gap-2 text-sm"
+        onClick={signOut}
+        className="ml-auto md:ml-0 flex shrink-0 items-center gap-2 text-sm"
         to="/sign-in"
         aria-label="Sign out"
       >

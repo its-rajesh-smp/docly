@@ -2,10 +2,10 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { authSchema } from "../../schemas/auth"
 import { Button } from "@/components/ui/button"
-import { useNavigate } from "react-router-dom"
+import { useAuth } from "../../hooks/useAuth"
+import { RequestError } from "@/components/ui/RequestError"
 export function AuthForm({ signup }: { signup: boolean }) {
-  const navigate = useNavigate()
-  const enter = () => navigate("/folders")
+  const auth = useAuth(signup)
   const {
     register,
     handleSubmit,
@@ -14,7 +14,7 @@ export function AuthForm({ signup }: { signup: boolean }) {
   return (
     <form
       noValidate
-      onSubmit={handleSubmit(enter)}
+      onSubmit={handleSubmit((values) => auth.mutate(values))}
       className="rounded-2xl border bg-background p-7 shadow-sm"
     >
       <h1 className="text-center text-lg font-semibold">
@@ -23,27 +23,30 @@ export function AuthForm({ signup }: { signup: boolean }) {
       <p className="mb-6 mt-1 text-center text-[13px] text-muted-foreground">
         {signup ? "Sign up for Docly" : "Sign in to your Docly workspace"}
       </p>
-      <Button
-        type="button"
-        onClick={enter}
-        variant="outline"
-        className="h-10 w-full"
-      >
-        <span aria-hidden className="text-lg font-bold text-blue-500">
-          G
-        </span>
-        Continue with Google
-      </Button>
-      <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
-        or
-      </div>
+      {signup && (
+        <label className="mb-4 block text-[13px] font-medium">
+          Name (optional)
+          <input
+            autoComplete="name"
+            className="field mt-1.5"
+            {...register("name")}
+          />
+          <span className="text-red-500">{errors.name?.message}</span>
+        </label>
+      )}
       {(["email", "password"] as const).map((key) => (
         <label key={key} className="mb-4 block text-[13px] font-medium">
           {key === "email" ? "Email address" : "Password"}
           <input
             {...register(key)}
             type={key}
-            autoComplete="off"
+            autoComplete={
+              key === "email"
+                ? "email"
+                : signup
+                  ? "new-password"
+                  : "current-password"
+            }
             placeholder={
               key === "email" ? "you@example.com" : "Enter your password"
             }
@@ -56,8 +59,16 @@ export function AuthForm({ signup }: { signup: boolean }) {
           )}
         </label>
       ))}
-      <Button className="h-10 w-full bg-foreground text-background hover:bg-foreground/90">
-        {signup ? "Create account" : "Sign in"}
+      {auth.isError && <RequestError error={auth.error} />}
+      <Button
+        disabled={auth.isPending}
+        className="h-10 w-full bg-foreground text-background hover:bg-foreground/90"
+      >
+        {auth.isPending
+          ? "Please wait..."
+          : signup
+            ? "Create account"
+            : "Sign in"}
       </Button>
     </form>
   )

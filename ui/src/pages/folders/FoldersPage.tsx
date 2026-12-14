@@ -6,9 +6,12 @@ import { ItemMenu } from "@/components/ui/ItemMenu"
 import { AppHeader } from "@/components/layouts/AppHeader"
 import { ItemDialog } from "@/features/folders/components/forms/ItemDialog"
 import type { Folder } from "@/features/folders/types/folder"
-import { useDrive } from "@/features/folders/stores/drive"
+import { useFolders, useSaveFolder } from "@/features/folders/hooks/useFolders"
+import { RequestError } from "@/components/ui/RequestError"
 export function FoldersPage() {
-  const { folders, save, remove } = useDrive()
+  const query = useFolders()
+  const folders = query.data ?? []
+  const save = useSaveFolder()
   const [dialog, setDialog] = useState<{
     folder?: Folder
     deleting?: boolean
@@ -53,13 +56,16 @@ export function FoldersPage() {
                 {folder.description}
               </p>
               <span className="mt-auto text-xs text-muted-foreground">
-                {folder.files.length}{" "}
-                {folder.files.length === 1 ? "file" : "files"}
+                Updated {new Date(folder.updatedAt).toLocaleDateString()}
               </span>
             </article>
           ))}
         </div>
-        {!folders.length && (
+        {query.isPending && <p>Loading folders...</p>}
+        {query.isError && (
+          <RequestError error={query.error} retry={query.refetch} />
+        )}
+        {query.isSuccess && !folders.length && (
           <p>Create a folder to start organizing your documents.</p>
         )}
         {dialog && (
@@ -70,14 +76,12 @@ export function FoldersPage() {
             deleting={dialog.deleting}
             close={() => setDialog(undefined)}
             submit={(name, description) =>
-              current && dialog.deleting
-                ? remove(current.id)
-                : save({
-                    id: current?.id ?? crypto.randomUUID(),
-                    name,
-                    description,
-                    files: current?.files ?? [],
-                  })
+              save.mutateAsync({
+                id: current?.id,
+                deleting: dialog.deleting,
+                name,
+                description,
+              })
             }
           />
         )}

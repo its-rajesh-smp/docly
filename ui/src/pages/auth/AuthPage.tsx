@@ -36,4 +36,3 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
     </main>
   )
 }
-

@@ -1,0 +1,53 @@
+﻿import axios from "axios"
+import { api } from "@/lib/api"
+import { store } from "@/stores/session"
+import { uploadSchema } from "../schemas/upload"
+import type { UploadTicket } from "../types/file"
+
+export async function complete(id: string) {
+  await api.post("/files/" + id + "/complete")
+}
+export async function upload(
+  folderId: string,
+  file: File,
+  progress: (percent: number) => void,
+) {
+  const input = uploadSchema.safeParse(file)
+  if (!input.success) throw new Error(input.error.issues[0].message)
+  const token = store.getState().token
+  const { data } = await api.post<UploadTicket>(
+    "/folders/" + folderId + "/files/upload-url",
+    input.data,
+  )
+  if (token !== store.getState().token) return
+  try {
+    // Send raw bytes directly to S3 without the API client's bearer token.
+    await axios.put(data.url, file, {
+      headers: data.headers,
+      timeout: 300000,
+      onUploadProgress: ({ loaded }) =>
+        progress(Math.round((100 * loaded) / file.size)),
+    })
+  } catch {
+    throw new Error(
+      "Upload interrupted. Try verifying the pending file. If it did not arrive, remove it and upload again.",
+    )
+  }
+  if (token !== store.getState().token) return
+  try {
+    await complete(data.file.id)
+  } catch {
+    throw new Error(
+      "Upload sent. Use Verify to confirm it without uploading again.",
+    )
+  }
+}
+export async function download(id: string) {
+  const { data } = await api.get<{ url: string }>(
+    "/files/" + id + "/download-url",
+  )
+  const link = document.createElement("a")
+  link.href = data.url
+  link.rel = "noreferrer"
+  link.click()
+}

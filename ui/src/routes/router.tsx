@@ -1,37 +1,43 @@
-import { AuthPage } from "@/pages/auth/AuthPage"
-import {
-  createBrowserRouter,
+import { createBrowserRouter, Navigate } from "react-router-dom"
+import { PrivateRoutes, PublicRoutes, RouteError } from "./RouteGuards"
 
-  Navigate,
-  Link,
-} from "react-router-dom"
+const authRoute = (signup: boolean) => async () => {
+  const { AuthPage } = await import("@/pages/auth/AuthPage")
+  return { element: <AuthPage signup={signup} /> }
+}
 export const router = createBrowserRouter([
   {
     path: "/",
-    errorElement: (
-      <main className="p-10">
-        Could not open this page. <Link to="/folders">Return to folders</Link>
-      </main>
-    ),
+    errorElement: <RouteError />,
     children: [
-      { index: true, element: <Navigate replace to="/sign-in" /> },
-      { path: "sign-in", element: <AuthPage /> },
-      { path: "sign-up", element: <AuthPage signup /> },
+      { index: true, element: <Navigate replace to="/folders" /> },
       {
-        path: "folders",
-        lazy: async () => ({
-          Component: (await import("@/pages/folders/FoldersPage")).FoldersPage,
-        }),
+        element: <PublicRoutes />,
+        children: [
+          { path: "sign-in", lazy: authRoute(false) },
+          { path: "sign-up", lazy: authRoute(true) },
+        ],
       },
       {
-        path: "folders/:id",
-        lazy: async () => ({
-          Component: (await import("@/pages/workspace/WorkspacePage"))
-            .WorkspacePage,
-        }),
+        element: <PrivateRoutes />,
+        children: [
+          {
+            path: "folders",
+            lazy: async () => ({
+              Component: (await import("@/pages/folders/FoldersPage"))
+                .FoldersPage,
+            }),
+          },
+          {
+            path: "folders/:id",
+            lazy: async () => ({
+              Component: (await import("@/pages/workspace/WorkspacePage"))
+                .WorkspacePage,
+            }),
+          },
+        ],
       },
       { path: "*", element: <Navigate replace to="/" /> },
     ],
   },
 ])
-

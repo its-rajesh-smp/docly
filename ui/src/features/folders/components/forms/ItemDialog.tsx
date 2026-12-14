@@ -1,4 +1,5 @@
-﻿import { Dialog } from "radix-ui"
+import { getAPIError } from "@/utils/error"
+import { Dialog } from "radix-ui"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { itemSchema } from "../../schemas/item"
@@ -9,7 +10,7 @@ interface Props {
   description?: string
   deleting?: boolean
   close: () => void
-  submit: (name: string, description: string) => void
+  submit: (name: string, description: string) => Promise<void>
 }
 export function ItemDialog({
   kind,
@@ -22,9 +23,10 @@ export function ItemDialog({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm({
-    resolver: zodResolver(itemSchema),
+    resolver: zodResolver(itemSchema(kind)),
     defaultValues: { name, description },
   })
   const title =
@@ -41,7 +43,7 @@ export function ItemDialog({
     <Dialog.Root
       open
       onOpenChange={(open) => {
-        if (!open) close()
+        if (!open && !isSubmitting) close()
       }}
     >
       <Dialog.Portal>
@@ -55,23 +57,21 @@ export function ItemDialog({
           </Dialog.Title>
           <form
             className="space-y-4 text-sm"
-            onSubmit={
-              deleting
-                ? (e) => {
-                    e.preventDefault()
-                    submit(name, description)
-                    close()
-                  }
-                : handleSubmit((data) => {
-                    submit(data.name, data.description ?? "")
-                    close()
-                  })
-            }
+            onSubmit={handleSubmit(async (data) => {
+              try {
+                await submit(data.name, data.description ?? "")
+                close()
+              } catch (error) {
+                setError("root", { message: getAPIError(error) })
+              }
+            })}
           >
             {deleting ? (
               <p className="break-words">
-                Delete {name}
-                {kind === "folder" ? " and all its files" : ""}?
+                Delete {name}?{" "}
+                {kind === "folder"
+                  ? "The folder must be empty."
+                  : "This permanently removes the file."}
               </p>
             ) : (
               <>
@@ -95,11 +95,24 @@ export function ItemDialog({
                 )}
               </>
             )}
+            {errors.root && (
+              <p role="alert" className="text-red-600">
+                {errors.root.message}
+              </p>
+            )}
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={close}>
+              <Button
+                disabled={isSubmitting}
+                type="button"
+                variant="outline"
+                onClick={close}
+              >
                 Cancel
               </Button>
-              <Button className={deleting ? "bg-red-600 hover:bg-red-700" : ""}>
+              <Button
+                disabled={isSubmitting}
+                className={deleting ? "bg-red-600 hover:bg-red-700" : ""}
+              >
                 {deleting ? "Delete" : name ? "Save changes" : "Create folder"}
               </Button>
             </div>

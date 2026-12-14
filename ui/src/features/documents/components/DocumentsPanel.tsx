@@ -1,29 +1,51 @@
 ﻿import { useState } from "react"
-import type { Folder, DriveFile } from "@/features/folders/types/folder"
-import { useDrive } from "@/features/folders/stores/drive"
+import { RequestError } from "@/components/ui/RequestError"
 import { ItemDialog } from "@/features/folders/components/forms/ItemDialog"
+import type { Folder } from "@/features/folders/types/folder"
+import { useFiles, useUploads } from "../hooks/useFiles"
+import type { DriveFile } from "../types/file"
 import { DocumentList } from "./ui/DocumentList"
 import { UploadDropzone } from "./ui/UploadDropzone"
+
 export function DocumentsPanel({ folder }: { folder: Folder }) {
-  const save = useDrive((s) => s.save)
+  const { files, save, action } = useFiles(folder.id)
+  const { batch, progress } = useUploads(folder.id)
   const [dialog, setDialog] = useState<{ file: DriveFile; deleting: boolean }>()
-  const update = (files: DriveFile[]) => save({ ...folder, files })
-  function add(list: FileList) {
-    update([
-      ...folder.files,
-      ...Array.from(list, (file) => ({
-        id: crypto.randomUUID(),
-        name: file.name,
-        size: Math.ceil(file.size / 1024) + " KB",
-      })),
-    ])
-  }
   return (
     <aside className="border-b bg-zinc-50/70 p-5 md:border-r md:border-b-0 lg:p-7">
-      <h2 className="text-lg font-semibold">Files ({folder.files.length})</h2>
-      <UploadDropzone add={add} />
+      <h2 className="text-lg font-semibold">
+        Files {files.data && "(" + files.data.length + ")"}
+      </h2>
+      <UploadDropzone
+        busy={batch.isPending}
+        progress={progress}
+        add={(items) => {
+          action.reset()
+          batch.mutate(items)
+        }}
+      />
+      {batch.isError && (
+        <div className="whitespace-pre-line break-words">
+          <RequestError error={batch.error} />
+        </div>
+      )}
+      {action.isError && <RequestError error={action.error} />}
+      {files.isPending && <p className="mt-4 text-sm">Loading files...</p>}
+      {files.isError && (
+        <RequestError error={files.error} retry={files.refetch} />
+      )}
+      {files.data?.length === 0 && (
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          No files in this folder yet.
+        </p>
+      )}
       <DocumentList
-        files={folder.files}
+        files={files.data ?? []}
+        active={action.isPending ? action.variables.id : undefined}
+        act={(file) => {
+          if (!batch.isPending) batch.reset()
+          action.mutate(file)
+        }}
         select={(file, deleting) => setDialog({ file, deleting })}
       />
       {dialog && (
@@ -32,17 +54,15 @@ export function DocumentsPanel({ folder }: { folder: Folder }) {
           name={dialog.file.name}
           deleting={dialog.deleting}
           close={() => setDialog(undefined)}
-          submit={(name) =>
-            update(
-              folder.files.flatMap((file) =>
-                file.id !== dialog.file.id
-                  ? [file]
-                  : dialog.deleting
-                    ? []
-                    : [{ ...file, name }],
-              ),
-            )
-          }
+          submit={async (name) => {
+            await save.mutateAsync({
+              name,
+              id: dialog.file.id,
+              deleting: dialog.deleting,
+            })
+            action.reset()
+            if (!batch.isPending) batch.reset()
+          }}
         />
       )}
     </aside>
