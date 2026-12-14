@@ -1,0 +1,802 @@
+[
+  {
+    "name": "Juniper-operations.pdf",
+    "group": "main",
+    "pages": 240,
+    "contentType": "application/pdf",
+    "size": 423641,
+    "sha256": "47fd1609c3faaac6a93ce48a3cf1f393c824c99f18e2913d3c5a4f27d4158dbb"
+  },
+  {
+    "name": "Cobalt-operations.pdf",
+    "group": "main",
+    "pages": 120,
+    "contentType": "application/pdf",
+    "size": 212844,
+    "sha256": "2884b04ec07a9ff8fea6956956b09bfad2e73fef40db276af4cf1264eb40a5bc"
+  },
+  {
+    "name": "Pelican-operations.pdf",
+    "group": "main",
+    "pages": 120,
+    "contentType": "application/pdf",
+    "size": 212052,
+    "sha256": "649333312b3ae1104a8256c14f2903b57ba901538b319e2cdcd6655b0a8e0db4"
+  },
+  {
+    "name": "Kestrel-operations.pdf",
+    "group": "main",
+    "pages": 120,
+    "contentType": "application/pdf",
+    "size": 211554,
+    "sha256": "18a2d01880cc94fea9243e9181b89712fb0a33513fe901654cce30ad94f52800"
+  },
+  {
+    "name": "Magnolia-operations.pdf",
+    "group": "main",
+    "pages": 120,
+    "contentType": "application/pdf",
+    "size": 213185,
+    "sha256": "b83752d55379cf7a3c259fa6351e5711370efbf41bc1fc049eccaf68e793b54b"
+  },
+  {
+    "name": "Quartz-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11497,
+    "sha256": "5aee17c79d9a604738bfa5d39edcb92bb97264478582d280905604df595c9dc3"
+  },
+  {
+    "name": "Saffron-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11440,
+    "sha256": "98d40a702502b0944fa2af717668e8f1e720b3ac66aa1093aa92b69714efef79"
+  },
+  {
+    "name": "Tidepool-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11450,
+    "sha256": "508e8755e7327b042f496b7cc9391739692d005c6f6d6766ccde3e5e7e3b0804"
+  },
+  {
+    "name": "Bluebell-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11416,
+    "sha256": "5022a7c07ddf98bd2b948f1e2ab4d15bffc4f2d5202cf0f3726750b132bd0550"
+  },
+  {
+    "name": "Glacier-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11418,
+    "sha256": "f3994c602bb6905f836c556a25e069f88ca5823bf25892559e4ea5624fc20498"
+  },
+  {
+    "name": "Meadow-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11423,
+    "sha256": "b38c2ff07339d2d66c007b52991182c4783d9e017178b38d31a4d3afba77d421"
+  },
+  {
+    "name": "Spruce-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11413,
+    "sha256": "f984d50979af1ad2ea3ddfb6bccea3c98418a6979bccc6a9130a74513930e421"
+  },
+  {
+    "name": "Topaz-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11510,
+    "sha256": "cc7814ae8b43407cebf846d66f544073bd49a5a1b9081f198ec57daf0f760745"
+  },
+  {
+    "name": "Monarch-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11433,
+    "sha256": "e704b4a8f1409455bceff91665849a3d37759a7ed8d39e2b0a58553416241285"
+  },
+  {
+    "name": "Redwood-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11465,
+    "sha256": "7c55a6ac2e128a2ba52f443d57139f58b5041347d33bcc0a095c3696f3cea3cd"
+  },
+  {
+    "name": "Bayfield-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11525,
+    "sha256": "c121a64e5e5cec2518f22e0dfd15500ff5d52fbfc6fbe736b5c7db6135ece2f4"
+  },
+  {
+    "name": "Willow-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11476,
+    "sha256": "273644cc34564f1180ab3e792bcf396f4ed9bd9dc5da0295d72ad0233026ad7d"
+  },
+  {
+    "name": "Hawthorn-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11485,
+    "sha256": "381f41389857b1f52b0ca3c13d4103196b049311fcd977d417dd5bab0c0100a8"
+  },
+  {
+    "name": "Copper-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11368,
+    "sha256": "45ff66089fd00d25a68743184fbdeb8d0d40cf70169b80ce32234466ef2bb1ae"
+  },
+  {
+    "name": "Indigo-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11394,
+    "sha256": "4d6f2686a783c97370dae53c915a7c781914b063c3d4abfb945dfa9f027b5041"
+  },
+  {
+    "name": "Foxglove-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11489,
+    "sha256": "1fdfa324c89b377ad9afa896805583b6ab45c1074d56ae373b638652972e6748"
+  },
+  {
+    "name": "Sparrow-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11539,
+    "sha256": "8951e589a3ed17f30edc987df3a56df8020cb248d0abc33aa4f5fd3073fadbf1"
+  },
+  {
+    "name": "Solstice-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11425,
+    "sha256": "7afe1ebd2ccc8166652e17b3023e6360603d589e7a49752e2fa66c30d083a5dc"
+  },
+  {
+    "name": "Harbor-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11395,
+    "sha256": "4f14624ed2bdfc0c23178e37812bc7c7a9d9f3d3568f53460fa771ca6c321860"
+  },
+  {
+    "name": "Linden-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11414,
+    "sha256": "35bee479091904b79d16d873eee6e9da55d065d1eb820d839ffdbc2d2d7ccb4f"
+  },
+  {
+    "name": "Maple-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11383,
+    "sha256": "b79d2ed282749182f6fcce4111ce1b455037ec0496fee57424e65644daa445af"
+  },
+  {
+    "name": "Silverpine-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11533,
+    "sha256": "11db9d7411249bc02f5e56068ab38e0ee108886ac1c023246dc4ce4bd6c23fd6"
+  },
+  {
+    "name": "Lotus-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11377,
+    "sha256": "f230ea5000c44a9f068304a8285b3d49000f7906a7323e25588591aae7b15b3e"
+  },
+  {
+    "name": "Driftwood-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11509,
+    "sha256": "a81a27495a53bd8753709aa98904edc49be81be6882bdf6d1e8de46eb233120d"
+  },
+  {
+    "name": "Cedar-operations.pdf",
+    "group": "main",
+    "pages": 6,
+    "contentType": "application/pdf",
+    "size": 11411,
+    "sha256": "fa7582b6c0ad1d7a88ef7df86e6f20e6f262cac28bd23cbbe4d671511ebb9dc0"
+  },
+  {
+    "name": "Juniper-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9672,
+    "sha256": "7cea93aa319794905a30f132c06d2d338aa81ae1f3a063ff245d64ae0589e00f"
+  },
+  {
+    "name": "Juniper-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8329,
+    "sha256": "654a6b0e72e57253eb86ff0ffb4a57a0593d0fc3b1b401f7b8c296b7ac677dfb"
+  },
+  {
+    "name": "Cobalt-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9669,
+    "sha256": "9d8dc458ce262e323218d5f32ca1602b869602bd713e6c500995b5a00e4974d4"
+  },
+  {
+    "name": "Cobalt-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8330,
+    "sha256": "f43d4277a65e8ab2179763ed0baa1e5d98ae34f8fe17446572a41f1cea8f32c7"
+  },
+  {
+    "name": "Pelican-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9672,
+    "sha256": "dca90ca1cc955cfe5ad12ef07cd6ecc0512e25d3c0d1198c92f4889b784cd120"
+  },
+  {
+    "name": "Pelican-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8330,
+    "sha256": "582d78f61a7060a689b9ccfbc4006f55359153b0fa29e40d0536ec88c40ed828"
+  },
+  {
+    "name": "Kestrel-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9673,
+    "sha256": "e3d6e7d6b15133d3063e8f15f9fb35bc29bbaa9a01cde647cfc48c9a44585dd7"
+  },
+  {
+    "name": "Kestrel-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8333,
+    "sha256": "68c7746456ec39f7630d578234e24e82756c0e3b0207062135dfaf6062e52fab"
+  },
+  {
+    "name": "Magnolia-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9673,
+    "sha256": "a0933743a5e267bb00f966e4048440beaebe8cb8170ec3bafed4e64c887878a5"
+  },
+  {
+    "name": "Magnolia-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8338,
+    "sha256": "d3441c3c6e6cfb95f54430bf821d646470e9e669fc40cf217d757fa6c468ce84"
+  },
+  {
+    "name": "Quartz-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9672,
+    "sha256": "64ed0a68855eaf363550883dd07db1862fbc0148686ef3b1dbb5d3716095b2f6"
+  },
+  {
+    "name": "Quartz-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8350,
+    "sha256": "b8383fe0a2252543c229bef39fc2d0af896888a3ec8e6c52ff8eeffe3fafe057"
+  },
+  {
+    "name": "Saffron-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9672,
+    "sha256": "42f951ecf3e2a0dbd465641a0a7c642b7139be55f4fd6d8d7d2cdaf54d394a16"
+  },
+  {
+    "name": "Saffron-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8349,
+    "sha256": "d111c7e7d915cf467b050d6dbcf6cadfbbdffa3e03153d048269eb271a156ed5"
+  },
+  {
+    "name": "Tidepool-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9672,
+    "sha256": "1e4114d89c3e411ca64b39ebfe598021a4d7f25544bbbe5169e02f997ae3d8a1"
+  },
+  {
+    "name": "Tidepool-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8354,
+    "sha256": "f10c6715b1f240d33d53a3f29e2fe7ed4c8caadfc698d392b100cd53ee76eca9"
+  },
+  {
+    "name": "Bluebell-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9671,
+    "sha256": "ff365daa5bad2c655691419884d9fa3135d18c125b5c5917f66a83e698f59817"
+  },
+  {
+    "name": "Bluebell-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8358,
+    "sha256": "b725ccc5132c3e3fabbe5186df0fee6b918245aa2170ccfd7897f89a8532ffcf"
+  },
+  {
+    "name": "Glacier-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9671,
+    "sha256": "4d6bee36cf58ec29e4974f3bb61d619023f5ecca15d5816310349da5d272e99e"
+  },
+  {
+    "name": "Glacier-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8348,
+    "sha256": "88a2a2e77ccc4fe447a66a733661b240efc9d55275f84f916ca999d97b613888"
+  },
+  {
+    "name": "Meadow-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9672,
+    "sha256": "7d8f43a34ad3df90f118157d970219ea98600bdeda6efd0a46d9718a5ed5a516"
+  },
+  {
+    "name": "Meadow-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8345,
+    "sha256": "179d498178dd905d6b8484d5d9b323edb43c6afb95c98b11a09cefc7d217152e"
+  },
+  {
+    "name": "Spruce-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9671,
+    "sha256": "71ba37ed631a958995a3e9b3529589de78d43231cf8d5bbbd3bdd7ae7008e9e1"
+  },
+  {
+    "name": "Spruce-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8341,
+    "sha256": "2f0cb433044da8861eb46c78791758539672dbbc2940663849854e84c6739567"
+  },
+  {
+    "name": "Topaz-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9671,
+    "sha256": "7e274c8b0b9c05dc0bf5b8b58f552319983ac2396bf3ac9691feb6d0a9368005"
+  },
+  {
+    "name": "Topaz-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8345,
+    "sha256": "ae993e6ec5595c5518c86ecda4b3c984abf288e7d28c08d4161909e1b40e3983"
+  },
+  {
+    "name": "Monarch-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9672,
+    "sha256": "3f985972010426520cca089c4a5268fbb6360b29178b5bd90431a07310709414"
+  },
+  {
+    "name": "Monarch-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8342,
+    "sha256": "e0f0296c0bc9fa6e5457946e5c2c4c75a5b13591e20d899e623d8f7df0ab9b4a"
+  },
+  {
+    "name": "Redwood-agreement.docx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 9674,
+    "sha256": "b4e2372fed55a2a72e7b5ad8823794271fc8ed76d02c57ca3b740d8366dbe0ed"
+  },
+  {
+    "name": "Redwood-stock.xlsx",
+    "group": "main",
+    "pages": 0,
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 8343,
+    "sha256": "204ee9e948fcfa1651e4248e379d25c9ff586d9141592beae357aabc954bc29a"
+  },
+  {
+    "name": "Juniper-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "4f0910cb7e7caeb568f2cb01572b6735dbabcb90a9f2d300ce3fcb7c811f26f7"
+  },
+  {
+    "name": "Cobalt-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 1986,
+    "sha256": "f658350d683912a2e6d5d4949383ba74228cf56c94c32fb4d93a4b00cf2f62b3"
+  },
+  {
+    "name": "Pelican-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "5e815d0a1033386b385a7745b6722240bbca8bf4fed04dbdd071059788693c22"
+  },
+  {
+    "name": "Kestrel-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "27f0854337517ad53e1039f8b43ddc49cac4073017c01279c9a393959b409aa5"
+  },
+  {
+    "name": "Magnolia-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2096,
+    "sha256": "e16c0b052e171936e90dd1c69a4c23941673fc08ffe12a02c917e991fe26fd7a"
+  },
+  {
+    "name": "Quartz-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 1986,
+    "sha256": "cf8aa0c6afb86e8890783e2a26a1839f073bc611cb13755728e1397632eb0ce2"
+  },
+  {
+    "name": "Saffron-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2056,
+    "sha256": "13b665154d17ada1c54f701f86a44c7e7f6a9d2078de2b589af2a0384f0b41bb"
+  },
+  {
+    "name": "Tidepool-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2151,
+    "sha256": "622d0b766530bedb690d8fd085dac64bdce688c74339595fc181629676ee5859"
+  },
+  {
+    "name": "Bluebell-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2151,
+    "sha256": "c007b9f10bdafc44e850122fba7b09197b90e36d153c12296e2a2925cada0a48"
+  },
+  {
+    "name": "Glacier-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2096,
+    "sha256": "d1de66ab1ef2bb3ea0841a0f78761f488c3f4aa464cf6de53f5f4216a41319a8"
+  },
+  {
+    "name": "Meadow-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "87feb27fcf4194f2e4d8901961282807c1a516fdc4f3a13cb7d5fd58dfb68668"
+  },
+  {
+    "name": "Spruce-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "97408f7cce85a400582b78c8fc75a2901a0d454b3d34c83e1a1b1d221506939d"
+  },
+  {
+    "name": "Topaz-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 1986,
+    "sha256": "54a5c8b7a4765b5b1470b4b85b3894e3ba47c5594356d25b38726a6bae80a295"
+  },
+  {
+    "name": "Monarch-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2096,
+    "sha256": "7e253576396b4e39aa5dfbcca0575a8183d9e92ec2863582e91ba6e54deea8a3"
+  },
+  {
+    "name": "Redwood-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2096,
+    "sha256": "28921f0b4bccc26d9a74b96c8a86091336b91c76235d91854d978069fc1f3796"
+  },
+  {
+    "name": "Bayfield-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2151,
+    "sha256": "9edcf006417dbbf2fa81ac9e620f526f082faf1564000457bd6c47957cfc5cbb"
+  },
+  {
+    "name": "Willow-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "b383792bbe8e4003537b4992c0c6e4ab2a328b3fb7d51f9c5c6ee815ff3af1bc"
+  },
+  {
+    "name": "Hawthorn-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2151,
+    "sha256": "9d4cbcb1b80850c484e0a813d3a7c4d2d466b97b10c614ffea58d657d31c2be8"
+  },
+  {
+    "name": "Copper-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "c0ef76306cfd2be0f89690888273f8d20085af531b180c3d4a645f12bda14959"
+  },
+  {
+    "name": "Indigo-shipments.csv",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/csv",
+    "size": 2041,
+    "sha256": "b82e9b20d60dc59fd35aba02d85138b3fc4c3339a4c94de88bb24d4f24a8f79d"
+  },
+  {
+    "name": "Juniper-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 240,
+    "sha256": "eb60f222ecf0dd5764977737681b896757d93c64801afcff5c22170a2d18767d"
+  },
+  {
+    "name": "Cobalt-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 239,
+    "sha256": "47a3100943b84ce47f79c80a06064a7288ab5035d5a9caa2727ac70763c6225c"
+  },
+  {
+    "name": "Pelican-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 240,
+    "sha256": "63452d53d0f00a9c5a3820caad3e1179a000f2e94036fe80f275b74705fb4305"
+  },
+  {
+    "name": "Kestrel-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 240,
+    "sha256": "a1dcd1b3edd107073308c647f2c3c82123d066cf9310e931c66d6dfd95138c8a"
+  },
+  {
+    "name": "Magnolia-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 241,
+    "sha256": "3085b91a3597378f8d9238d384d6baccb846dd33a39bfb2c498184a465e4dded"
+  },
+  {
+    "name": "Quartz-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 239,
+    "sha256": "7a1e97cc954f057815c139c4e832b5be109e4b33d2ff603bf6a0202dec25798a"
+  },
+  {
+    "name": "Saffron-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 240,
+    "sha256": "47ac62950353f5cb00b2b32b61ca4dce9517ac167bc432d230f2a2a33f70df3e"
+  },
+  {
+    "name": "Tidepool-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 241,
+    "sha256": "46d7c5927844fb75ed312156b0625abefbf848da3f26dfab1698a0ea80bc0ffb"
+  },
+  {
+    "name": "Bluebell-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 241,
+    "sha256": "9544aaafa444bf5409acc9bd006acf68adc12d34979ae45a26a97bc6e5f9665b"
+  },
+  {
+    "name": "Glacier-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 240,
+    "sha256": "46a358c9c748be2205c10abf1c27958a56236ffde4a1486a01255a5c9f4aa1e9"
+  },
+  {
+    "name": "Meadow-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 239,
+    "sha256": "f64e6053cf78915c61c1bbc35ecf77a0537b19802bd73364be57fc423b2e481b"
+  },
+  {
+    "name": "Spruce-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 239,
+    "sha256": "5ebd29fe6a9a00b131bde04a4b827ee648eed122933276a1733ca3ad69838ee5"
+  },
+  {
+    "name": "Topaz-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 238,
+    "sha256": "26e531367226a974d2d0f9d1e29dede9a1806d23162c6c98a791ed06f03c6676"
+  },
+  {
+    "name": "Monarch-manual.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 240,
+    "sha256": "a5f12f898560e2ff736857ee383bff0e0f10894862068611565784fe8be4c2bc"
+  },
+  {
+    "name": "Atlas-policy-v1.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 109,
+    "sha256": "7139dca74594ddad72acda36113eefe35556b72a5c706554307c0dacdb35ea6a"
+  },
+  {
+    "name": "Atlas-policy-v2.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 154,
+    "sha256": "fe4ab60c89b3cd4715d207139b19e22361d62afe8a70472571d02abd2935c09f"
+  },
+  {
+    "name": "Third-party-notice.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 125,
+    "sha256": "b40aa8caa65a27a7cfc1d491c39be9c83833047d6654bbd38a78849436927ff0"
+  },
+  {
+    "name": "Private-appendix.txt",
+    "group": "private",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 53,
+    "sha256": "c669c11895daacdc963c754a6967de5061677d968ab83c945d088cc83dd877cd"
+  },
+  {
+    "name": "Withdrawal.txt",
+    "group": "main",
+    "pages": 0,
+    "contentType": "text/plain",
+    "size": 51,
+    "sha256": "3bdee33c972e0ef725c4bc4d8cc27495c844a391a0e70b5035afa797f396b663"
+  },
+  {
+    "name": "Scan-operations.pdf",
+    "group": "scan",
+    "pages": 1,
+    "contentType": "application/pdf",
+    "size": 14582,
+    "sha256": "55dc14599436c957dfb4cae3fc9d122d82319f1753a3765f0de8e17eee4c2cee"
+  }
+]

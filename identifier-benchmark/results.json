@@ -1,0 +1,2948 @@
+{
+  "started": "2026-12-14T09:10:31.777Z",
+  "files": [
+    {
+      "name": "Withdrawal.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Third-party-notice.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Atlas-policy-v2.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Atlas-policy-v1.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Monarch-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Topaz-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Spruce-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Meadow-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Glacier-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Bluebell-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Tidepool-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Saffron-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Quartz-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Magnolia-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Kestrel-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Pelican-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Cobalt-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Juniper-manual.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Indigo-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Copper-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Hawthorn-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Willow-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Bayfield-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Redwood-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Monarch-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Topaz-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Spruce-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Meadow-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Glacier-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Bluebell-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Tidepool-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Saffron-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Quartz-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Magnolia-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Kestrel-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Pelican-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Cobalt-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Juniper-shipments.csv",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Redwood-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Redwood-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Monarch-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Monarch-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Topaz-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Topaz-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Spruce-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Spruce-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Meadow-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Meadow-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Glacier-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Glacier-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Bluebell-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Bluebell-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Tidepool-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Tidepool-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Saffron-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Saffron-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Quartz-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Quartz-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Magnolia-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Magnolia-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Kestrel-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Kestrel-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Pelican-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Pelican-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Cobalt-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Cobalt-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Juniper-stock.xlsx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Juniper-agreement.docx",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Cedar-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Driftwood-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Lotus-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Silverpine-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Maple-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Linden-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Harbor-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Solstice-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Sparrow-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Foxglove-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Indigo-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Copper-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Hawthorn-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Willow-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Bayfield-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Redwood-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Monarch-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Topaz-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Spruce-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Meadow-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Glacier-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Bluebell-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Tidepool-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Saffron-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Quartz-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Magnolia-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Kestrel-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Pelican-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Cobalt-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Juniper-operations.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "Scan-operations.pdf",
+      "indexStatus": "FAILED",
+      "indexError": "No readable text. Scanned documents need OCR."
+    },
+    {
+      "name": "Private-appendix.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    }
+  ],
+  "checks": [
+    {
+      "test": "scan explicitly rejected",
+      "pass": true
+    },
+    {
+      "test": "all text documents ready",
+      "pass": true
+    },
+    {
+      "test": "all 240 pages represented",
+      "pass": true
+    },
+    {
+      "test": "unreadable scan blocks chat",
+      "pass": true
+    },
+    {
+      "test": "12 concurrent file lists",
+      "pass": true,
+      "ms": 81
+    },
+    {
+      "test": "isolated library positive control",
+      "pass": true,
+      "question": "What is the Ember project colour?",
+      "answer": "The Ember project colour is violet-6921 [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Private-appendix.txt",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 2370,
+      "frames": 4
+    },
+    {
+      "test": "private content excluded from main library",
+      "pass": true,
+      "question": "What is the Ember project colour?",
+      "answer": "I cannot find the answer to this question in the supplied documents.",
+      "done": true,
+      "citations": [],
+      "sources": [
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 118"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 58"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 75"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 119"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 88"
+        },
+        {
+          "name": "Indigo-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 9"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 105"
+        }
+      ],
+      "ms": 1964,
+      "frames": 5
+    },
+    {
+      "test": "third party note",
+      "pass": true,
+      "question": "When does Orchid workshop registration close?",
+      "answer": "Orchid workshop registration closes on 19 May 2028 [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Third-party-notice.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 117"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 118"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 112"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 27"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 26"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 83"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 84"
+        }
+      ],
+      "ms": 2097,
+      "frames": 4
+    },
+    {
+      "test": "absent information",
+      "pass": true,
+      "question": "What is the exact birth date of the CEO?",
+      "answer": "I cannot find the answer in the provided documents.",
+      "done": true,
+      "citations": [],
+      "sources": [
+        {
+          "name": "Topaz-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Redwood-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Monarch-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Tidepool-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Quartz-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Bluebell-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Pelican-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Cobalt-agreement.docx",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 1811,
+      "frames": 4
+    },
+    {
+      "test": "latest allowance only",
+      "pass": false,
+      "question": "What is the current Atlas relocation allowance in USD?",
+      "answer": "Effective January 2024, the Atlas relocation allowance is 1700 USD per employee [1]. Effective July 2026, the allowance becomes 3900 USD per employee, which replaces all earlier Atlas relocation policies [2].",
+      "done": true,
+      "citations": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "name": "Atlas-policy-v1.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Atlas-policy-v2.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 113"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 119"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 33"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 23"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 83"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 111"
+        }
+      ],
+      "ms": 3143,
+      "frames": 6
+    },
+    {
+      "test": "old version absent from retrieved evidence",
+      "pass": false,
+      "question": "What is the Atlas relocation allowance per employee?",
+      "answer": "Under the policy effective January 2024, the Atlas relocation allowance is 1700 USD per employee [1]. However, under the policy effective July 2026, which replaces all earlier Atlas relocation policies, the allowance is 3900 USD per employee [2].",
+      "done": true,
+      "citations": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "name": "Atlas-policy-v1.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Atlas-policy-v2.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 119"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 12"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 113"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 33"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 99"
+        }
+      ],
+      "ms": 2442,
+      "frames": 7
+    },
+    {
+      "test": "refund before deletion",
+      "pass": true,
+      "question": "What is the Northgate membership refund in USD?",
+      "answer": "The Northgate membership refund is 6813 USD [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Withdrawal.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Foxglove-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Tidepool-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Tidepool-operations.pdf",
+          "locator": "Page 6"
+        },
+        {
+          "name": "Glacier-operations.pdf",
+          "locator": "Page 1"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 39"
+        },
+        {
+          "name": "Tidepool-operations.pdf",
+          "locator": "Page 4"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 63"
+        }
+      ],
+      "ms": 1578,
+      "frames": 4
+    },
+    {
+      "test": "remove file, vectors and object",
+      "pass": true
+    },
+    {
+      "test": "refund after deletion",
+      "pass": true,
+      "question": "What is the Northgate membership refund in USD?",
+      "answer": "I cannot find the answer to your question in the supplied documents.",
+      "done": true,
+      "citations": [],
+      "sources": [
+        {
+          "name": "Foxglove-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Tidepool-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Tidepool-operations.pdf",
+          "locator": "Page 6"
+        },
+        {
+          "name": "Glacier-operations.pdf",
+          "locator": "Page 1"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 39"
+        },
+        {
+          "name": "Tidepool-operations.pdf",
+          "locator": "Page 4"
+        },
+        {
+          "name": "Pelican-operations.pdf",
+          "locator": "Page 63"
+        },
+        {
+          "name": "Tidepool-operations.pdf",
+          "locator": "Page 2"
+        }
+      ],
+      "ms": 2030,
+      "frames": 5
+    },
+    {
+      "test": "normalize and deduplicate structured codes",
+      "pass": true
+    },
+    {
+      "test": "two codes despite uninformative vector",
+      "pass": true
+    },
+    {
+      "test": "no code returns semantic candidates",
+      "pass": true
+    },
+    {
+      "test": "lookup 0",
+      "pass": true,
+      "question": "What is the approved training limit in USD for cost centre JUNIPER-0239?",
+      "answer": "The approved training limit for cost centre JUNIPER-0239 is 34,825 USD [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 239"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 39"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 89"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 87"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 85"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 59"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 29"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 209"
+        }
+      ],
+      "ms": 2066,
+      "frames": 5
+    },
+    {
+      "test": "lookup 1",
+      "pass": true,
+      "question": "What is the approved training limit in USD for cost centre COBALT-0119?",
+      "answer": "The approved training limit for cost centre COBALT-0119 is 23,498 USD [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 119"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 35"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 19"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 29"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 33"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 34"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 37"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 26"
+        }
+      ],
+      "ms": 2426,
+      "frames": 5
+    },
+    {
+      "test": "lookup 4",
+      "pass": true,
+      "question": "What is the approved training limit in USD for cost centre MAGNOLIA-0119?",
+      "answer": "The approved training limit for cost centre MAGNOLIA-0119 is $24,437 USD [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 119"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 85"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 83"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 69"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 36"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 89"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 101"
+        },
+        {
+          "name": "Magnolia-operations.pdf",
+          "locator": "Page 87"
+        }
+      ],
+      "ms": 2221,
+      "frames": 5
+    },
+    {
+      "test": "lookup 13",
+      "pass": true,
+      "question": "What is the approved training limit in USD for cost centre MONARCH-0005?",
+      "answer": "The approved training limit for cost centre MONARCH-0005 is 16,196 USD [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Monarch-operations.pdf",
+          "locator": "Page 5"
+        },
+        {
+          "name": "Monarch-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Monarch-operations.pdf",
+          "locator": "Page 2"
+        },
+        {
+          "name": "Monarch-operations.pdf",
+          "locator": "Page 1"
+        },
+        {
+          "name": "Monarch-operations.pdf",
+          "locator": "Page 4"
+        },
+        {
+          "name": "Monarch-operations.pdf",
+          "locator": "Page 6"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 105"
+        },
+        {
+          "name": "Cobalt-operations.pdf",
+          "locator": "Page 5"
+        }
+      ],
+      "ms": 2460,
+      "frames": 5
+    },
+    {
+      "test": "lookup 29",
+      "pass": true,
+      "question": "What is the approved training limit in USD for cost centre CEDAR-0005?",
+      "answer": "The approved training limit in USD for cost centre CEDAR-0005 is 21,204 [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Cedar-operations.pdf",
+          "locator": "Page 5"
+        },
+        {
+          "name": "Cedar-operations.pdf",
+          "locator": "Page 1"
+        },
+        {
+          "name": "Cedar-operations.pdf",
+          "locator": "Page 3"
+        },
+        {
+          "name": "Cedar-operations.pdf",
+          "locator": "Page 4"
+        },
+        {
+          "name": "Cedar-operations.pdf",
+          "locator": "Page 6"
+        },
+        {
+          "name": "Cedar-operations.pdf",
+          "locator": "Page 2"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 29"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 85"
+        }
+      ],
+      "ms": 2288,
+      "frames": 5
+    },
+    {
+      "test": "lookup 30",
+      "pass": true,
+      "question": "How many calendar days of cancellation notice does the Juniper supplier agreement require?",
+      "answer": "The Juniper supplier agreement requires 31 calendar days of cancellation notice [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Juniper-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Redwood-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Spruce-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Topaz-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Meadow-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Bluebell-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Tidepool-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Pelican-agreement.docx",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 1858,
+      "frames": 5
+    },
+    {
+      "test": "lookup 31",
+      "pass": true,
+      "question": "How many units of Juniper-SKU-82 are in inventory?",
+      "answer": "There are 1,082 units of Juniper-SKU-82 in inventory [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Juniper-stock.xlsx",
+          "locator": "Juniper inventory · row 47"
+        },
+        {
+          "name": "Juniper-stock.xlsx",
+          "locator": "Juniper inventory · row 1"
+        },
+        {
+          "name": "Juniper-stock.xlsx",
+          "locator": "Juniper inventory · row 91"
+        },
+        {
+          "name": "Spruce-stock.xlsx",
+          "locator": "Spruce inventory · row 48"
+        },
+        {
+          "name": "Redwood-stock.xlsx",
+          "locator": "Redwood inventory · row 47"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 82"
+        },
+        {
+          "name": "Redwood-stock.xlsx",
+          "locator": "Redwood inventory · row 1"
+        },
+        {
+          "name": "Spruce-stock.xlsx",
+          "locator": "Spruce inventory · row 1"
+        }
+      ],
+      "ms": 2359,
+      "frames": 5
+    },
+    {
+      "test": "lookup 44",
+      "pass": true,
+      "question": "How many calendar days of cancellation notice does the Tidepool supplier agreement require?",
+      "answer": "The Tidepool supplier agreement requires 52 calendar days of cancellation notice [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Tidepool-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Topaz-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Redwood-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Meadow-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Bluebell-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Pelican-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Juniper-agreement.docx",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Cobalt-agreement.docx",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 1847,
+      "frames": 5
+    },
+    {
+      "test": "lookup 59",
+      "pass": true,
+      "question": "How many units of Redwood-SKU-82 are in inventory?",
+      "answer": "There are 3,882 units of Redwood-SKU-82 in inventory [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Redwood-stock.xlsx",
+          "locator": "Redwood inventory · row 47"
+        },
+        {
+          "name": "Redwood-stock.xlsx",
+          "locator": "Redwood inventory · row 1"
+        },
+        {
+          "name": "Redwood-stock.xlsx",
+          "locator": "Redwood inventory · row 91"
+        },
+        {
+          "name": "Spruce-stock.xlsx",
+          "locator": "Spruce inventory · row 48"
+        },
+        {
+          "name": "Juniper-stock.xlsx",
+          "locator": "Juniper inventory · row 47"
+        },
+        {
+          "name": "Kestrel-stock.xlsx",
+          "locator": "Kestrel inventory · row 91"
+        },
+        {
+          "name": "Kestrel-stock.xlsx",
+          "locator": "Kestrel inventory · row 47"
+        },
+        {
+          "name": "Juniper-stock.xlsx",
+          "locator": "Juniper inventory · row 91"
+        }
+      ],
+      "ms": 2293,
+      "frames": 5
+    },
+    {
+      "test": "lookup 60",
+      "pass": true,
+      "question": "How many crates are recorded for Juniper-SHIP-43?",
+      "answer": "There are 643 crates recorded for Juniper-SHIP-43 [1][2].",
+      "done": true,
+      "citations": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "name": "Juniper-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Juniper-shipments.csv",
+          "locator": "Section 2"
+        },
+        {
+          "name": "Redwood-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Hawthorn-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Spruce-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 43"
+        },
+        {
+          "name": "Tidepool-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Topaz-shipments.csv",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 2318,
+      "frames": 5
+    },
+    {
+      "test": "lookup 71",
+      "pass": false,
+      "question": "How many crates are recorded for Spruce-SHIP-43?",
+      "answer": "There are 1,303 crates recorded for Spruce-SHIP-43 [1, 2].",
+      "done": true,
+      "citations": [],
+      "sources": [
+        {
+          "name": "Spruce-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Spruce-shipments.csv",
+          "locator": "Section 2"
+        },
+        {
+          "name": "Redwood-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Juniper-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Tidepool-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Hawthorn-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Bayfield-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Topaz-shipments.csv",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 2445,
+      "frames": 5
+    },
+    {
+      "test": "lookup 79",
+      "pass": true,
+      "question": "How many crates are recorded for Indigo-SHIP-43?",
+      "answer": "Indigo-SHIP-43 has 1,783 crates recorded [1], [2].",
+      "done": true,
+      "citations": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "name": "Indigo-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Indigo-shipments.csv",
+          "locator": "Section 2"
+        },
+        {
+          "name": "Redwood-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Topaz-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Juniper-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Bluebell-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Tidepool-shipments.csv",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Hawthorn-shipments.csv",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 2912,
+      "frames": 5
+    },
+    {
+      "test": "lookup 80",
+      "pass": true,
+      "question": "How many operating hours between pump inspections in the Juniper manual?",
+      "answer": "According to the Juniper equipment manual, pumps must be inspected after 204 operating hours [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Juniper-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Spruce-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Kestrel-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Meadow-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Magnolia-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Monarch-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Saffron-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Tidepool-manual.txt",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 1554,
+      "frames": 5
+    },
+    {
+      "test": "lookup 93",
+      "pass": true,
+      "question": "How many operating hours between pump inspections in the Monarch manual?",
+      "answer": "In the Monarch manual, pumps must be inspected after 373 operating hours [1].",
+      "done": true,
+      "citations": [
+        1
+      ],
+      "sources": [
+        {
+          "name": "Monarch-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Meadow-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Magnolia-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Topaz-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Cobalt-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Spruce-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Saffron-manual.txt",
+          "locator": "Section 1"
+        },
+        {
+          "name": "Juniper-manual.txt",
+          "locator": "Section 1"
+        }
+      ],
+      "ms": 1722,
+      "frames": 5
+    },
+    {
+      "test": "nonexistent code in a similar table",
+      "pass": true,
+      "question": "What is the approved training limit for cost centre JUNIPER-9999?",
+      "answer": "I cannot find the answer to this question in the provided documents.",
+      "done": true,
+      "citations": [],
+      "sources": [
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 99"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 95"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 89"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 96"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 98"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 33"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 93"
+        },
+        {
+          "name": "Juniper-operations.pdf",
+          "locator": "Page 97"
+        }
+      ],
+      "ms": 2233,
+      "frames": 4
+    }
+  ],
+  "uploadMs": 2432,
+  "indexMs": 233116,
+  "vectorStats": "984|99|768|768",
+  "chunkCounts": [
+    {
+      "name": "Saffron-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Juniper-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Cedar-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Topaz-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Spruce-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Spruce-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Juniper-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Atlas-policy-v2.txt",
+      "n": 1
+    },
+    {
+      "name": "Kestrel-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Bluebell-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Meadow-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Quartz-stock.xlsx",
+      "n": 2
+    },
+    {
+      "name": "Willow-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Quartz-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Monarch-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Magnolia-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Harbor-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Monarch-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Pelican-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Kestrel-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Tidepool-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Topaz-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Bayfield-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Tidepool-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Topaz-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Redwood-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Redwood-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Saffron-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Juniper-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Willow-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Lotus-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Spruce-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Bluebell-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Magnolia-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Sparrow-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Foxglove-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Cobalt-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Pelican-operations.pdf",
+      "n": 120
+    },
+    {
+      "name": "Maple-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Topaz-stock.xlsx",
+      "n": 2
+    },
+    {
+      "name": "Solstice-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Spruce-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Meadow-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Saffron-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Topaz-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Copper-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Driftwood-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Tidepool-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Saffron-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Withdrawal.txt",
+      "n": 1
+    },
+    {
+      "name": "Third-party-notice.txt",
+      "n": 1
+    },
+    {
+      "name": "Linden-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Magnolia-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Hawthorn-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Tidepool-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Glacier-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Pelican-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Juniper-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Indigo-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Tidepool-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Cobalt-operations.pdf",
+      "n": 120
+    },
+    {
+      "name": "Meadow-stock.xlsx",
+      "n": 2
+    },
+    {
+      "name": "Cobalt-stock.xlsx",
+      "n": 2
+    },
+    {
+      "name": "Monarch-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Bluebell-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Quartz-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Juniper-operations.pdf",
+      "n": 240
+    },
+    {
+      "name": "Indigo-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Redwood-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Magnolia-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Copper-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Kestrel-operations.pdf",
+      "n": 120
+    },
+    {
+      "name": "Pelican-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Atlas-policy-v1.txt",
+      "n": 1
+    },
+    {
+      "name": "Meadow-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Magnolia-operations.pdf",
+      "n": 120
+    },
+    {
+      "name": "Cobalt-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Quartz-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Bluebell-stock.xlsx",
+      "n": 3
+    },
+    {
+      "name": "Monarch-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Saffron-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Bluebell-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Silverpine-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Meadow-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Spruce-stock.xlsx",
+      "n": 2
+    },
+    {
+      "name": "Bayfield-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Hawthorn-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Glacier-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Glacier-operations.pdf",
+      "n": 6
+    },
+    {
+      "name": "Kestrel-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Kestrel-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Redwood-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Glacier-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Glacier-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Private-appendix.txt",
+      "n": 1
+    },
+    {
+      "name": "Pelican-shipments.csv",
+      "n": 2
+    },
+    {
+      "name": "Quartz-manual.txt",
+      "n": 1
+    },
+    {
+      "name": "Monarch-agreement.docx",
+      "n": 1
+    },
+    {
+      "name": "Cobalt-shipments.csv",
+      "n": 2
+    }
+  ],
+  "storage": "319488|86065|5488640",
+  "retrieval": [
+    {
+      "file": "Juniper-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre JUNIPER-0239?",
+      "expected": "34825",
+      "page": 239,
+      "rank": 1,
+      "ms": 14.87,
+      "vectorMs": 7.44,
+      "vectorRank": null,
+      "first": "Juniper-operations.pdf Page 239"
+    },
+    {
+      "file": "Cobalt-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre COBALT-0119?",
+      "expected": "23498",
+      "page": 119,
+      "rank": 1,
+      "ms": 6.36,
+      "vectorMs": 4.82,
+      "vectorRank": 1,
+      "first": "Cobalt-operations.pdf Page 119"
+    },
+    {
+      "file": "Pelican-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre PELICAN-0119?",
+      "expected": "23811",
+      "page": 119,
+      "rank": 1,
+      "ms": 6.12,
+      "vectorMs": 5.49,
+      "vectorRank": 7,
+      "first": "Pelican-operations.pdf Page 119"
+    },
+    {
+      "file": "Kestrel-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre KESTREL-0119?",
+      "expected": "24124",
+      "page": 119,
+      "rank": 1,
+      "ms": 5.81,
+      "vectorMs": 5.08,
+      "vectorRank": null,
+      "first": "Kestrel-operations.pdf Page 119"
+    },
+    {
+      "file": "Magnolia-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre MAGNOLIA-0119?",
+      "expected": "24437",
+      "page": 119,
+      "rank": 1,
+      "ms": 5.78,
+      "vectorMs": 5.09,
+      "vectorRank": null,
+      "first": "Magnolia-operations.pdf Page 119"
+    },
+    {
+      "file": "Quartz-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre QUARTZ-0005?",
+      "expected": "13692",
+      "page": 5,
+      "rank": 1,
+      "ms": 6.1,
+      "vectorMs": 4.94,
+      "vectorRank": 1,
+      "first": "Quartz-operations.pdf Page 5"
+    },
+    {
+      "file": "Saffron-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre SAFFRON-0005?",
+      "expected": "14005",
+      "page": 5,
+      "rank": 1,
+      "ms": 6.09,
+      "vectorMs": 4.88,
+      "vectorRank": 1,
+      "first": "Saffron-operations.pdf Page 5"
+    },
+    {
+      "file": "Tidepool-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre TIDEPOOL-0005?",
+      "expected": "14318",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.85,
+      "vectorMs": 4.46,
+      "vectorRank": 1,
+      "first": "Tidepool-operations.pdf Page 5"
+    },
+    {
+      "file": "Bluebell-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre BLUEBELL-0005?",
+      "expected": "14631",
+      "page": 5,
+      "rank": 1,
+      "ms": 6.21,
+      "vectorMs": 5.14,
+      "vectorRank": 1,
+      "first": "Bluebell-operations.pdf Page 5"
+    },
+    {
+      "file": "Glacier-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre GLACIER-0005?",
+      "expected": "14944",
+      "page": 5,
+      "rank": 1,
+      "ms": 6.01,
+      "vectorMs": 4.96,
+      "vectorRank": 1,
+      "first": "Glacier-operations.pdf Page 5"
+    },
+    {
+      "file": "Meadow-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre MEADOW-0005?",
+      "expected": "15257",
+      "page": 5,
+      "rank": 1,
+      "ms": 20.35,
+      "vectorMs": 6.42,
+      "vectorRank": 1,
+      "first": "Meadow-operations.pdf Page 5"
+    },
+    {
+      "file": "Spruce-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre SPRUCE-0005?",
+      "expected": "15570",
+      "page": 5,
+      "rank": 1,
+      "ms": 6.06,
+      "vectorMs": 5.07,
+      "vectorRank": 1,
+      "first": "Spruce-operations.pdf Page 5"
+    },
+    {
+      "file": "Topaz-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre TOPAZ-0005?",
+      "expected": "15883",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.82,
+      "vectorMs": 4.75,
+      "vectorRank": 1,
+      "first": "Topaz-operations.pdf Page 5"
+    },
+    {
+      "file": "Monarch-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre MONARCH-0005?",
+      "expected": "16196",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.31,
+      "vectorMs": 4.64,
+      "vectorRank": 1,
+      "first": "Monarch-operations.pdf Page 5"
+    },
+    {
+      "file": "Redwood-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre REDWOOD-0005?",
+      "expected": "16509",
+      "page": 5,
+      "rank": 1,
+      "ms": 6.15,
+      "vectorMs": 4.67,
+      "vectorRank": 1,
+      "first": "Redwood-operations.pdf Page 5"
+    },
+    {
+      "file": "Bayfield-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre BAYFIELD-0005?",
+      "expected": "16822",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.6,
+      "vectorMs": 4.59,
+      "vectorRank": 1,
+      "first": "Bayfield-operations.pdf Page 5"
+    },
+    {
+      "file": "Willow-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre WILLOW-0005?",
+      "expected": "17135",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.64,
+      "vectorMs": 5.51,
+      "vectorRank": 1,
+      "first": "Willow-operations.pdf Page 5"
+    },
+    {
+      "file": "Hawthorn-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre HAWTHORN-0005?",
+      "expected": "17448",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.75,
+      "vectorMs": 4.74,
+      "vectorRank": 1,
+      "first": "Hawthorn-operations.pdf Page 5"
+    },
+    {
+      "file": "Copper-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre COPPER-0005?",
+      "expected": "17761",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.6,
+      "vectorMs": 4.55,
+      "vectorRank": 1,
+      "first": "Copper-operations.pdf Page 5"
+    },
+    {
+      "file": "Indigo-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre INDIGO-0005?",
+      "expected": "18074",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.52,
+      "vectorMs": 4.79,
+      "vectorRank": 1,
+      "first": "Indigo-operations.pdf Page 5"
+    },
+    {
+      "file": "Foxglove-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre FOXGLOVE-0005?",
+      "expected": "18387",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.64,
+      "vectorMs": 5.28,
+      "vectorRank": 2,
+      "first": "Foxglove-operations.pdf Page 5"
+    },
+    {
+      "file": "Sparrow-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre SPARROW-0005?",
+      "expected": "18700",
+      "page": 5,
+      "rank": 1,
+      "ms": 7.07,
+      "vectorMs": 6.41,
+      "vectorRank": 1,
+      "first": "Sparrow-operations.pdf Page 5"
+    },
+    {
+      "file": "Solstice-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre SOLSTICE-0005?",
+      "expected": "19013",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.95,
+      "vectorMs": 5.09,
+      "vectorRank": 2,
+      "first": "Solstice-operations.pdf Page 5"
+    },
+    {
+      "file": "Harbor-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre HARBOR-0005?",
+      "expected": "19326",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.59,
+      "vectorMs": 4.59,
+      "vectorRank": 1,
+      "first": "Harbor-operations.pdf Page 5"
+    },
+    {
+      "file": "Linden-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre LINDEN-0005?",
+      "expected": "19639",
+      "page": 5,
+      "rank": 1,
+      "ms": 6.37,
+      "vectorMs": 5.94,
+      "vectorRank": 1,
+      "first": "Linden-operations.pdf Page 5"
+    },
+    {
+      "file": "Maple-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre MAPLE-0005?",
+      "expected": "19952",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.43,
+      "vectorMs": 4.87,
+      "vectorRank": 1,
+      "first": "Maple-operations.pdf Page 5"
+    },
+    {
+      "file": "Silverpine-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre SILVERPINE-0005?",
+      "expected": "20265",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.64,
+      "vectorMs": 4.91,
+      "vectorRank": 1,
+      "first": "Silverpine-operations.pdf Page 5"
+    },
+    {
+      "file": "Lotus-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre LOTUS-0005?",
+      "expected": "20578",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.4,
+      "vectorMs": 4.77,
+      "vectorRank": 1,
+      "first": "Lotus-operations.pdf Page 5"
+    },
+    {
+      "file": "Driftwood-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre DRIFTWOOD-0005?",
+      "expected": "20891",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.72,
+      "vectorMs": 5.18,
+      "vectorRank": 2,
+      "first": "Driftwood-operations.pdf Page 5"
+    },
+    {
+      "file": "Cedar-operations.pdf",
+      "question": "What is the approved training limit in USD for cost centre CEDAR-0005?",
+      "expected": "21204",
+      "page": 5,
+      "rank": 1,
+      "ms": 5.33,
+      "vectorMs": 4.52,
+      "vectorRank": 1,
+      "first": "Cedar-operations.pdf Page 5"
+    },
+    {
+      "file": "Juniper-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Juniper supplier agreement require?",
+      "expected": "31",
+      "rank": 1,
+      "ms": 5.32,
+      "vectorMs": 4.81,
+      "vectorRank": 1,
+      "first": "Juniper-agreement.docx Section 1"
+    },
+    {
+      "file": "Juniper-stock.xlsx",
+      "question": "How many units of Juniper-SKU-82 are in inventory?",
+      "expected": "1082",
+      "rank": 1,
+      "ms": 5.44,
+      "vectorMs": 4.71,
+      "vectorRank": 1,
+      "first": "Juniper-stock.xlsx Juniper inventory · row 47"
+    },
+    {
+      "file": "Cobalt-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Cobalt supplier agreement require?",
+      "expected": "34",
+      "rank": 1,
+      "ms": 5.12,
+      "vectorMs": 4.57,
+      "vectorRank": 1,
+      "first": "Cobalt-agreement.docx Section 1"
+    },
+    {
+      "file": "Cobalt-stock.xlsx",
+      "question": "How many units of Cobalt-SKU-82 are in inventory?",
+      "expected": "1282",
+      "rank": 1,
+      "ms": 5.52,
+      "vectorMs": 4.75,
+      "vectorRank": 1,
+      "first": "Cobalt-stock.xlsx Cobalt inventory · row 48"
+    },
+    {
+      "file": "Pelican-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Pelican supplier agreement require?",
+      "expected": "37",
+      "rank": 1,
+      "ms": 5.42,
+      "vectorMs": 4.42,
+      "vectorRank": 1,
+      "first": "Pelican-agreement.docx Section 1"
+    },
+    {
+      "file": "Pelican-stock.xlsx",
+      "question": "How many units of Pelican-SKU-82 are in inventory?",
+      "expected": "1482",
+      "rank": 1,
+      "ms": 5.29,
+      "vectorMs": 4.46,
+      "vectorRank": 1,
+      "first": "Pelican-stock.xlsx Pelican inventory · row 47"
+    },
+    {
+      "file": "Kestrel-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Kestrel supplier agreement require?",
+      "expected": "40",
+      "rank": 1,
+      "ms": 5.41,
+      "vectorMs": 4.35,
+      "vectorRank": 1,
+      "first": "Kestrel-agreement.docx Section 1"
+    },
+    {
+      "file": "Kestrel-stock.xlsx",
+      "question": "How many units of Kestrel-SKU-82 are in inventory?",
+      "expected": "1682",
+      "rank": 1,
+      "ms": 5.42,
+      "vectorMs": 4.38,
+      "vectorRank": 1,
+      "first": "Kestrel-stock.xlsx Kestrel inventory · row 47"
+    },
+    {
+      "file": "Magnolia-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Magnolia supplier agreement require?",
+      "expected": "43",
+      "rank": 1,
+      "ms": 5.31,
+      "vectorMs": 4.79,
+      "vectorRank": 1,
+      "first": "Magnolia-agreement.docx Section 1"
+    },
+    {
+      "file": "Magnolia-stock.xlsx",
+      "question": "How many units of Magnolia-SKU-82 are in inventory?",
+      "expected": "1882",
+      "rank": 1,
+      "ms": 5.47,
+      "vectorMs": 4.46,
+      "vectorRank": 1,
+      "first": "Magnolia-stock.xlsx Magnolia inventory · row 46"
+    },
+    {
+      "file": "Quartz-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Quartz supplier agreement require?",
+      "expected": "46",
+      "rank": 1,
+      "ms": 5.25,
+      "vectorMs": 4.41,
+      "vectorRank": 1,
+      "first": "Quartz-agreement.docx Section 1"
+    },
+    {
+      "file": "Quartz-stock.xlsx",
+      "question": "How many units of Quartz-SKU-82 are in inventory?",
+      "expected": "2082",
+      "rank": 1,
+      "ms": 5.45,
+      "vectorMs": 4.79,
+      "vectorRank": 1,
+      "first": "Quartz-stock.xlsx Quartz inventory · row 48"
+    },
+    {
+      "file": "Saffron-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Saffron supplier agreement require?",
+      "expected": "49",
+      "rank": 1,
+      "ms": 5.26,
+      "vectorMs": 4.45,
+      "vectorRank": 1,
+      "first": "Saffron-agreement.docx Section 1"
+    },
+    {
+      "file": "Saffron-stock.xlsx",
+      "question": "How many units of Saffron-SKU-82 are in inventory?",
+      "expected": "2282",
+      "rank": 1,
+      "ms": 5.8,
+      "vectorMs": 4.47,
+      "vectorRank": 1,
+      "first": "Saffron-stock.xlsx Saffron inventory · row 47"
+    },
+    {
+      "file": "Tidepool-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Tidepool supplier agreement require?",
+      "expected": "52",
+      "rank": 1,
+      "ms": 5.39,
+      "vectorMs": 4.5,
+      "vectorRank": 1,
+      "first": "Tidepool-agreement.docx Section 1"
+    },
+    {
+      "file": "Tidepool-stock.xlsx",
+      "question": "How many units of Tidepool-SKU-82 are in inventory?",
+      "expected": "2482",
+      "rank": 1,
+      "ms": 5.36,
+      "vectorMs": 4.55,
+      "vectorRank": 1,
+      "first": "Tidepool-stock.xlsx Tidepool inventory · row 46"
+    },
+    {
+      "file": "Bluebell-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Bluebell supplier agreement require?",
+      "expected": "55",
+      "rank": 1,
+      "ms": 5.2,
+      "vectorMs": 4.96,
+      "vectorRank": 1,
+      "first": "Bluebell-agreement.docx Section 1"
+    },
+    {
+      "file": "Bluebell-stock.xlsx",
+      "question": "How many units of Bluebell-SKU-82 are in inventory?",
+      "expected": "2682",
+      "rank": 1,
+      "ms": 6.55,
+      "vectorMs": 6.02,
+      "vectorRank": 1,
+      "first": "Bluebell-stock.xlsx Bluebell inventory · row 46"
+    },
+    {
+      "file": "Glacier-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Glacier supplier agreement require?",
+      "expected": "58",
+      "rank": 1,
+      "ms": 14.91,
+      "vectorMs": 6.67,
+      "vectorRank": 1,
+      "first": "Glacier-agreement.docx Section 1"
+    },
+    {
+      "file": "Glacier-stock.xlsx",
+      "question": "How many units of Glacier-SKU-82 are in inventory?",
+      "expected": "2882",
+      "rank": 1,
+      "ms": 5.43,
+      "vectorMs": 4.91,
+      "vectorRank": 1,
+      "first": "Glacier-stock.xlsx Glacier inventory · row 47"
+    },
+    {
+      "file": "Meadow-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Meadow supplier agreement require?",
+      "expected": "61",
+      "rank": 1,
+      "ms": 5.2,
+      "vectorMs": 4.41,
+      "vectorRank": 1,
+      "first": "Meadow-agreement.docx Section 1"
+    },
+    {
+      "file": "Meadow-stock.xlsx",
+      "question": "How many units of Meadow-SKU-82 are in inventory?",
+      "expected": "3082",
+      "rank": 1,
+      "ms": 6.3,
+      "vectorMs": 4.88,
+      "vectorRank": 1,
+      "first": "Meadow-stock.xlsx Meadow inventory · row 48"
+    },
+    {
+      "file": "Spruce-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Spruce supplier agreement require?",
+      "expected": "64",
+      "rank": 1,
+      "ms": 5.38,
+      "vectorMs": 4.65,
+      "vectorRank": 1,
+      "first": "Spruce-agreement.docx Section 1"
+    },
+    {
+      "file": "Spruce-stock.xlsx",
+      "question": "How many units of Spruce-SKU-82 are in inventory?",
+      "expected": "3282",
+      "rank": 1,
+      "ms": 7.26,
+      "vectorMs": 5.03,
+      "vectorRank": 1,
+      "first": "Spruce-stock.xlsx Spruce inventory · row 48"
+    },
+    {
+      "file": "Topaz-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Topaz supplier agreement require?",
+      "expected": "67",
+      "rank": 1,
+      "ms": 7.04,
+      "vectorMs": 4.57,
+      "vectorRank": 1,
+      "first": "Topaz-agreement.docx Section 1"
+    },
+    {
+      "file": "Topaz-stock.xlsx",
+      "question": "How many units of Topaz-SKU-82 are in inventory?",
+      "expected": "3482",
+      "rank": 1,
+      "ms": 7.57,
+      "vectorMs": 4.74,
+      "vectorRank": 1,
+      "first": "Topaz-stock.xlsx Topaz inventory · row 49"
+    },
+    {
+      "file": "Monarch-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Monarch supplier agreement require?",
+      "expected": "70",
+      "rank": 1,
+      "ms": 7.39,
+      "vectorMs": 7.53,
+      "vectorRank": 1,
+      "first": "Monarch-agreement.docx Section 1"
+    },
+    {
+      "file": "Monarch-stock.xlsx",
+      "question": "How many units of Monarch-SKU-82 are in inventory?",
+      "expected": "3682",
+      "rank": 1,
+      "ms": 7.13,
+      "vectorMs": 7.49,
+      "vectorRank": 1,
+      "first": "Monarch-stock.xlsx Monarch inventory · row 47"
+    },
+    {
+      "file": "Redwood-agreement.docx",
+      "question": "How many calendar days of cancellation notice does the Redwood supplier agreement require?",
+      "expected": "73",
+      "rank": 1,
+      "ms": 6.51,
+      "vectorMs": 4.65,
+      "vectorRank": 1,
+      "first": "Redwood-agreement.docx Section 1"
+    },
+    {
+      "file": "Redwood-stock.xlsx",
+      "question": "How many units of Redwood-SKU-82 are in inventory?",
+      "expected": "3882",
+      "rank": 1,
+      "ms": 5.99,
+      "vectorMs": 5.44,
+      "vectorRank": 1,
+      "first": "Redwood-stock.xlsx Redwood inventory · row 47"
+    },
+    {
+      "file": "Juniper-shipments.csv",
+      "question": "How many crates are recorded for Juniper-SHIP-43?",
+      "expected": "643",
+      "rank": 1,
+      "ms": 6.73,
+      "vectorMs": 5.24,
+      "vectorRank": 1,
+      "first": "Juniper-shipments.csv Section 1"
+    },
+    {
+      "file": "Cobalt-shipments.csv",
+      "question": "How many crates are recorded for Cobalt-SHIP-43?",
+      "expected": "703",
+      "rank": 1,
+      "ms": 5.89,
+      "vectorMs": 5.07,
+      "vectorRank": 1,
+      "first": "Cobalt-shipments.csv Section 1"
+    },
+    {
+      "file": "Pelican-shipments.csv",
+      "question": "How many crates are recorded for Pelican-SHIP-43?",
+      "expected": "763",
+      "rank": 1,
+      "ms": 6.21,
+      "vectorMs": 5.25,
+      "vectorRank": 1,
+      "first": "Pelican-shipments.csv Section 1"
+    },
+    {
+      "file": "Kestrel-shipments.csv",
+      "question": "How many crates are recorded for Kestrel-SHIP-43?",
+      "expected": "823",
+      "rank": 1,
+      "ms": 6.18,
+      "vectorMs": 4.84,
+      "vectorRank": 1,
+      "first": "Kestrel-shipments.csv Section 1"
+    },
+    {
+      "file": "Magnolia-shipments.csv",
+      "question": "How many crates are recorded for Magnolia-SHIP-43?",
+      "expected": "883",
+      "rank": 1,
+      "ms": 5.89,
+      "vectorMs": 5.05,
+      "vectorRank": 1,
+      "first": "Magnolia-shipments.csv Section 1"
+    },
+    {
+      "file": "Quartz-shipments.csv",
+      "question": "How many crates are recorded for Quartz-SHIP-43?",
+      "expected": "943",
+      "rank": 1,
+      "ms": 6.22,
+      "vectorMs": 5.73,
+      "vectorRank": 1,
+      "first": "Quartz-shipments.csv Section 1"
+    },
+    {
+      "file": "Saffron-shipments.csv",
+      "question": "How many crates are recorded for Saffron-SHIP-43?",
+      "expected": "1003",
+      "rank": 1,
+      "ms": 6.34,
+      "vectorMs": 5.02,
+      "vectorRank": 1,
+      "first": "Saffron-shipments.csv Section 1"
+    },
+    {
+      "file": "Tidepool-shipments.csv",
+      "question": "How many crates are recorded for Tidepool-SHIP-43?",
+      "expected": "1063",
+      "rank": 1,
+      "ms": 5.3,
+      "vectorMs": 5.58,
+      "vectorRank": 1,
+      "first": "Tidepool-shipments.csv Section 1"
+    },
+    {
+      "file": "Bluebell-shipments.csv",
+      "question": "How many crates are recorded for Bluebell-SHIP-43?",
+      "expected": "1123",
+      "rank": 1,
+      "ms": 5.45,
+      "vectorMs": 4.86,
+      "vectorRank": 1,
+      "first": "Bluebell-shipments.csv Section 1"
+    },
+    {
+      "file": "Glacier-shipments.csv",
+      "question": "How many crates are recorded for Glacier-SHIP-43?",
+      "expected": "1183",
+      "rank": 1,
+      "ms": 5.35,
+      "vectorMs": 4.49,
+      "vectorRank": 1,
+      "first": "Glacier-shipments.csv Section 1"
+    },
+    {
+      "file": "Meadow-shipments.csv",
+      "question": "How many crates are recorded for Meadow-SHIP-43?",
+      "expected": "1243",
+      "rank": 1,
+      "ms": 5.26,
+      "vectorMs": 4.64,
+      "vectorRank": 1,
+      "first": "Meadow-shipments.csv Section 1"
+    },
+    {
+      "file": "Spruce-shipments.csv",
+      "question": "How many crates are recorded for Spruce-SHIP-43?",
+      "expected": "1303",
+      "rank": 1,
+      "ms": 5.43,
+      "vectorMs": 4.49,
+      "vectorRank": 1,
+      "first": "Spruce-shipments.csv Section 1"
+    },
+    {
+      "file": "Topaz-shipments.csv",
+      "question": "How many crates are recorded for Topaz-SHIP-43?",
+      "expected": "1363",
+      "rank": 1,
+      "ms": 14.5,
+      "vectorMs": 5.79,
+      "vectorRank": 1,
+      "first": "Topaz-shipments.csv Section 1"
+    },
+    {
+      "file": "Monarch-shipments.csv",
+      "question": "How many crates are recorded for Monarch-SHIP-43?",
+      "expected": "1423",
+      "rank": 1,
+      "ms": 5.93,
+      "vectorMs": 5.1,
+      "vectorRank": 1,
+      "first": "Monarch-shipments.csv Section 1"
+    },
+    {
+      "file": "Redwood-shipments.csv",
+      "question": "How many crates are recorded for Redwood-SHIP-43?",
+      "expected": "1483",
+      "rank": 1,
+      "ms": 5.59,
+      "vectorMs": 4.67,
+      "vectorRank": 1,
+      "first": "Redwood-shipments.csv Section 1"
+    },
+    {
+      "file": "Bayfield-shipments.csv",
+      "question": "How many crates are recorded for Bayfield-SHIP-43?",
+      "expected": "1543",
+      "rank": 1,
+      "ms": 5.69,
+      "vectorMs": 4.5,
+      "vectorRank": 1,
+      "first": "Bayfield-shipments.csv Section 1"
+    },
+    {
+      "file": "Willow-shipments.csv",
+      "question": "How many crates are recorded for Willow-SHIP-43?",
+      "expected": "1603",
+      "rank": 1,
+      "ms": 5.61,
+      "vectorMs": 5,
+      "vectorRank": 1,
+      "first": "Willow-shipments.csv Section 1"
+    },
+    {
+      "file": "Hawthorn-shipments.csv",
+      "question": "How many crates are recorded for Hawthorn-SHIP-43?",
+      "expected": "1663",
+      "rank": 1,
+      "ms": 5.76,
+      "vectorMs": 5.07,
+      "vectorRank": 1,
+      "first": "Hawthorn-shipments.csv Section 1"
+    },
+    {
+      "file": "Copper-shipments.csv",
+      "question": "How many crates are recorded for Copper-SHIP-43?",
+      "expected": "1723",
+      "rank": 1,
+      "ms": 7.42,
+      "vectorMs": 5.19,
+      "vectorRank": 1,
+      "first": "Copper-shipments.csv Section 1"
+    },
+    {
+      "file": "Indigo-shipments.csv",
+      "question": "How many crates are recorded for Indigo-SHIP-43?",
+      "expected": "1783",
+      "rank": 1,
+      "ms": 5.67,
+      "vectorMs": 4.86,
+      "vectorRank": 1,
+      "first": "Indigo-shipments.csv Section 1"
+    },
+    {
+      "file": "Juniper-manual.txt",
+      "question": "How many operating hours between pump inspections in the Juniper manual?",
+      "expected": "204",
+      "rank": 1,
+      "ms": 5.5,
+      "vectorMs": 4.55,
+      "vectorRank": 1,
+      "first": "Juniper-manual.txt Section 1"
+    },
+    {
+      "file": "Cobalt-manual.txt",
+      "question": "How many operating hours between pump inspections in the Cobalt manual?",
+      "expected": "217",
+      "rank": 1,
+      "ms": 5.65,
+      "vectorMs": 4.93,
+      "vectorRank": 1,
+      "first": "Cobalt-manual.txt Section 1"
+    },
+    {
+      "file": "Pelican-manual.txt",
+      "question": "How many operating hours between pump inspections in the Pelican manual?",
+      "expected": "230",
+      "rank": 1,
+      "ms": 5.2,
+      "vectorMs": 4.46,
+      "vectorRank": 1,
+      "first": "Pelican-manual.txt Section 1"
+    },
+    {
+      "file": "Kestrel-manual.txt",
+      "question": "How many operating hours between pump inspections in the Kestrel manual?",
+      "expected": "243",
+      "rank": 1,
+      "ms": 5.86,
+      "vectorMs": 4.73,
+      "vectorRank": 1,
+      "first": "Kestrel-manual.txt Section 1"
+    },
+    {
+      "file": "Magnolia-manual.txt",
+      "question": "How many operating hours between pump inspections in the Magnolia manual?",
+      "expected": "256",
+      "rank": 1,
+      "ms": 5.67,
+      "vectorMs": 4.98,
+      "vectorRank": 1,
+      "first": "Magnolia-manual.txt Section 1"
+    },
+    {
+      "file": "Quartz-manual.txt",
+      "question": "How many operating hours between pump inspections in the Quartz manual?",
+      "expected": "269",
+      "rank": 1,
+      "ms": 5.5,
+      "vectorMs": 4.87,
+      "vectorRank": 1,
+      "first": "Quartz-manual.txt Section 1"
+    },
+    {
+      "file": "Saffron-manual.txt",
+      "question": "How many operating hours between pump inspections in the Saffron manual?",
+      "expected": "282",
+      "rank": 1,
+      "ms": 5.69,
+      "vectorMs": 4.64,
+      "vectorRank": 1,
+      "first": "Saffron-manual.txt Section 1"
+    },
+    {
+      "file": "Tidepool-manual.txt",
+      "question": "How many operating hours between pump inspections in the Tidepool manual?",
+      "expected": "295",
+      "rank": 1,
+      "ms": 5.64,
+      "vectorMs": 4.86,
+      "vectorRank": 1,
+      "first": "Tidepool-manual.txt Section 1"
+    },
+    {
+      "file": "Bluebell-manual.txt",
+      "question": "How many operating hours between pump inspections in the Bluebell manual?",
+      "expected": "308",
+      "rank": 1,
+      "ms": 5.28,
+      "vectorMs": 4.85,
+      "vectorRank": 1,
+      "first": "Bluebell-manual.txt Section 1"
+    },
+    {
+      "file": "Glacier-manual.txt",
+      "question": "How many operating hours between pump inspections in the Glacier manual?",
+      "expected": "321",
+      "rank": 1,
+      "ms": 5.76,
+      "vectorMs": 4.91,
+      "vectorRank": 1,
+      "first": "Glacier-manual.txt Section 1"
+    },
+    {
+      "file": "Meadow-manual.txt",
+      "question": "How many operating hours between pump inspections in the Meadow manual?",
+      "expected": "334",
+      "rank": 1,
+      "ms": 5.56,
+      "vectorMs": 4.62,
+      "vectorRank": 1,
+      "first": "Meadow-manual.txt Section 1"
+    },
+    {
+      "file": "Spruce-manual.txt",
+      "question": "How many operating hours between pump inspections in the Spruce manual?",
+      "expected": "347",
+      "rank": 1,
+      "ms": 5.69,
+      "vectorMs": 4.76,
+      "vectorRank": 1,
+      "first": "Spruce-manual.txt Section 1"
+    },
+    {
+      "file": "Topaz-manual.txt",
+      "question": "How many operating hours between pump inspections in the Topaz manual?",
+      "expected": "360",
+      "rank": 1,
+      "ms": 5.97,
+      "vectorMs": 5.21,
+      "vectorRank": 1,
+      "first": "Topaz-manual.txt Section 1"
+    },
+    {
+      "file": "Monarch-manual.txt",
+      "question": "How many operating hours between pump inspections in the Monarch manual?",
+      "expected": "373",
+      "rank": 1,
+      "ms": 5.31,
+      "vectorMs": 4.92,
+      "vectorRank": 1,
+      "first": "Monarch-manual.txt Section 1"
+    }
+  ],
+  "latency": {
+    "median": 2233,
+    "p95": 2912
+  },
+  "chunksAfterDelete": "983",
+  "finished": "2026-12-14T09:15:34.726Z"
+}

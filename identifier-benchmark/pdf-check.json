@@ -1,0 +1,272 @@
+[
+  {
+    "id": "JUNIPER-0239",
+    "file": "Juniper-operations.pdf",
+    "page": 239,
+    "vectorRank": null,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "COBALT-0119",
+    "file": "Cobalt-operations.pdf",
+    "page": 119,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "PELICAN-0119",
+    "file": "Pelican-operations.pdf",
+    "page": 119,
+    "vectorRank": 7,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "KESTREL-0119",
+    "file": "Kestrel-operations.pdf",
+    "page": 119,
+    "vectorRank": null,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "MAGNOLIA-0119",
+    "file": "Magnolia-operations.pdf",
+    "page": 119,
+    "vectorRank": null,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "QUARTZ-0005",
+    "file": "Quartz-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "SAFFRON-0005",
+    "file": "Saffron-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "TIDEPOOL-0005",
+    "file": "Tidepool-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "BLUEBELL-0005",
+    "file": "Bluebell-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "GLACIER-0005",
+    "file": "Glacier-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "MEADOW-0005",
+    "file": "Meadow-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "SPRUCE-0005",
+    "file": "Spruce-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "TOPAZ-0005",
+    "file": "Topaz-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "MONARCH-0005",
+    "file": "Monarch-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "REDWOOD-0005",
+    "file": "Redwood-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "BAYFIELD-0005",
+    "file": "Bayfield-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "WILLOW-0005",
+    "file": "Willow-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "HAWTHORN-0005",
+    "file": "Hawthorn-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "COPPER-0005",
+    "file": "Copper-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "INDIGO-0005",
+    "file": "Indigo-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "FOXGLOVE-0005",
+    "file": "Foxglove-operations.pdf",
+    "page": 5,
+    "vectorRank": 2,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "SPARROW-0005",
+    "file": "Sparrow-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "SOLSTICE-0005",
+    "file": "Solstice-operations.pdf",
+    "page": 5,
+    "vectorRank": 2,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "HARBOR-0005",
+    "file": "Harbor-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "LINDEN-0005",
+    "file": "Linden-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "MAPLE-0005",
+    "file": "Maple-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "SILVERPINE-0005",
+    "file": "Silverpine-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "LOTUS-0005",
+    "file": "Lotus-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "DRIFTWOOD-0005",
+    "file": "Driftwood-operations.pdf",
+    "page": 5,
+    "vectorRank": 2,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  },
+  {
+    "id": "CEDAR-0005",
+    "file": "Cedar-operations.pdf",
+    "page": 5,
+    "vectorRank": 1,
+    "hybridRank": 1,
+    "matches": 1,
+    "exactMatch": true
+  }
+]
