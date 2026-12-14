@@ -1,0 +1,30 @@
+meta {
+  name: Request upload
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/folders/{{folderId}}/files/upload-url
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "sample.txt",
+    "contentType": "text/plain",
+    "size": 5
+  }
+}
+
+script:post-response {
+  if (res.status >= 200 && res.status < 300) {
+    bru.setVar("uploadUrl", res.body.url);
+    bru.setVar("fileId", res.body.file.id);
+  }
+}

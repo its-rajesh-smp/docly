@@ -1,4 +1,9 @@
-import { type ArgumentsHost, Catch, NotFoundException } from '@nestjs/common';
+import {
+  type ArgumentsHost,
+  ConflictException,
+  Catch,
+  NotFoundException,
+} from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import { Prisma } from '../../generated/prisma/client.js';
 
@@ -8,6 +13,11 @@ export class PrismaExceptionFilter extends BaseExceptionFilter {
     error: Prisma.PrismaClientKnownRequestError,
     host: ArgumentsHost,
   ) {
+    if (error.code === 'P2003')
+      return super.catch(
+        new ConflictException('Remove files before deleting the folder'),
+        host,
+      );
     if (error.code === 'P2025') {
       return super.catch(new NotFoundException('Folder not found'), host);
     }

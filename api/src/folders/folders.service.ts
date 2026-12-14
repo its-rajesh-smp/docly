@@ -8,29 +8,30 @@ export class FoldersService {
   constructor(private readonly db: PrismaService) {}
 
   /** Inserts a folder using the database default for an omitted description. */
-  create(data: CreateFolderDto) {
-    return this.db.folder.create({ data });
+  create(userId: string, data: CreateFolderDto) {
+    return this.db.folder.create({ data: { ...data, userId } });
   }
 
   /** Orders by creation time with a stable UUID tie-breaker. */
-  list() {
+  list(userId: string) {
     return this.db.folder.findMany({
+      where: { userId },
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
     });
   }
 
   /** Returns the matching record or raises Prisma P2025 for a missing ID. */
-  get(id: string) {
-    return this.db.folder.findUniqueOrThrow({ where: { id } });
+  get(userId: string, id: string) {
+    return this.db.folder.findUniqueOrThrow({ where: { id, userId } });
   }
 
   /** Updates only supplied fields, preserving omitted values. */
-  update(id: string, data: UpdateFolderDto) {
-    return this.db.folder.update({ where: { id }, data });
+  update(userId: string, id: string, data: UpdateFolderDto) {
+    return this.db.folder.update({ where: { id, userId }, data });
   }
 
   /** Deletes by primary key in one operation, failing if the row is absent. */
-  async remove(id: string) {
-    await this.db.folder.delete({ where: { id } });
+  async remove(userId: string, id: string) {
+    await this.db.folder.delete({ where: { id, userId } });
   }
 }

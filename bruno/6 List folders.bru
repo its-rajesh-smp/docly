@@ -1,0 +1,15 @@
+meta {
+  name: List folders
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/folders
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}

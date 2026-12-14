@@ -1,0 +1,21 @@
+meta {
+  name: Update folder
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/folders/{{folderId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "Research notes"
+  }
+}

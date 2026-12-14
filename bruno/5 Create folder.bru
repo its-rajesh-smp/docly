@@ -1,0 +1,28 @@
+meta {
+  name: Create folder
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/folders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "Research",
+    "description": "Reading notes"
+  }
+}
+
+script:post-response {
+  if (res.status >= 200 && res.status < 300) {
+    bru.setVar("folderId", res.body.id);
+  }
+}

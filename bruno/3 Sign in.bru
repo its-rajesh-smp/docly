@@ -1,0 +1,24 @@
+meta {
+  name: Sign in
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/sign-in
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "{{password}}"
+  }
+}
+
+script:post-response {
+  if (res.status >= 200 && res.status < 300) {
+    bru.setVar("accessToken", res.body.accessToken);
+  }
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Request download
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/files/{{fileId}}/download-url
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+script:post-response {
+  if (res.status >= 200 && res.status < 300) {
+    bru.setVar("downloadUrl", res.body.url);
+  }
+}

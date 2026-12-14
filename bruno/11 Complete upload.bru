@@ -1,0 +1,15 @@
+meta {
+  name: Complete upload
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/files/{{fileId}}/complete
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}

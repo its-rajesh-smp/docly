@@ -1,0 +1,21 @@
+meta {
+  name: Rename file
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}/files/{{fileId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "notes.txt"
+  }
+}

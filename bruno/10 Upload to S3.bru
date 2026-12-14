@@ -1,0 +1,20 @@
+meta {
+  name: Upload to S3
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{uploadUrl}}
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: text/plain
+  If-None-Match: *
+}
+
+body:text {
+  hello
+}
