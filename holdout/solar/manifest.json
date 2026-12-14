@@ -1,0 +1,86 @@
+[
+  {
+    "name": "station-Cedar.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 135,
+    "sha256": "fde031f805826c57f6efe05ab1c9c0628006a1f93327c7cf692777e0fedd4585"
+  },
+  {
+    "name": "station-Juniper.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 137,
+    "sha256": "152b3597d334e8f6de30e3c008a89e983a60273923d99440044806fb743dc1f9"
+  },
+  {
+    "name": "station-Maple.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 135,
+    "sha256": "aafe142f824097ddba3434ac2d7d5e89149bc7f58384d3908665037922256277"
+  },
+  {
+    "name": "station-Alder.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 135,
+    "sha256": "2384cfcdffae41d1790d35929be8e45990580009ec5e8429da824d5ad7b6dace"
+  },
+  {
+    "name": "station-Willow.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 136,
+    "sha256": "1640d0b1a6a7fefb446550f59bf774fa2f34e3b2ba996eb915e6d3b112830cb7"
+  },
+  {
+    "name": "station-Birch.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 135,
+    "sha256": "9016e7624566ba1f809b1a3516004607da87d247a0d7d3419ea0b6eb2b816c10"
+  },
+  {
+    "name": "station-Hazel.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 135,
+    "sha256": "cdc6b58ef02b9262976bbea6551e2fbb6d6dfb0b8b0c5208edd65845706e4808"
+  },
+  {
+    "name": "station-Elm.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 133,
+    "sha256": "8f53bdededc18e1beb7a890ad5191d93a0e5e58e0e160d5ec0974cbe1d8dbd61"
+  },
+  {
+    "name": "station-Ash.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 133,
+    "sha256": "90f19ed4edad4e23a8072dd5f746867f517773e248246babad734cf1e0e5a0fc"
+  },
+  {
+    "name": "station-Pine.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 134,
+    "sha256": "bada5ad92a42fbda679ad245bab5906db5ba15da936e547fd18d019b4055681a"
+  },
+  {
+    "name": "station-Spruce.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 136,
+    "sha256": "a82ec661af59f43034ac8374446ebd0003ac8e2698d27a57db872ebe618d6856"
+  },
+  {
+    "name": "station-Larch.txt",
+    "group": "main",
+    "contentType": "text/plain",
+    "size": 135,
+    "sha256": "a9d0029e15d2be23dfe12cb38ec5770ebe895b245c80075b6d9e7db40bec58cb"
+  }
+]
