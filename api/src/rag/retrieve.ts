@@ -14,7 +14,17 @@ export function retrieve(
   folderId: string,
   question: string,
   vector: number[],
+  full = false,
 ) {
+  // One extra row detects overflow without sending a partial set to Gemini.
+  if (full)
+    return db.$queryRaw<Source[]>`
+    SELECT c."fileId", f.name, c.locator, c.content
+    FROM chunks c JOIN files f ON f.id=c."fileId"
+    JOIN folders d ON d.id=f."folderId"
+    WHERE d.id=${folderId}::uuid AND d."userId"=${userId}::uuid AND f."indexStatus"='READY'
+    ORDER BY f.name,c."fileId",c.position LIMIT 41
+  `;
   return db.$queryRaw<Source[]>`
     WITH scoped AS NOT MATERIALIZED (
       SELECT c."fileId", c.position, f.name, c.locator, c.content, c.identifiers,

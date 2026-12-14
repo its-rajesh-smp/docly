@@ -51,9 +51,10 @@ const storage = createServer(async (req, res) => {
 });
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const multilingual = process.argv.includes("--languages");
+const routing = process.argv.includes("--routing");
 const vision = process.argv.includes("--vision");
 const photos = process.argv.includes("--photos");
-assert.equal(manifest.length, vision ? 4 : photos ? 2 : 100);
+assert.equal(manifest.length, routing ? 10 : vision ? 4 : photos ? 2 : 100);
 assert(process.env.GEMINI_API_KEY, "GEMINI_API_KEY is required");
 const report: any = { started: new Date(), files: [], checks: [] };
 function save() {
@@ -220,13 +221,20 @@ try {
   const { checks } = multilingual
     ? await import("./languages/checks.ts")
     : await import("./checks.ts");
-  if (vision || photos) {
-    const prompts = [
-      "What does the whiteboard say?",
-      "How much sodium is in one serving?",
-      "What is the lighthouse code?",
-      "How many boats did the Bremer shipyard repair?",
-    ];
+  if (routing || vision || photos) {
+    const prompts = routing
+      ? [
+          "What numbers appear in these scans?",
+          "How many boats did the Bremer shipyard repair?",
+          "List the values from every file.",
+          "जयपुर पुस्तकालय ने कितनी नई किताबें खरीदीं?",
+        ]
+      : [
+          "What does the whiteboard say?",
+          "How much sodium is in one serving?",
+          "What is the lighthouse code?",
+          "How many boats did the Bremer shipyard repair?",
+        ];
     for (const question of photos ? prompts.slice(0, 2) : prompts) {
       const response: Response = await owner.request(
         "POST",

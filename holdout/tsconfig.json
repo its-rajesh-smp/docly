@@ -8,5 +8,5 @@
     "allowImportingTsExtensions": true,
     "strict": true
   },
-  "include": ["*.ts", "languages/*.ts"]
+  "include": ["*.ts", "languages/*.ts", "routing/*.ts"]
 }

@@ -1,3 +1,4 @@
+import { decideScope } from './decision.js';
 import {
   Injectable,
   NotFoundException,
@@ -41,8 +42,29 @@ export class ChatService {
     question: string,
     signal: AbortSignal,
   ) {
-    const [vector] = await this.gemini.vectors([question], signal);
-    const sources = await retrieve(this.db, userId, folderId, question, vector);
+    const [[vector], route] = await Promise.all([
+      this.gemini.vectors([question], signal),
+      decideScope(question, signal),
+    ]);
+    const sources = await retrieve(
+      this.db,
+      userId,
+      folderId,
+      question,
+      vector,
+      route.full,
+    );
+    if (route.full && sources.length > 40) {
+      yield { sources: [] };
+      yield {
+        text:
+          route.choice === 'unavailable'
+            ? 'Could not determine the search scope. Please try again.'
+            : 'This request may require more documents than I can review at once. Please narrow the question.',
+      };
+      yield { done: true };
+      return;
+    }
     if (!sources.length) throw new Error('No passages');
     yield { sources };
     let received = false;
