@@ -1,0 +1,342 @@
+[
+  {
+    "question": "How much electricity did Cedar produce in April?",
+    "expected": 451,
+    "full": false,
+    "sources": [
+      "Cedar"
+    ]
+  },
+  {
+    "question": "How long was the outage at Juniper?",
+    "expected": 29,
+    "full": false,
+    "sources": [
+      "Juniper"
+    ]
+  },
+  {
+    "question": "What was March production for Maple?",
+    "expected": 613,
+    "full": false,
+    "sources": [
+      "Maple"
+    ]
+  },
+  {
+    "question": "¿Cuántos minutos estuvo inactiva la estación Alder en abril?",
+    "expected": 36,
+    "full": false,
+    "sources": [
+      "Alder"
+    ]
+  },
+  {
+    "question": "Willow स्टेशन का अप्रैल उत्पादन कितना था?",
+    "expected": 527,
+    "full": false,
+    "sources": [
+      "Willow"
+    ]
+  },
+  {
+    "question": "Combien de minutes de panne pour Birch en avril ?",
+    "expected": 19,
+    "full": false,
+    "sources": [
+      "Birch"
+    ]
+  },
+  {
+    "question": "What sector is Hazel in?",
+    "expected": "West",
+    "full": false,
+    "sources": [
+      "Hazel"
+    ]
+  },
+  {
+    "question": "Give me the previous month production listed for Elm before April.",
+    "expected": 572,
+    "full": false,
+    "sources": [
+      "Elm"
+    ]
+  },
+  {
+    "question": "Wie viele Minuten Ausfall hatte Ash im April?",
+    "expected": 33,
+    "full": false,
+    "sources": [
+      "Ash"
+    ]
+  },
+  {
+    "question": "What was the April output of Pine in MWh?",
+    "expected": 604,
+    "full": false,
+    "sources": [
+      "Pine"
+    ]
+  },
+  {
+    "question": "What is the name of the manager of Spruce?",
+    "expected": "missing",
+    "full": false,
+    "sources": []
+  },
+  {
+    "question": "What was the cost of repairs at Larch?",
+    "expected": "missing",
+    "full": false,
+    "sources": []
+  },
+  {
+    "question": "List April production for every solar field.",
+    "expected": [
+      451,
+      326,
+      592,
+      483,
+      527,
+      362,
+      416,
+      551,
+      379,
+      604,
+      498,
+      387
+    ],
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "Give the April outage minutes for each station.",
+    "expected": [
+      17,
+      29,
+      12,
+      36,
+      23,
+      19,
+      41,
+      15,
+      33,
+      26,
+      14,
+      38
+    ],
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "Which site generated the least power in April?",
+    "expected": "Juniper",
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "Who had the longest downtime?",
+    "expected": "Hazel",
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "How many fields produced more than 500 MWh in April?",
+    "expected": 4,
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "What is the combined April output across all stations?",
+    "expected": 5576,
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "Compare Cedar and Larch April production.",
+    "expected": [
+      451,
+      387
+    ],
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Larch"
+    ]
+  },
+  {
+    "question": "How many more minutes of outage did Hazel have than Maple?",
+    "expected": 29,
+    "full": true,
+    "sources": [
+      "Hazel",
+      "Maple"
+    ]
+  },
+  {
+    "question": "Welche Stationen hatten weniger als 16 Minuten Ausfall?",
+    "expected": [
+      "Maple",
+      "Elm",
+      "Spruce"
+    ],
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "Enumera la producción de abril de todas las estaciones del sector este.",
+    "expected": [
+      326,
+      483,
+      362,
+      551,
+      604,
+      387
+    ],
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "सभी स्टेशनों में अप्रैल में सबसे अधिक उत्पादन किसने किया?",
+    "expected": "Pine",
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  },
+  {
+    "question": "Show the difference between total March and April production for the entire fleet.",
+    "expected": 252,
+    "full": true,
+    "sources": [
+      "Cedar",
+      "Juniper",
+      "Maple",
+      "Alder",
+      "Willow",
+      "Birch",
+      "Hazel",
+      "Elm",
+      "Ash",
+      "Pine",
+      "Spruce",
+      "Larch"
+    ]
+  }
+]

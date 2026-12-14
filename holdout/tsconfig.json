@@ -8,5 +8,11 @@
     "allowImportingTsExtensions": true,
     "strict": true
   },
-  "include": ["*.ts", "languages/*.ts", "solar/*.ts", "routing/*.ts"]
+  "include": [
+    "*.ts",
+    "languages/*.ts",
+    "multi/*.ts",
+    "solar/*.ts",
+    "routing/*.ts"
+  ]
 }

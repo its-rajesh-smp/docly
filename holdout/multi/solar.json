@@ -1,0 +1,602 @@
+[
+  {
+    "question": "How much electricity did Cedar produce in April?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9501049852068203
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.6956967254455269
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9722873949315396
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9821579793050585
+      }
+    },
+    "ms": 409
+  },
+  {
+    "question": "How long was the outage at Juniper?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9565008400318735
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9448916106098746
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9911251739662048
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9963360796984128
+      }
+    },
+    "ms": 699
+  },
+  {
+    "question": "What was March production for Maple?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9644892647602825
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9756214538408159
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9860896500834553
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9834862837734787
+      }
+    },
+    "ms": 407
+  },
+  {
+    "question": "¿Cuántos minutos estuvo inactiva la estación Alder en abril?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9190878231900257
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.744107954546964
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9789394746762065
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9779562245291037
+      }
+    },
+    "ms": 539
+  },
+  {
+    "question": "Willow स्टेशन का अप्रैल उत्पादन कितना था?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9487738568980119
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9590389807822858
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9852976058602826
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9839033570626811
+      }
+    },
+    "ms": 428
+  },
+  {
+    "question": "Combien de minutes de panne pour Birch en avril ?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9383687987993664
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.7443181908475095
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9810362699475473
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9796079908917431
+      }
+    },
+    "ms": 438
+  },
+  {
+    "question": "What sector is Hazel in?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9689321652958884
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9842835656416492
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9931050493175925
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9946275508814953
+      }
+    },
+    "ms": 553
+  },
+  {
+    "question": "Give me the previous month production listed for Elm before April.",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.5433498283062126
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9467634242889273
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.8317452811461751
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9133852840236747
+      }
+    },
+    "ms": 569
+  },
+  {
+    "question": "Wie viele Minuten Ausfall hatte Ash im April?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9429178195394375
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.5266166608896812
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9824769876402435
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9745286479431241
+      }
+    },
+    "ms": 415
+  },
+  {
+    "question": "What was the April output of Pine in MWh?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9641198975290771
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9548641973189256
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9896637724631354
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.982960437613531
+      }
+    },
+    "ms": 638
+  },
+  {
+    "question": "What is the name of the manager of Spruce?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9540102239816407
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9790334881810921
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9941637943375915
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9953095568761763
+      }
+    },
+    "ms": 573
+  },
+  {
+    "question": "What was the cost of repairs at Larch?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9514280694501239
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.8611340810290731
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9873198210488376
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9935544381922812
+      }
+    },
+    "ms": 418
+  },
+  {
+    "question": "List April production for every solar field.",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9665007084141033
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.8946602958876649
+      },
+      "enumeration": {
+        "choice": "yes",
+        "confidence": 0.9813163584753111
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.6780343120533427
+      }
+    },
+    "ms": 378
+  },
+  {
+    "question": "Give the April outage minutes for each station.",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9760645952311763
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.6907730357296921
+      },
+      "enumeration": {
+        "choice": "yes",
+        "confidence": 0.9713887071978377
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.5707122284289938
+      }
+    },
+    "ms": 758
+  },
+  {
+    "question": "Which site generated the least power in April?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "yes",
+        "confidence": 0.9951353154940136
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.8362194297881177
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9808354921983558
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.5546928500535406
+      }
+    },
+    "ms": 237
+  },
+  {
+    "question": "Who had the longest downtime?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "yes",
+        "confidence": 0.9975799115107762
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.7671966071688167
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9581587308140589
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.8791812187711243
+      }
+    },
+    "ms": 801
+  },
+  {
+    "question": "How many fields produced more than 500 MWh in April?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.7297831428648965
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.8669226965861963
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.8304722463071107
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.8015061817438892
+      }
+    },
+    "ms": 493
+  },
+  {
+    "question": "What is the combined April output across all stations?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9605951657338262
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.9923628015928364
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9883199875472803
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.6974833736034485
+      }
+    },
+    "ms": 446
+  },
+  {
+    "question": "Compare Cedar and Larch April production.",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "yes",
+        "confidence": 0.8506872824509476
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.6406468394465916
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.8037680324822654
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.7836898440824835
+      }
+    },
+    "ms": 533
+  },
+  {
+    "question": "How many more minutes of outage did Hazel have than Maple?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "yes",
+        "confidence": 0.6754109594075833
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.788002254204297
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9899418202808467
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.5211732052434669
+      }
+    },
+    "ms": 701
+  },
+  {
+    "question": "Welche Stationen hatten weniger als 16 Minuten Ausfall?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.6422729710529097
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.6020442239712622
+      },
+      "enumeration": {
+        "choice": "yes",
+        "confidence": 0.9755422995317083
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.5722965796690096
+      }
+    },
+    "ms": 428
+  },
+  {
+    "question": "Enumera la producción de abril de todas las estaciones del sector este.",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9365099313573803
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.8648740541154805
+      },
+      "enumeration": {
+        "choice": "yes",
+        "confidence": 0.9749663006959383
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.7320074057427758
+      }
+    },
+    "ms": 429
+  },
+  {
+    "question": "सभी स्टेशनों में अप्रैल में सबसे अधिक उत्पादन किसने किया?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "yes",
+        "confidence": 0.9929156043238844
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.7218657665803843
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9643594226826299
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.5717156967068978
+      }
+    },
+    "ms": 681
+  },
+  {
+    "question": "Show the difference between total March and April production for the entire fleet.",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.8167905919228452
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.9682626986404677
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9759773649824056
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.6024759866584106
+      }
+    },
+    "ms": 405
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "question": "When does my lease expire?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9207014286161184
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.979172651050298
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9865551324857157
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9956640614994309
+      }
+    },
+    "ms": 394
+  },
+  {
+    "question": "What is the price on receipt R7?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.908633090641824
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9804454065197985
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9817247083678721
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9899979562298038
+      }
+    },
+    "ms": 279
+  },
+  {
+    "question": "How many people attended the Oslo event?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9744061175351562
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.8918310986334815
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9880730011242894
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9899201110255202
+      }
+    },
+    "ms": 405
+  },
+  {
+    "question": "Cu?l es el plazo de pago del contrato Delta?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9522972785101069
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9641852957053821
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9829791762319168
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9930676987038481
+      }
+    },
+    "ms": 657
+  },
+  {
+    "question": "আমার ছুটি কত দিনের?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9004404039277767
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9358376339289928
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9435103517806841
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9635297645874975
+      }
+    },
+    "ms": 402
+  },
+  {
+    "question": "Which bank issued the March statement?",
+    "expectedFull": false,
+    "choice": "lookup",
+    "full": false,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9466135438639316
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9575071731476796
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9865437680209099
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.9716028323687877
+      }
+    },
+    "ms": 726
+  },
+  {
+    "question": "Show the due date for each receipt",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.970774479383192
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9873883104771668
+      },
+      "enumeration": {
+        "choice": "yes",
+        "confidence": 0.9599661843044371
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.7785993394495889
+      }
+    },
+    "ms": 404
+  },
+  {
+    "question": "Which policy has the shortest notice period?",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "yes",
+        "confidence": 0.9942837232319719
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.8217140406570428
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9558998960410884
+      },
+      "scope": {
+        "choice": "lookup",
+        "confidence": 0.5795114950511202
+      }
+    },
+    "ms": 707
+  },
+  {
+    "question": "Sum my spending across these bills",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9679129220882771
+      },
+      "aggregate": {
+        "choice": "yes",
+        "confidence": 0.9923041779077411
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.9812257791666622
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.9002447887906885
+      }
+    },
+    "ms": 258
+  },
+  {
+    "question": "Give one takeaway per PDF",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9724260748656026
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.9355041252015033
+      },
+      "enumeration": {
+        "choice": "yes",
+        "confidence": 0.9676468292660695
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.9463215916540291
+      }
+    },
+    "ms": 408
+  },
+  {
+    "question": "सभी फाइलों के नाम और तारीखें बताओ",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "no",
+        "confidence": 0.9219648047786582
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.7697695231767407
+      },
+      "enumeration": {
+        "choice": "yes",
+        "confidence": 0.9534533798332843
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.8901009006309978
+      }
+    },
+    "ms": 743
+  },
+  {
+    "question": "Compare rent in the January and July leases",
+    "expectedFull": true,
+    "choice": "coverage",
+    "full": true,
+    "answers": {
+      "comparison": {
+        "choice": "yes",
+        "confidence": 0.9204227599112678
+      },
+      "aggregate": {
+        "choice": "no",
+        "confidence": 0.7149356231755979
+      },
+      "enumeration": {
+        "choice": "no",
+        "confidence": 0.5609014997934122
+      },
+      "scope": {
+        "choice": "coverage",
+        "confidence": 0.9164217592443604
+      }
+    },
+    "ms": 742
+  }
+]
