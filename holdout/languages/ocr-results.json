@@ -1,0 +1,1437 @@
+{
+  "started": "2026-12-14T09:59:30.628Z",
+  "files": [
+    {
+      "name": "record-89.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-88.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-87.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-86.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-85.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-84.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-83.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-82.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-81.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-80.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-79.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-78.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-77.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-76.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-75.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-74.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-73.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-72.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-71.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-70.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-69.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-68.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-67.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-66.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-65.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-64.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-63.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-62.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-61.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-60.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-59.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-58.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-57.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-56.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-55.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-54.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-53.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-52.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-51.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-50.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-49.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-48.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-47.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-46.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-45.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-44.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-43.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-42.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-41.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-40.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-39.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-38.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-37.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-36.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-35.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-34.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-33.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-32.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-31.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-30.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-29.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-28.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-27.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-26.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-25.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-24.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-23.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-22.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-21.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-20.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-19.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-18.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-17.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-16.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-15.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-14.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-13.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-12.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-11.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-10.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-9.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-8.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-7.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-6.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-5.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-4.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-3.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-2.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-1.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "record-0.txt",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-9.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-8.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-7.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-6.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-5.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-4.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-3.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-2.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-1.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "scan-0.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    }
+  ],
+  "checks": [
+    {
+      "category": "es",
+      "question": "¿Cuántas botellas procesó la estación de Granada?",
+      "facts": [
+        {
+          "file": "record-0.txt",
+          "value": "1317",
+          "needle": "1317"
+        }
+      ],
+      "answer": "La estación de reciclaje de Granada procesó 1317 botellas [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-0.txt / Section 1",
+        "record-50.txt / Section 1",
+        "record-70.txt / Section 1",
+        "record-30.txt / Section 1",
+        "record-40.txt / Section 1",
+        "record-10.txt / Section 1",
+        "record-80.txt / Section 1",
+        "record-60.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many bottles were processed in Granada?",
+      "facts": [
+        {
+          "file": "record-0.txt",
+          "value": "1317",
+          "needle": "1317"
+        }
+      ],
+      "answer": "1317 bottles were processed in Granada [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-0.txt / Section 1",
+        "record-50.txt / Section 1",
+        "record-10.txt / Section 1",
+        "record-80.txt / Section 1",
+        "record-40.txt / Section 1",
+        "record-30.txt / Section 1",
+        "record-70.txt / Section 1",
+        "record-60.txt / Section 1"
+      ]
+    },
+    {
+      "category": "hi",
+      "question": "जयपुर पुस्तकालय ने कितनी नई किताबें खरीदीं?",
+      "facts": [
+        {
+          "file": "record-1.txt",
+          "value": "1390",
+          "needle": "1390"
+        }
+      ],
+      "answer": "जयपुर पुस्तकालय ने 1390 नई किताबें खरीदीं [1]।",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-1.txt / Section 1",
+        "record-71.txt / Section 1",
+        "record-31.txt / Section 1",
+        "record-21.txt / Section 1",
+        "record-81.txt / Section 1",
+        "record-41.txt / Section 1",
+        "record-61.txt / Section 1",
+        "record-11.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many new books did the Jaipur library buy?",
+      "facts": [
+        {
+          "file": "record-1.txt",
+          "value": "1390",
+          "needle": "1390"
+        }
+      ],
+      "answer": "The Jaipur library bought 1,390 new books [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-1.txt / Section 1",
+        "record-71.txt / Section 1",
+        "record-31.txt / Section 1",
+        "record-41.txt / Section 1",
+        "record-21.txt / Section 1",
+        "record-81.txt / Section 1",
+        "record-61.txt / Section 1",
+        "record-11.txt / Section 1"
+      ]
+    },
+    {
+      "category": "ja",
+      "question": "京都の劇場は切符を何枚販売しましたか？",
+      "facts": [
+        {
+          "file": "record-2.txt",
+          "value": "1463",
+          "needle": "1463"
+        }
+      ],
+      "answer": "京都の劇場は切符を1463枚販売しました [1]。",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-2.txt / Section 1",
+        "record-72.txt / Section 1",
+        "record-82.txt / Section 1",
+        "record-12.txt / Section 1",
+        "record-62.txt / Section 1",
+        "record-32.txt / Section 1",
+        "record-42.txt / Section 1",
+        "record-22.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many tickets did the Kyoto theater sell?",
+      "facts": [
+        {
+          "file": "record-2.txt",
+          "value": "1463",
+          "needle": "1463"
+        }
+      ],
+      "answer": "The Kyoto theater sold 1,463 tickets [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-2.txt / Section 1",
+        "record-72.txt / Section 1",
+        "record-82.txt / Section 1",
+        "record-12.txt / Section 1",
+        "record-62.txt / Section 1",
+        "record-42.txt / Section 1",
+        "record-32.txt / Section 1",
+        "record-22.txt / Section 1"
+      ]
+    },
+    {
+      "category": "ar",
+      "question": "كم شجرة زيتون زرعت بلدية مسقط؟",
+      "facts": [
+        {
+          "file": "record-3.txt",
+          "value": "1536",
+          "needle": "1536"
+        }
+      ],
+      "answer": "زرعت بلدية مسقط 1536 شجرة زيتون [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-3.txt / Section 1",
+        "record-33.txt / Section 1",
+        "record-73.txt / Section 1",
+        "record-63.txt / Section 1",
+        "record-43.txt / Section 1",
+        "record-53.txt / Section 1",
+        "record-13.txt / Section 1",
+        "record-23.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many olive trees did Muscat municipality plant?",
+      "facts": [
+        {
+          "file": "record-3.txt",
+          "value": "1536",
+          "needle": "1536"
+        }
+      ],
+      "answer": "Muscat municipality planted 1,536 olive trees [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-3.txt / Section 1",
+        "record-33.txt / Section 1",
+        "record-63.txt / Section 1",
+        "record-43.txt / Section 1",
+        "record-73.txt / Section 1",
+        "record-53.txt / Section 1",
+        "record-13.txt / Section 1",
+        "record-83.txt / Section 1"
+      ]
+    },
+    {
+      "category": "fr",
+      "question": "Combien de chats le refuge de Nantes a-t-il accueillis ?",
+      "facts": [
+        {
+          "file": "record-4.txt",
+          "value": "1609",
+          "needle": "1609"
+        }
+      ],
+      "answer": "Le refuge de Nantes a accueilli 1609 chats [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-4.txt / Section 1",
+        "record-54.txt / Section 1",
+        "record-34.txt / Section 1",
+        "record-44.txt / Section 1",
+        "record-24.txt / Section 1",
+        "record-74.txt / Section 1",
+        "record-84.txt / Section 1",
+        "record-14.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many cats did the Nantes shelter take in?",
+      "facts": [
+        {
+          "file": "record-4.txt",
+          "value": "1609",
+          "needle": "1609"
+        }
+      ],
+      "answer": "The Nantes shelter took in 1,609 cats [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-4.txt / Section 1",
+        "record-44.txt / Section 1",
+        "record-54.txt / Section 1",
+        "record-74.txt / Section 1",
+        "record-34.txt / Section 1",
+        "record-14.txt / Section 1",
+        "record-84.txt / Section 1",
+        "record-24.txt / Section 1"
+      ]
+    },
+    {
+      "category": "de",
+      "question": "Wie viele Boote reparierte die Bremer Werft?",
+      "facts": [
+        {
+          "file": "record-5.txt",
+          "value": "1682",
+          "needle": "1682"
+        }
+      ],
+      "answer": "Die Bremer Werft reparierte 1.682 Boote [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": false,
+      "cited": true,
+      "pass": false,
+      "sources": [
+        "record-5.txt / Section 1",
+        "record-85.txt / Section 1",
+        "record-35.txt / Section 1",
+        "record-15.txt / Section 1",
+        "record-75.txt / Section 1",
+        "record-25.txt / Section 1",
+        "record-65.txt / Section 1",
+        "record-55.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many boats did the Bremen shipyard repair?",
+      "facts": [
+        {
+          "file": "record-5.txt",
+          "value": "1682",
+          "needle": "1682"
+        }
+      ],
+      "answer": "The Bremen shipyard repaired 1,682 boats [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-5.txt / Section 1",
+        "record-85.txt / Section 1",
+        "record-35.txt / Section 1",
+        "record-75.txt / Section 1",
+        "record-15.txt / Section 1",
+        "record-25.txt / Section 1",
+        "record-65.txt / Section 1",
+        "record-55.txt / Section 1"
+      ]
+    },
+    {
+      "category": "bn",
+      "question": "ঢাকার জাদুঘরে কতজন দর্শক এসেছিলেন?",
+      "facts": [
+        {
+          "file": "record-6.txt",
+          "value": "1755",
+          "needle": "1755"
+        }
+      ],
+      "answer": "ঢাকার জাদুঘরে ১৭৫৫ জন দর্শক এসেছিলেন [1]।",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": false,
+      "cited": true,
+      "pass": false,
+      "sources": [
+        "record-6.txt / Section 1",
+        "record-46.txt / Section 1",
+        "record-56.txt / Section 1",
+        "record-26.txt / Section 1",
+        "record-66.txt / Section 1",
+        "record-16.txt / Section 1",
+        "record-36.txt / Section 1",
+        "record-76.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many visitors came to the Dhaka museum?",
+      "facts": [
+        {
+          "file": "record-6.txt",
+          "value": "1755",
+          "needle": "1755"
+        }
+      ],
+      "answer": "1,755 visitors came to the Dhaka museum [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-6.txt / Section 1",
+        "record-16.txt / Section 1",
+        "record-36.txt / Section 1",
+        "record-76.txt / Section 1",
+        "record-86.txt / Section 1",
+        "record-56.txt / Section 1",
+        "record-46.txt / Section 1",
+        "record-66.txt / Section 1"
+      ]
+    },
+    {
+      "category": "zh",
+      "question": "成都动物园收到了多少公斤竹子？",
+      "facts": [
+        {
+          "file": "record-7.txt",
+          "value": "1828",
+          "needle": "1828"
+        }
+      ],
+      "answer": "成都动物园收到了1828公斤竹子 [1]。",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-7.txt / Section 1",
+        "record-47.txt / Section 1",
+        "record-67.txt / Section 1",
+        "record-27.txt / Section 1",
+        "record-17.txt / Section 1",
+        "record-87.txt / Section 1",
+        "record-57.txt / Section 1",
+        "record-37.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many kilograms of bamboo did Chengdu zoo receive?",
+      "facts": [
+        {
+          "file": "record-7.txt",
+          "value": "1828",
+          "needle": "1828"
+        }
+      ],
+      "answer": "Chengdu Zoo received 1,828 kilograms of bamboo [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-7.txt / Section 1",
+        "record-27.txt / Section 1",
+        "record-47.txt / Section 1",
+        "record-87.txt / Section 1",
+        "record-67.txt / Section 1",
+        "record-37.txt / Section 1",
+        "record-77.txt / Section 1",
+        "record-17.txt / Section 1"
+      ]
+    },
+    {
+      "category": "pt",
+      "question": "Quantos melões o mercado de Porto vendeu?",
+      "facts": [
+        {
+          "file": "record-8.txt",
+          "value": "1901",
+          "needle": "1901"
+        }
+      ],
+      "answer": "O mercado de Porto vendeu 1901 melões [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-8.txt / Section 1",
+        "record-18.txt / Section 1",
+        "record-28.txt / Section 1",
+        "record-38.txt / Section 1",
+        "record-88.txt / Section 1",
+        "record-48.txt / Section 1",
+        "record-58.txt / Section 1",
+        "record-68.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many melons were sold at the Porto market?",
+      "facts": [
+        {
+          "file": "record-8.txt",
+          "value": "1901",
+          "needle": "1901"
+        }
+      ],
+      "answer": "1,901 melons were sold at the Porto market [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-8.txt / Section 1",
+        "record-18.txt / Section 1",
+        "record-28.txt / Section 1",
+        "record-48.txt / Section 1",
+        "record-58.txt / Section 1",
+        "record-68.txt / Section 1",
+        "record-38.txt / Section 1",
+        "record-88.txt / Section 1"
+      ]
+    },
+    {
+      "category": "ru",
+      "question": "Сколько новых кафе открыли в Казани?",
+      "facts": [
+        {
+          "file": "record-9.txt",
+          "value": "1974",
+          "needle": "1974"
+        }
+      ],
+      "answer": "В Казани открыли 1974 новых кафе [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-9.txt / Section 1",
+        "record-19.txt / Section 1",
+        "record-59.txt / Section 1",
+        "record-89.txt / Section 1",
+        "record-29.txt / Section 1",
+        "record-39.txt / Section 1",
+        "record-69.txt / Section 1",
+        "record-49.txt / Section 1"
+      ]
+    },
+    {
+      "category": "English",
+      "question": "How many new cafes opened in Kazan?",
+      "facts": [
+        {
+          "file": "record-9.txt",
+          "value": "1974",
+          "needle": "1974"
+        }
+      ],
+      "answer": "1,974 new cafes opened in Kazan [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-9.txt / Section 1",
+        "record-19.txt / Section 1",
+        "record-89.txt / Section 1",
+        "record-59.txt / Section 1",
+        "record-39.txt / Section 1",
+        "record-29.txt / Section 1",
+        "record-69.txt / Section 1",
+        "record-49.txt / Section 1"
+      ]
+    },
+    {
+      "category": "missing",
+      "question": "How many planes landed in Lima?",
+      "facts": [],
+      "answer": "I cannot find the answer in the provided documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-6.txt / Section 1",
+        "record-86.txt / Section 1",
+        "record-76.txt / Section 1",
+        "record-16.txt / Section 1",
+        "record-80.txt / Section 1",
+        "record-81.txt / Section 1",
+        "record-60.txt / Section 1",
+        "record-56.txt / Section 1"
+      ]
+    },
+    {
+      "category": "missing",
+      "question": "What was the Jaipur library budget?",
+      "facts": [],
+      "answer": "I cannot find the answer in the documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "record-1.txt / Section 1",
+        "record-71.txt / Section 1",
+        "record-6.txt / Section 1",
+        "record-21.txt / Section 1",
+        "record-81.txt / Section 1",
+        "record-31.txt / Section 1",
+        "record-41.txt / Section 1",
+        "record-61.txt / Section 1"
+      ]
+    }
+  ],
+  "uploadMs": 1494,
+  "indexMs": 242196,
+  "ocr": [
+    {
+      "name": "scan-0.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text]\nG\n3\n3.\n555\n5\n3\n333333\n3\n3.\n7455\n4455\n3334\n4\n222333334444USSSS56666\n2\n9\nののへ\n9\nの\nの\nの\nhhhh\nムフフ777\n7\n7\n7\n555\n99\n999\n333\n3\n3\nの\nの\nの\nの\nの\nの\nの\nの\nσ\n9\n6\n७\n6\nمل\n93\n8888\n8\nの\nのの\nの\n88\n6\n888\n9\n1888\n78\n88\n88\n8\n99"
+    },
+    {
+      "name": "scan-1.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text]\nThe (quick) [brown] {fox} jumps!\nOver the $43,456.78 <lazy> #90 dog\n& duck/goose, as 12.5% of E-mail\nfrom aspammer@website.com is spam.\nDer „schnelle\" braune Fuchs springt\nüber den faulen Hund. Le renard brun\n«rapide» saute par-dessus le chien\nparesseux. La volpe marrone rapida\nsalta sopra il cane pigro. El zorro\nmarrón rápido salta sobre el perro\nperezoso. A raposa marrom rápida\nsalta sobre o cão preguiçoso."
+    },
+    {
+      "name": "scan-2.pdf",
+      "position": 0,
+      "content": "[OCR visual context: handwritten text on paper]\nLa estación de reciclaje de Granada procesó 9402 botellas."
+    },
+    {
+      "name": "scan-3.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text on paper]\nजयपुर पुस्तकालय ने 9403 नई किताबें खरीदीं।"
+    },
+    {
+      "name": "scan-4.pdf",
+      "position": 0,
+      "content": "[OCR visual context: handwritten text on paper]\n.زرعت بلدية مسقط 9404 شجرة زيتون"
+    },
+    {
+      "name": "scan-5.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text on paper]\nLe refuge de Nantes a accueilli 9405 chats."
+    },
+    {
+      "name": "scan-6.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text on paper]\nDie Bremer Werft reparierte 9406 Boote."
+    },
+    {
+      "name": "scan-7.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text on paper]\nঢাকার জাদুঘরে 9407 জন দর্শক এসেছিলেন।"
+    },
+    {
+      "name": "scan-8.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text on paper]\nO mercado de Porto vendeu 9408 melões."
+    },
+    {
+      "name": "scan-9.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed text on paper]\nВ Казани открыли 9409 новых кафе."
+    }
+  ],
+  "vectorStats": "100|100|768|768",
+  "scanStatus": 200,
+  "scanResponse": "data: {\"sources\":[{\"fileId\":\"5c335cb4-c1ec-4248-b795-c14c1f5fa851\",\"name\":\"scan-0.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: printed text]\\nG\\n3\\n3.\\n555\\n5\\n3\\n333333\\n3\\n3.\\n7455\\n4455\\n3334\\n4\\n222333334444USSSS56666\\n2\\n9\\nののへ\\n9\\nの\\nの\\nの\\nhhhh\\nムフフ777\\n7\\n7\\n7\\n555\\n99\\n999\\n333\\n3\\n3\\nの\\nの\\nの\\nの\\nの\\nの\\nの\\nの\\nσ\\n9\\n6\\n७\\n6\\nمل\\n93\\n8888\\n8\\nの\\nのの\\nの\\n88\\n6\\n888\\n9\\n1888\\n78\\n88\\n88\\n8\\n99\"},{\"fileId\":\"7ec31ae4-e4c6-47a7-90eb-2c6a90c443ee\",\"name\":\"scan-1.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: printed text]\\nThe (quick) [brown] {fox} jumps!\\nOver the $43,456.78 <lazy> #90 dog\\n& duck/goose, as 12.5% of E-mail\\nfrom aspammer@website.com is spam.\\nDer „schnelle\\\" braune Fuchs springt\\nüber den faulen Hund. Le renard brun\\n«rapide» saute par-dessus le chien\\nparesseux. La volpe marrone rapida\\nsalta sopra il cane pigro. El zorro\\nmarrón rápido salta sobre el perro\\nperezoso. A raposa marrom rápida\\nsalta sobre o cão preguiçoso.\"},{\"fileId\":\"a62dbd42-11f2-4cb9-a888-1b7f67d298af\",\"name\":\"scan-3.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: printed text on paper]\\nजयपुर पुस्तकालय ने 9403 नई किताबें खरीदीं।\"},{\"fileId\":\"9ce4ae62-b3ff-45b6-9030-2e85d9e0a2bc\",\"name\":\"scan-7.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: printed text on paper]\\nঢাকার জাদুঘরে 9407 জন দর্শক এসেছিলেন।\"},{\"fileId\":\"fdf06903-b713-46a7-a13b-2522921e4e7b\",\"name\":\"scan-9.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: printed text on paper]\\nВ Казани открыли 9409 новых кафе.\"},{\"fileId\":\"90c0ab26-b634-4e57-8916-d88f05264064\",\"name\":\"scan-5.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: printed text on paper]\\nLe refuge de Nantes a accueilli 9405 chats.\"},{\"fileId\":\"6261c47d-ae92-486a-8e16-d2026ec5b9a8\",\"name\":\"scan-2.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: handwritten text on paper]\\nLa estación de reciclaje de Granada procesó 9402 botellas.\"},{\"fileId\":\"3b73c3f4-1313-406e-b0b7-ec050b0738fe\",\"name\":\"scan-6.pdf\",\"locator\":\"Page 1\",\"content\":\"[OCR visual context: printed text on paper]\\nDie Bremer Werft reparierte 9406 Boote.\"}]}\n\ndata: {\"text\":\"The following numbers and numeric sequences appear in each scan:\\n\\n* **scan-0.pdf**: Dig\"}\n\ndata: {\"text\":\"its and numeric patterns including 3, 3., 555, 5, 333333, 7\"}\n\ndata: {\"text\":\"455, 4455, 3334, 4, 2223\"}\n\ndata: {\"text\":\"33334444USSSS56666, 2, 9, 7\"}\n\ndata: {\"text\":\"77, 7, 555, 99, 999, 333\"}\n\ndata: {\"text\":\", 93, 8888, 8, 88, 6, 88\"}\n\ndata: {\"text\":\"8, 1888, 78, and 99 [1].\\n* **scan-\"}\n\ndata: {\"text\":\"1.pdf**: 43,456.78, 90, and 12.\"}\n\ndata: {\"text\":\"5% [2].\\n* **scan-2.pdf**: 9402 [7].\\n*\"}\n\ndata: {\"text\":\" **scan-3.pdf**: 9403 [3].\\n* **scan-5.pdf**:\"}\n\ndata: {\"text\":\" 9405 [6].\\n* **scan-6.pdf**: 9406 [8\"}\n\ndata: {\"text\":\"].\\n* **scan-7.pdf**: 9407 [4].\\n* **scan-9\"}\n\ndata: {\"text\":\".pdf**: 9409 [5].\"}\n\ndata: {\"text\":\"\"}\n\ndata: {\"done\":true}\n\n",
+  "scanChecks": [
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many bottles were processed in Granada?",
+      "facts": [
+        {
+          "needle": "9402",
+          "value": "9402",
+          "file": "scan-2.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "In Granada, 9,402 bottles were processed [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-2.pdf / Page 1",
+        "scan-5.pdf / Page 1",
+        "scan-8.pdf / Page 1",
+        "scan-6.pdf / Page 1",
+        "scan-3.pdf / Page 1",
+        "scan-7.pdf / Page 1",
+        "scan-9.pdf / Page 1",
+        "scan-0.pdf / Page 1"
+      ]
+    },
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many new books did the Jaipur library buy?",
+      "facts": [
+        {
+          "needle": "9403",
+          "value": "9403",
+          "file": "scan-3.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "The Jaipur library bought 9,403 new books [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-3.pdf / Page 1",
+        "scan-7.pdf / Page 1",
+        "scan-2.pdf / Page 1",
+        "scan-9.pdf / Page 1",
+        "scan-5.pdf / Page 1",
+        "scan-8.pdf / Page 1",
+        "scan-6.pdf / Page 1",
+        "scan-1.pdf / Page 1"
+      ]
+    },
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many olive trees did Muscat municipality plant?",
+      "facts": [
+        {
+          "needle": "9404",
+          "value": "9404",
+          "file": "scan-4.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Muscat municipality planted 9,404 olive trees [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-4.pdf / Page 1",
+        "scan-8.pdf / Page 1",
+        "scan-9.pdf / Page 1",
+        "scan-3.pdf / Page 1",
+        "scan-2.pdf / Page 1",
+        "scan-7.pdf / Page 1",
+        "scan-5.pdf / Page 1",
+        "scan-0.pdf / Page 1"
+      ]
+    },
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many cats did the Nantes shelter take in?",
+      "facts": [
+        {
+          "needle": "9405",
+          "value": "9405",
+          "file": "scan-5.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "The Nantes shelter took in 9,405 cats [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-5.pdf / Page 1",
+        "scan-7.pdf / Page 1",
+        "scan-6.pdf / Page 1",
+        "scan-2.pdf / Page 1",
+        "scan-9.pdf / Page 1",
+        "scan-3.pdf / Page 1",
+        "scan-8.pdf / Page 1",
+        "scan-0.pdf / Page 1"
+      ]
+    },
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many boats did the Bremen shipyard repair?",
+      "facts": [
+        {
+          "needle": "9406",
+          "value": "9406",
+          "file": "scan-6.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "The Bremen shipyard repaired 9,406 boats [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-6.pdf / Page 1",
+        "scan-5.pdf / Page 1",
+        "scan-8.pdf / Page 1",
+        "scan-7.pdf / Page 1",
+        "scan-3.pdf / Page 1",
+        "scan-2.pdf / Page 1",
+        "scan-9.pdf / Page 1",
+        "scan-1.pdf / Page 1"
+      ]
+    },
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many visitors came to the Dhaka museum?",
+      "facts": [
+        {
+          "needle": "9407",
+          "value": "9407",
+          "file": "scan-7.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "9,407 visitors came to the Dhaka museum [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-7.pdf / Page 1",
+        "scan-3.pdf / Page 1",
+        "scan-5.pdf / Page 1",
+        "scan-2.pdf / Page 1",
+        "scan-9.pdf / Page 1",
+        "scan-6.pdf / Page 1",
+        "scan-8.pdf / Page 1",
+        "scan-0.pdf / Page 1"
+      ]
+    },
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many melons were sold at the Porto market?",
+      "facts": [
+        {
+          "needle": "9408",
+          "value": "9408",
+          "file": "scan-8.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "9,408 melons were sold at the Porto market [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-8.pdf / Page 1",
+        "scan-2.pdf / Page 1",
+        "scan-5.pdf / Page 1",
+        "scan-3.pdf / Page 1",
+        "scan-7.pdf / Page 1",
+        "scan-6.pdf / Page 1",
+        "scan-0.pdf / Page 1",
+        "scan-4.pdf / Page 1"
+      ]
+    },
+    {
+      "category": "scan",
+      "live": true,
+      "question": "How many new cafes opened in Kazan?",
+      "facts": [
+        {
+          "needle": "9409",
+          "value": "9409",
+          "file": "scan-9.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "9,409 new cafes opened in Kazan [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "scan-9.pdf / Page 1",
+        "scan-5.pdf / Page 1",
+        "scan-3.pdf / Page 1",
+        "scan-7.pdf / Page 1",
+        "scan-2.pdf / Page 1",
+        "scan-0.pdf / Page 1",
+        "scan-8.pdf / Page 1",
+        "scan-6.pdf / Page 1"
+      ]
+    }
+  ],
+  "finished": "2026-12-14T10:04:49.408Z"
+}

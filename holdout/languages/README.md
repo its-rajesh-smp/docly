@@ -31,3 +31,13 @@ node --env-file=../../../.env ../../run.ts --vision
 ```
 
 Routing uses a mock OCR callback. The API test uses paid live Gemini requests. Compare the four replies and cited passages in vision/results.json with the initial transcription-only run in vision/first-run.json. The photo and language results above are historical pre-OCR baselines.
+
+## Full OCR regression
+
+All 102 original files indexed across two isolated API runs. See ocr-results.json and photos/ocr-results.json. The main 100 took 242 seconds through indexing. The original results.json files remain pre-OCR baselines.
+
+- The text grader passed 18/20 factual checks. Both remaining answers cited the correct file and used valid local numerals (German 1.682 for 1682, Bengali ১৭৫৫ for 1755). Both unsupported questions were refused.
+- All eight targeted scan lookups and both photo lookups gave the correct value or quote with the correct citation.
+- The broad question across ten scans returned eight sources, missing scans 4 and 8. The dense handwritten digit grid produced nonsense that chat repeated. The nutrition label also had letter O substitutions for zero, though the sodium value was correct.
+
+These are targeted checks, not a measure of full-page transcription accuracy.

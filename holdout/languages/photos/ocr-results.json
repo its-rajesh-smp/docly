@@ -1,0 +1,65 @@
+{
+  "started": "2026-12-14T09:59:42.764Z",
+  "files": [
+    {
+      "name": "printed_text.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    },
+    {
+      "name": "handwritten_text.pdf",
+      "indexStatus": "READY",
+      "indexError": null
+    }
+  ],
+  "checks": [
+    {
+      "question": "What does the whiteboard say?",
+      "answer": "The whiteboard says: \"You must be the change you want to see in the world!\" [1].",
+      "sources": [
+        {
+          "name": "handwritten_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: handwritten whiteboard]\nYou must be the change\nyou want to see in the world!"
+        },
+        {
+          "name": "printed_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: printed label]\nNutrition Facts Amount Per Serving\nServing size: 1 bar (40g)\nServing Per Package: 4\nAmount Per Serving\nCalories 190\n'ories from Fat 110\nnt Daily Values are based on\ncalorie diet.\nTotal Fat 13g\nSaturated Fat 1.5g\nTrans Fat Og\nCholesterol Omg\nSodium 20mg\nVitamin A 50%\nVitam"
+        }
+      ]
+    },
+    {
+      "question": "How much sodium is in one serving?",
+      "answer": "There is 20mg of sodium in one serving [1].",
+      "sources": [
+        {
+          "name": "printed_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: printed label]\nNutrition Facts Amount Per Serving\nServing size: 1 bar (40g)\nServing Per Package: 4\nAmount Per Serving\nCalories 190\n'ories from Fat 110\nnt Daily Values are based on\ncalorie diet.\nTotal Fat 13g\nSaturated Fat 1.5g\nTrans Fat Og\nCholesterol Omg\nSodium 20mg\nVitamin A 50%\nVitam"
+        },
+        {
+          "name": "handwritten_text.pdf",
+          "locator": "Page 1",
+          "content": "[OCR visual context: handwritten whiteboard]\nYou must be the change\nyou want to see in the world!"
+        }
+      ]
+    }
+  ],
+  "uploadMs": 135,
+  "indexMs": 10183,
+  "ocr": [
+    {
+      "name": "handwritten_text.pdf",
+      "position": 0,
+      "content": "[OCR visual context: handwritten whiteboard]\nYou must be the change\nyou want to see in the world!"
+    },
+    {
+      "name": "printed_text.pdf",
+      "position": 0,
+      "content": "[OCR visual context: printed label]\nNutrition Facts Amount Per Serving\nServing size: 1 bar (40g)\nServing Per Package: 4\nAmount Per Serving\nCalories 190\n'ories from Fat 110\nnt Daily Values are based on\ncalorie diet.\nTotal Fat 13g\nSaturated Fat 1.5g\nTrans Fat Og\nCholesterol Omg\nSodium 20mg\nVitamin A 50%\nVitam"
+    }
+  ],
+  "vectorStats": "2|2|768|768",
+  "finished": "2026-12-14T10:00:01.942Z"
+}

@@ -57,7 +57,10 @@ assert.equal(manifest.length, vision ? 4 : photos ? 2 : 100);
 assert(process.env.GEMINI_API_KEY, "GEMINI_API_KEY is required");
 const report: any = { started: new Date(), files: [], checks: [] };
 function save() {
-  writeFileSync("results.json", JSON.stringify(report, null, 2));
+  writeFileSync(
+    multilingual || photos ? "ocr-results.json" : "results.json",
+    JSON.stringify(report, null, 2),
+  );
 }
 let app;
 docker("createdb", "-U", user, db);
@@ -204,6 +207,12 @@ try {
     indexStatus,
     indexError,
   }));
+  if (multilingual || photos)
+    report.ocr = JSON.parse(
+      sql(
+        `select coalesce(json_agg(row_to_json(t)), '[]') from (select f.name,c.position,c.content from chunks c join files f on f.id=c."fileId" where f.name like '%.pdf' order by f.name,c.position)t`,
+      ),
+    );
   report.vectorStats = sql(
     'select count(*),count(distinct "fileId"),min(vector_dims(embedding)),max(vector_dims(embedding)) from chunks',
   );
