@@ -14,9 +14,14 @@ export type Question = {
 type Passage = { name: string; locator: string; content: string };
 type Context = {
   owner: {
-    request: (method: string, url: string, body: object) => Promise<Response>;
+    request: (
+      method: string,
+      url: string,
+      body: object,
+      status?: number,
+    ) => Promise<Response>;
   };
-  groups: { main: string };
+  groups: { main: string; scan: string };
   app: any;
   report: any;
   save: () => void;

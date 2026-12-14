@@ -1,0 +1,21 @@
+{
+  "started": "2026-12-14T09:33:36.415Z",
+  "files": [
+    {
+      "name": "printed_text.pdf",
+      "indexStatus": "FAILED",
+      "indexError": "No readable text. Scanned documents need OCR."
+    },
+    {
+      "name": "handwritten_text.pdf",
+      "indexStatus": "FAILED",
+      "indexError": "No readable text. Scanned documents need OCR."
+    }
+  ],
+  "checks": [],
+  "uploadMs": 62,
+  "indexMs": 10104,
+  "vectorStats": "0|0||",
+  "scanStatus": 409,
+  "finished": "2026-12-14T09:33:50.660Z"
+}

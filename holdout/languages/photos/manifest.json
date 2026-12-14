@@ -1,0 +1,16 @@
+[
+  {
+    "name": "handwritten_text.pdf",
+    "group": "scan",
+    "size": 33224,
+    "sha256": "50284cde3a281adf4d8ab7e61443082698635bbef477aa7764d039a4731a58c8",
+    "contentType": "application/pdf"
+  },
+  {
+    "name": "printed_text.pdf",
+    "group": "scan",
+    "size": 113847,
+    "sha256": "d88120393ff0009de8114549f430f82babb667d7d9234be4ec0792c18683b9bd",
+    "contentType": "application/pdf"
+  }
+]
