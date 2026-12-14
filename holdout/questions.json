@@ -1,0 +1,1562 @@
+[
+  {
+    "category": "separated",
+    "question": "For the Briarwick route with reference TX/730011, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Briarwick-transit.pdf",
+        "needle": "TX/730011",
+        "value": "28",
+        "page": 11
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "separated",
+    "question": "On service TX/730016, how many seats are listed at Jarrow?",
+    "facts": [
+      {
+        "file": "Briarwick-transit.pdf",
+        "needle": "TX/730016",
+        "value": "144",
+        "page": 16
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "separated",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX/730154?",
+    "facts": [
+      {
+        "file": "Briarwick-transit.pdf",
+        "needle": "TX/730154",
+        "value": "4412",
+        "page": 154
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "compact",
+    "question": "For the Durness route with reference TX730510, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Durness-transit.pdf",
+        "needle": "TX730510",
+        "value": "66",
+        "page": 10
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "compact",
+    "question": "On service TX730517, how many seats are listed at Kingsmere?",
+    "facts": [
+      {
+        "file": "Durness-transit.pdf",
+        "needle": "TX730517",
+        "value": "571",
+        "page": 17
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "compact",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX730529?",
+    "facts": [
+      {
+        "file": "Durness-transit.pdf",
+        "needle": "TX730529",
+        "value": "6559",
+        "page": 29
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "numeric",
+    "question": "For the Elmhurst route with reference 731004, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Elmhurst-transit.pdf",
+        "needle": "731004",
+        "value": "50",
+        "page": 4
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "numeric",
+    "question": "On service 731019, how many seats are listed at Millhaven?",
+    "facts": [
+      {
+        "file": "Elmhurst-transit.pdf",
+        "needle": "731019",
+        "value": "145",
+        "page": 19
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "numeric",
+    "question": "What is the overnight bicycle fee ceiling in cents for 731030?",
+    "facts": [
+      {
+        "file": "Elmhurst-transit.pdf",
+        "needle": "731030",
+        "value": "2299",
+        "page": 30
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "dotted",
+    "question": "For the Fallowby route with reference TX.731508, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Fallowby-transit.pdf",
+        "needle": "TX.731508",
+        "value": "21",
+        "page": 8
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "dotted",
+    "question": "On service TX.731518, how many seats are listed at Lanford?",
+    "facts": [
+      {
+        "file": "Fallowby-transit.pdf",
+        "needle": "TX.731518",
+        "value": "339",
+        "page": 18
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "dotted",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX.731535?",
+    "facts": [
+      {
+        "file": "Fallowby-transit.pdf",
+        "needle": "TX.731535",
+        "value": "3527",
+        "page": 35
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "separated",
+    "question": "For the Glenhaven route with reference TX/732008, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Glenhaven-transit.pdf",
+        "needle": "TX/732008",
+        "value": "65",
+        "page": 8
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "separated",
+    "question": "On service TX/732021, how many seats are listed at Oakleigh?",
+    "facts": [
+      {
+        "file": "Glenhaven-transit.pdf",
+        "needle": "TX/732021",
+        "value": "425",
+        "page": 21
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "separated",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX/732031?",
+    "facts": [
+      {
+        "file": "Glenhaven-transit.pdf",
+        "needle": "TX/732031",
+        "value": "6470",
+        "page": 31
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "compact",
+    "question": "For the Hillcross route with reference TX732502, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Hillcross-transit.pdf",
+        "needle": "TX732502",
+        "value": "54",
+        "page": 2
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "compact",
+    "question": "On service TX732516, how many seats are listed at Jarrow?",
+    "facts": [
+      {
+        "file": "Hillcross-transit.pdf",
+        "needle": "TX732516",
+        "value": "414",
+        "page": 16
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "compact",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX732529?",
+    "facts": [
+      {
+        "file": "Hillcross-transit.pdf",
+        "needle": "TX732529",
+        "value": "1427",
+        "page": 29
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "numeric",
+    "question": "For the Ingleby route with reference 733007, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Ingleby-transit.pdf",
+        "needle": "733007",
+        "value": "50",
+        "page": 7
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "numeric",
+    "question": "On service 733016, how many seats are listed at Jarrow?",
+    "facts": [
+      {
+        "file": "Ingleby-transit.pdf",
+        "needle": "733016",
+        "value": "494",
+        "page": 16
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "numeric",
+    "question": "What is the overnight bicycle fee ceiling in cents for 733030?",
+    "facts": [
+      {
+        "file": "Ingleby-transit.pdf",
+        "needle": "733030",
+        "value": "4789",
+        "page": 30
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "dotted",
+    "question": "For the Jarrow route with reference TX.733511, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Jarrow-transit.pdf",
+        "needle": "TX.733511",
+        "value": "78",
+        "page": 11
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "dotted",
+    "question": "On service TX.733520, how many seats are listed at Norbrook?",
+    "facts": [
+      {
+        "file": "Jarrow-transit.pdf",
+        "needle": "TX.733520",
+        "value": "584",
+        "page": 20
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "dotted",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX.733531?",
+    "facts": [
+      {
+        "file": "Jarrow-transit.pdf",
+        "needle": "TX.733531",
+        "value": "6531",
+        "page": 31
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "separated",
+    "question": "For the Kingsmere route with reference TX/734009, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Kingsmere-transit.pdf",
+        "needle": "TX/734009",
+        "value": "27",
+        "page": 9
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "separated",
+    "question": "On service TX/734023, how many seats are listed at Rosedale?",
+    "facts": [
+      {
+        "file": "Kingsmere-transit.pdf",
+        "needle": "TX/734023",
+        "value": "373",
+        "page": 23
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "separated",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX/734034?",
+    "facts": [
+      {
+        "file": "Kingsmere-transit.pdf",
+        "needle": "TX/734034",
+        "value": "1805",
+        "page": 34
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "compact",
+    "question": "For the Lanford route with reference TX734505, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Lanford-transit.pdf",
+        "needle": "TX734505",
+        "value": "44",
+        "page": 5
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "compact",
+    "question": "On service TX734516, how many seats are listed at Jarrow?",
+    "facts": [
+      {
+        "file": "Lanford-transit.pdf",
+        "needle": "TX734516",
+        "value": "525",
+        "page": 16
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "compact",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX734534?",
+    "facts": [
+      {
+        "file": "Lanford-transit.pdf",
+        "needle": "TX734534",
+        "value": "6857",
+        "page": 34
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "numeric",
+    "question": "For the Millhaven route with reference 735010, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Millhaven-transit.pdf",
+        "needle": "735010",
+        "value": "53",
+        "page": 10
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "numeric",
+    "question": "On service 735021, how many seats are listed at Oakleigh?",
+    "facts": [
+      {
+        "file": "Millhaven-transit.pdf",
+        "needle": "735021",
+        "value": "306",
+        "page": 21
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "numeric",
+    "question": "What is the overnight bicycle fee ceiling in cents for 735038?",
+    "facts": [
+      {
+        "file": "Millhaven-transit.pdf",
+        "needle": "735038",
+        "value": "7260",
+        "page": 38
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "dotted",
+    "question": "For the Norbrook route with reference TX.735508, which platform handles wheelchair boarding?",
+    "facts": [
+      {
+        "file": "Norbrook-transit.pdf",
+        "needle": "TX.735508",
+        "value": "44",
+        "page": 8
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "dotted",
+    "question": "On service TX.735519, how many seats are listed at Millhaven?",
+    "facts": [
+      {
+        "file": "Norbrook-transit.pdf",
+        "needle": "TX.735519",
+        "value": "285",
+        "page": 19
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "dotted",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX.735535?",
+    "facts": [
+      {
+        "file": "Norbrook-transit.pdf",
+        "needle": "TX.735535",
+        "value": "6477",
+        "page": 35
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Briarwick museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Briarwick-museum.docx",
+        "needle": "Briarwick museum",
+        "value": "48"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Durness museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Durness-museum.docx",
+        "needle": "Durness museum",
+        "value": "45"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Elmhurst museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Elmhurst-museum.docx",
+        "needle": "Elmhurst museum",
+        "value": "71"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Fallowby museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Fallowby-museum.docx",
+        "needle": "Fallowby museum",
+        "value": "59"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Glenhaven museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Glenhaven-museum.docx",
+        "needle": "Glenhaven museum",
+        "value": "87"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Hillcross museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Hillcross-museum.docx",
+        "needle": "Hillcross museum",
+        "value": "54"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Ingleby museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Ingleby-museum.docx",
+        "needle": "Ingleby museum",
+        "value": "50"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Jarrow museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Jarrow-museum.docx",
+        "needle": "Jarrow museum",
+        "value": "55"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Kingsmere museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Kingsmere-museum.docx",
+        "needle": "Kingsmere museum",
+        "value": "32"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Lanford museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Lanford-museum.docx",
+        "needle": "Lanford museum",
+        "value": "35"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Millhaven museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Millhaven-museum.docx",
+        "needle": "Millhaven museum",
+        "value": "88"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Norbrook museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Norbrook-museum.docx",
+        "needle": "Norbrook museum",
+        "value": "109"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Oakleigh museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Oakleigh-museum.docx",
+        "needle": "Oakleigh museum",
+        "value": "65"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Penfield museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Penfield-museum.docx",
+        "needle": "Penfield museum",
+        "value": "23"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Rosedale museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Rosedale-museum.docx",
+        "needle": "Rosedale museum",
+        "value": "77"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Stonewick museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Stonewick-museum.docx",
+        "needle": "Stonewick museum",
+        "value": "71"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Thornbury museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Thornbury-museum.docx",
+        "needle": "Thornbury museum",
+        "value": "74"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Upton museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Upton-museum.docx",
+        "needle": "Upton museum",
+        "value": "81"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Valeport museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Valeport-museum.docx",
+        "needle": "Valeport museum",
+        "value": "92"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Windmere museum to reschedule a class trip?",
+    "facts": [
+      {
+        "file": "Windmere-museum.docx",
+        "needle": "Windmere museum",
+        "value": "86"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Zetland Russo from the Briarwick club?",
+    "facts": [
+      {
+        "file": "Briarwick-swim.xlsx",
+        "needle": "Zetland Russo",
+        "value": "25320"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Oakleigh Green from the Durness club?",
+    "facts": [
+      {
+        "file": "Durness-swim.xlsx",
+        "needle": "Oakleigh Green",
+        "value": "50740"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Elmhurst Russo from the Elmhurst club?",
+    "facts": [
+      {
+        "file": "Elmhurst-swim.xlsx",
+        "needle": "Elmhurst Russo",
+        "value": "36511"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Stonewick Russo from the Fallowby club?",
+    "facts": [
+      {
+        "file": "Fallowby-swim.xlsx",
+        "needle": "Stonewick Russo",
+        "value": "51787"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Yarrow Green from the Glenhaven club?",
+    "facts": [
+      {
+        "file": "Glenhaven-swim.xlsx",
+        "needle": "Yarrow Green",
+        "value": "57794"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Norbrook Russo from the Hillcross club?",
+    "facts": [
+      {
+        "file": "Hillcross-swim.xlsx",
+        "needle": "Norbrook Russo",
+        "value": "30111"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Rosedale Green from the Ingleby club?",
+    "facts": [
+      {
+        "file": "Ingleby-swim.xlsx",
+        "needle": "Rosedale Green",
+        "value": "51982"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Fallowby Russo from the Jarrow club?",
+    "facts": [
+      {
+        "file": "Jarrow-swim.xlsx",
+        "needle": "Fallowby Russo",
+        "value": "34791"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Elmhurst Russo from the Kingsmere club?",
+    "facts": [
+      {
+        "file": "Kingsmere-swim.xlsx",
+        "needle": "Elmhurst Russo",
+        "value": "52587"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Ingleby Khan from the Lanford club?",
+    "facts": [
+      {
+        "file": "Lanford-swim.xlsx",
+        "needle": "Ingleby Khan",
+        "value": "47070"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Rosedale Green from the Millhaven club?",
+    "facts": [
+      {
+        "file": "Millhaven-swim.xlsx",
+        "needle": "Rosedale Green",
+        "value": "45985"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Oakleigh Green from the Norbrook club?",
+    "facts": [
+      {
+        "file": "Norbrook-swim.xlsx",
+        "needle": "Oakleigh Green",
+        "value": "29911"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Thornbury Russo from the Oakleigh club?",
+    "facts": [
+      {
+        "file": "Oakleigh-swim.xlsx",
+        "needle": "Thornbury Russo",
+        "value": "41053"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Windmere Green from the Penfield club?",
+    "facts": [
+      {
+        "file": "Penfield-swim.xlsx",
+        "needle": "Windmere Green",
+        "value": "25760"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Jarrow Khan from the Rosedale club?",
+    "facts": [
+      {
+        "file": "Rosedale-swim.xlsx",
+        "needle": "Jarrow Khan",
+        "value": "44257"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Penfield Green from the Stonewick club?",
+    "facts": [
+      {
+        "file": "Stonewick-swim.xlsx",
+        "needle": "Penfield Green",
+        "value": "57110"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Stonewick Green from the Thornbury club?",
+    "facts": [
+      {
+        "file": "Thornbury-swim.xlsx",
+        "needle": "Stonewick Green",
+        "value": "24461"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Ingleby Khan from the Upton club?",
+    "facts": [
+      {
+        "file": "Upton-swim.xlsx",
+        "needle": "Ingleby Khan",
+        "value": "51942"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Jarrow Khan from the Valeport club?",
+    "facts": [
+      {
+        "file": "Valeport-swim.xlsx",
+        "needle": "Jarrow Khan",
+        "value": "59044"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Jarrow Russo from the Windmere club?",
+    "facts": [
+      {
+        "file": "Windmere-swim.xlsx",
+        "needle": "Jarrow Russo",
+        "value": "54534"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f301_226, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Briarwick-festival.csv",
+        "needle": "F301_226",
+        "value": "358"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f302_219, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Durness-festival.csv",
+        "needle": "F302_219",
+        "value": "463"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f303_167, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Elmhurst-festival.csv",
+        "needle": "F303_167",
+        "value": "826"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f304_197, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Fallowby-festival.csv",
+        "needle": "F304_197",
+        "value": "851"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f305_166, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Glenhaven-festival.csv",
+        "needle": "F305_166",
+        "value": "939"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f306_176, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Hillcross-festival.csv",
+        "needle": "F306_176",
+        "value": "523"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f307_177, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Ingleby-festival.csv",
+        "needle": "F307_177",
+        "value": "743"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f308_217, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Jarrow-festival.csv",
+        "needle": "F308_217",
+        "value": "456"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f309_210, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Kingsmere-festival.csv",
+        "needle": "F309_210",
+        "value": "446"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f310_170, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Lanford-festival.csv",
+        "needle": "F310_170",
+        "value": "812"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f311_207, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Millhaven-festival.csv",
+        "needle": "F311_207",
+        "value": "765"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f312_184, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Norbrook-festival.csv",
+        "needle": "F312_184",
+        "value": "539"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f313_209, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Oakleigh-festival.csv",
+        "needle": "F313_209",
+        "value": "669"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f314_212, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Penfield-festival.csv",
+        "needle": "F314_212",
+        "value": "888"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f315_227, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Rosedale-festival.csv",
+        "needle": "F315_227",
+        "value": "910"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f316_217, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Stonewick-festival.csv",
+        "needle": "F316_217",
+        "value": "963"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f317_190, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Thornbury-festival.csv",
+        "needle": "F317_190",
+        "value": "921"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f318_183, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Upton-festival.csv",
+        "needle": "F318_183",
+        "value": "512"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f319_226, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Valeport-festival.csv",
+        "needle": "F319_226",
+        "value": "466"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f320_204, how many places have already been reserved?",
+    "facts": [
+      {
+        "file": "Windmere-festival.csv",
+        "needle": "F320_204",
+        "value": "866"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Briarwick, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Briarwick-museum.docx",
+        "needle": "Briarwick museum",
+        "value": "48"
+      },
+      {
+        "file": "Briarwick-radio.txt",
+        "needle": "Local programming",
+        "value": "42"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "two documents",
+    "question": "For Durness, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Durness-museum.docx",
+        "needle": "Durness museum",
+        "value": "45"
+      },
+      {
+        "file": "Durness-radio.txt",
+        "needle": "Local programming",
+        "value": "39"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Elmhurst, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Elmhurst-museum.docx",
+        "needle": "Elmhurst museum",
+        "value": "71"
+      },
+      {
+        "file": "Elmhurst-radio.txt",
+        "needle": "Local programming",
+        "value": "48"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Fallowby, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Fallowby-museum.docx",
+        "needle": "Fallowby museum",
+        "value": "59"
+      },
+      {
+        "file": "Fallowby-radio.txt",
+        "needle": "Local programming",
+        "value": "20"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "two documents",
+    "question": "For Glenhaven, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Glenhaven-museum.docx",
+        "needle": "Glenhaven museum",
+        "value": "87"
+      },
+      {
+        "file": "Glenhaven-radio.txt",
+        "needle": "Local programming",
+        "value": "57"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Hillcross, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Hillcross-museum.docx",
+        "needle": "Hillcross museum",
+        "value": "54"
+      },
+      {
+        "file": "Hillcross-radio.txt",
+        "needle": "Local programming",
+        "value": "68"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Ingleby, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Ingleby-museum.docx",
+        "needle": "Ingleby museum",
+        "value": "50"
+      },
+      {
+        "file": "Ingleby-radio.txt",
+        "needle": "Local programming",
+        "value": "31"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "two documents",
+    "question": "For Jarrow, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Jarrow-museum.docx",
+        "needle": "Jarrow museum",
+        "value": "55"
+      },
+      {
+        "file": "Jarrow-radio.txt",
+        "needle": "Local programming",
+        "value": "60"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Kingsmere, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Kingsmere-museum.docx",
+        "needle": "Kingsmere museum",
+        "value": "32"
+      },
+      {
+        "file": "Kingsmere-radio.txt",
+        "needle": "Local programming",
+        "value": "34"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Lanford, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Lanford-museum.docx",
+        "needle": "Lanford museum",
+        "value": "35"
+      },
+      {
+        "file": "Lanford-radio.txt",
+        "needle": "Local programming",
+        "value": "48"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "two documents",
+    "question": "For Millhaven, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Millhaven-museum.docx",
+        "needle": "Millhaven museum",
+        "value": "88"
+      },
+      {
+        "file": "Millhaven-radio.txt",
+        "needle": "Local programming",
+        "value": "40"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "two documents",
+    "question": "For Norbrook, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "facts": [
+      {
+        "file": "Norbrook-museum.docx",
+        "needle": "Norbrook museum",
+        "value": "109"
+      },
+      {
+        "file": "Norbrook-radio.txt",
+        "needle": "Local programming",
+        "value": "42"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Oakleigh radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Oakleigh-radio.txt",
+        "needle": "Local programming",
+        "value": "24"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Penfield radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Penfield-radio.txt",
+        "needle": "Local programming",
+        "value": "44"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Rosedale radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Rosedale-radio.txt",
+        "needle": "Local programming",
+        "value": "16"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Stonewick radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Stonewick-radio.txt",
+        "needle": "Local programming",
+        "value": "33"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Thornbury radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Thornbury-radio.txt",
+        "needle": "Local programming",
+        "value": "24"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Upton radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Upton-radio.txt",
+        "needle": "Local programming",
+        "value": "29"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Valeport radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Valeport-radio.txt",
+        "needle": "Local programming",
+        "value": "38"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Windmere radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Windmere-radio.txt",
+        "needle": "Local programming",
+        "value": "30"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Yarrow radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Yarrow-radio.txt",
+        "needle": "Local programming",
+        "value": "13"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Zetland radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Zetland-radio.txt",
+        "needle": "Local programming",
+        "value": "78"
+      }
+    ],
+    "live": true
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Ashford radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Ashford-radio.txt",
+        "needle": "Local programming",
+        "value": "34"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Brambleton radio keep local shows on file after they air?",
+    "facts": [
+      {
+        "file": "Brambleton-radio.txt",
+        "needle": "Local programming",
+        "value": "31"
+      }
+    ],
+    "live": false
+  },
+  {
+    "category": "missing",
+    "question": "What is the contact telephone number of the Durness museum director?",
+    "facts": [],
+    "live": true
+  },
+  {
+    "category": "missing",
+    "question": "How much is the lost ticket fine for service TX/999999?",
+    "facts": [],
+    "live": true
+  },
+  {
+    "category": "missing",
+    "question": "Who won the 1984 Olympic marathon?",
+    "facts": [],
+    "live": true
+  },
+  {
+    "category": "missing",
+    "question": "What is the annual salary of the Ashford radio manager?",
+    "facts": [],
+    "live": true
+  }
+]
