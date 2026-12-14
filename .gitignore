@@ -1,6 +1,4 @@
 .env
 requirement.txt
 
-/holdout/
-/identifier-benchmark/
-/test-data/
+/test/
