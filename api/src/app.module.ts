@@ -1,10 +1,15 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { RequestTimingInterceptor } from './common/interceptors/request-timing.interceptor.js';
+import { ZodValidationPipe } from './common/pipes/zod-validation.pipe.js';
+import { FoldersModule } from './folders/folders.module.js';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [FoldersModule],
+  controllers: [],
+  providers: [
+    { provide: APP_PIPE, useClass: ZodValidationPipe },
+    { provide: APP_INTERCEPTOR, useClass: RequestTimingInterceptor },
+  ],
 })
 export class AppModule {}

@@ -1,0 +1,47 @@
+name: docly
+
+x-database: &database
+  POSTGRES_DB: ${POSTGRES_DB:-docly}
+  POSTGRES_USER: ${POSTGRES_USER:-docly}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docly_local}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: *database
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  api-service:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.dev
+    environment:
+      <<: *database
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      PORT: "3000"
+      TSC_WATCHFILE: DynamicPriorityPolling
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./api/src:/app/src
+      - /app/src/generated
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:3000" # HOST_PORT : CONTAINER_PORT
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+volumes:
+  postgres_data:
