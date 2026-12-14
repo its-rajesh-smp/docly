@@ -47,7 +47,7 @@ function rank(rows: Passage[], q: Question) {
   return positions.includes(-1) ? null : Math.max(...positions) + 1;
 }
 
-function score(q: Question, passages: Passage[], answer: string) {
+export function score(q: Question, passages: Passage[], answer: string) {
   const refs = Array.from(
     answer.matchAll(/\[([0-9]+(?:\s*,\s*[0-9]+)*)\]/g),
   ).flatMap((m) => m[1].split(",").map(Number));
@@ -148,7 +148,7 @@ export async function checks({
     let answer = "";
     for await (const text of model.answer(
       q.question,
-      baseline.map((p) => p.content),
+      baseline,
       AbortSignal.timeout(95000),
     ))
       answer += text;

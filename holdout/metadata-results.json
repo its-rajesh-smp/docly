@@ -1,0 +1,2061 @@
+[
+  {
+    "category": "separated",
+    "question": "On service TX/730016, how many seats are listed at Jarrow?",
+    "expected": [
+      {
+        "file": "Briarwick-transit.pdf",
+        "needle": "TX/730016",
+        "value": "144",
+        "page": 16
+      }
+    ],
+    "before": {
+      "answer": "On service TX/730016, there are 144 seats listed at Jarrow [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Briarwick-transit.pdf / Page 16",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 33",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 9",
+        "Jarrow-transit.pdf / Page 38"
+      ],
+      "ms": 2046
+    },
+    "after": {
+      "answer": "On service TX/730016, 144 seats are listed at Jarrow [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Briarwick-transit.pdf / Page 16",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 33",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 9",
+        "Jarrow-transit.pdf / Page 38"
+      ]
+    }
+  },
+  {
+    "category": "separated",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX/730154?",
+    "expected": [
+      {
+        "file": "Briarwick-transit.pdf",
+        "needle": "TX/730154",
+        "value": "4412",
+        "page": 154
+      }
+    ],
+    "before": {
+      "answer": "For service TX/730154, the maximum overnight cycle storage charge (bicycle fee ceiling) is 4412 cents per bicycle [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Briarwick-transit.pdf / Page 154",
+        "Fare-sheet.txt / Section 1",
+        "Briarwick-transit.pdf / Page 153",
+        "Briarwick-transit.pdf / Page 75",
+        "Hillcross-transit.pdf / Page 24",
+        "Hillcross-transit.pdf / Page 15",
+        "Lanford-transit.pdf / Page 20",
+        "Fallowby-transit.pdf / Page 15"
+      ],
+      "ms": 2157
+    },
+    "after": {
+      "answer": "The maximum overnight cycle storage charge (bicycle fee ceiling) for service TX/730154 is 4412 cents per bicycle [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Briarwick-transit.pdf / Page 154",
+        "Fare-sheet.txt / Section 1",
+        "Briarwick-transit.pdf / Page 153",
+        "Briarwick-transit.pdf / Page 75",
+        "Hillcross-transit.pdf / Page 24",
+        "Hillcross-transit.pdf / Page 15",
+        "Lanford-transit.pdf / Page 20",
+        "Fallowby-transit.pdf / Page 15"
+      ]
+    }
+  },
+  {
+    "category": "compact",
+    "question": "On service TX730517, how many seats are listed at Kingsmere?",
+    "expected": [
+      {
+        "file": "Durness-transit.pdf",
+        "needle": "TX730517",
+        "value": "571",
+        "page": 17
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the supplied documents, as there is no mention of service TX730517.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Kingsmere-transit.pdf / Page 17",
+        "Kingsmere-transit.pdf / Page 23",
+        "Kingsmere-transit.pdf / Page 5",
+        "Kingsmere-transit.pdf / Page 21",
+        "Kingsmere-transit.pdf / Page 35",
+        "Kingsmere-transit.pdf / Page 2",
+        "Kingsmere-transit.pdf / Page 24",
+        "Kingsmere-transit.pdf / Page 9"
+      ],
+      "ms": 2306
+    },
+    "after": {
+      "answer": "I cannot find the answer in the supplied documents as service TX730517 is not mentioned.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Kingsmere-transit.pdf / Page 17",
+        "Kingsmere-transit.pdf / Page 23",
+        "Kingsmere-transit.pdf / Page 5",
+        "Kingsmere-transit.pdf / Page 21",
+        "Kingsmere-transit.pdf / Page 35",
+        "Kingsmere-transit.pdf / Page 2",
+        "Kingsmere-transit.pdf / Page 24",
+        "Kingsmere-transit.pdf / Page 9"
+      ]
+    }
+  },
+  {
+    "category": "numeric",
+    "question": "On service 731019, how many seats are listed at Millhaven?",
+    "expected": [
+      {
+        "file": "Elmhurst-transit.pdf",
+        "needle": "731019",
+        "value": "145",
+        "page": 19
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the provided documents. The excerpts list information for other services (such as Service 735019), but do not contain information for Service 731019.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Millhaven-transit.pdf / Page 19",
+        "Millhaven-transit.pdf / Page 31",
+        "Millhaven-transit.pdf / Page 16",
+        "Millhaven-transit.pdf / Page 13",
+        "Millhaven-transit.pdf / Page 7",
+        "Millhaven-transit.pdf / Page 37",
+        "Millhaven-transit.pdf / Page 10",
+        "Millhaven-transit.pdf / Page 35"
+      ],
+      "ms": 3002
+    },
+    "after": {
+      "answer": "I cannot find information for service 731019 in the supplied documents. The documents include details for Service 735019 [1], but not 731019.",
+      "refs": [
+        1
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Millhaven-transit.pdf / Page 19",
+        "Millhaven-transit.pdf / Page 31",
+        "Millhaven-transit.pdf / Page 16",
+        "Millhaven-transit.pdf / Page 13",
+        "Millhaven-transit.pdf / Page 7",
+        "Millhaven-transit.pdf / Page 37",
+        "Millhaven-transit.pdf / Page 10",
+        "Millhaven-transit.pdf / Page 35"
+      ]
+    }
+  },
+  {
+    "category": "dotted",
+    "question": "On service TX.731518, how many seats are listed at Lanford?",
+    "expected": [
+      {
+        "file": "Fallowby-transit.pdf",
+        "needle": "TX.731518",
+        "value": "339",
+        "page": 18
+      }
+    ],
+    "before": {
+      "answer": "I cannot find information for service TX.731518 in the supplied documents. However, on service TX734518, there are 119 seats listed at Lanford [2].",
+      "refs": [
+        2
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Lanford-transit.pdf / Page 15",
+        "Lanford-transit.pdf / Page 18",
+        "Lanford-transit.pdf / Page 33",
+        "Lanford-transit.pdf / Page 1",
+        "Lanford-transit.pdf / Page 6",
+        "Lanford-transit.pdf / Page 3",
+        "Lanford-transit.pdf / Page 27",
+        "Lanford-transit.pdf / Page 13"
+      ],
+      "ms": 3958
+    },
+    "after": {
+      "answer": "I cannot find information for service TX.731518 in the supplied documents. However, for service TX734518, there are 119 seats listed at Lanford [2].",
+      "refs": [
+        2
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Lanford-transit.pdf / Page 15",
+        "Lanford-transit.pdf / Page 18",
+        "Lanford-transit.pdf / Page 33",
+        "Lanford-transit.pdf / Page 1",
+        "Lanford-transit.pdf / Page 6",
+        "Lanford-transit.pdf / Page 3",
+        "Lanford-transit.pdf / Page 27",
+        "Lanford-transit.pdf / Page 13"
+      ]
+    }
+  },
+  {
+    "category": "dotted",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX.731535?",
+    "expected": [
+      {
+        "file": "Fallowby-transit.pdf",
+        "needle": "TX.731535",
+        "value": "3527",
+        "page": 35
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the supplied documents.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Fare-sheet.txt / Section 1",
+        "Millhaven-transit.pdf / Page 35",
+        "Elmhurst-transit.pdf / Page 35",
+        "Fallowby-transit.pdf / Page 15",
+        "Lanford-transit.pdf / Page 35",
+        "Briarwick-transit.pdf / Page 75",
+        "Hillcross-transit.pdf / Page 31",
+        "Ingleby-transit.pdf / Page 35"
+      ],
+      "ms": 2189
+    },
+    "after": {
+      "answer": "I cannot find the answer in the supplied documents. None of the provided timetable excerpts contain information for service TX.731535.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Fare-sheet.txt / Section 1",
+        "Millhaven-transit.pdf / Page 35",
+        "Elmhurst-transit.pdf / Page 35",
+        "Fallowby-transit.pdf / Page 15",
+        "Lanford-transit.pdf / Page 35",
+        "Briarwick-transit.pdf / Page 75",
+        "Hillcross-transit.pdf / Page 31",
+        "Ingleby-transit.pdf / Page 35"
+      ]
+    }
+  },
+  {
+    "category": "separated",
+    "question": "On service TX/732021, how many seats are listed at Oakleigh?",
+    "expected": [
+      {
+        "file": "Glenhaven-transit.pdf",
+        "needle": "TX/732021",
+        "value": "425",
+        "page": 21
+      }
+    ],
+    "before": {
+      "answer": "On service TX/732021, 425 seats are listed at Oakleigh [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Glenhaven-transit.pdf / Page 21",
+        "Oakleigh-festival.csv / Section 1",
+        "Hillcross-transit.pdf / Page 7",
+        "Hillcross-transit.pdf / Page 21",
+        "Durness-transit.pdf / Page 21",
+        "Ingleby-transit.pdf / Page 30",
+        "Hillcross-transit.pdf / Page 31",
+        "Norbrook-transit.pdf / Page 25"
+      ],
+      "ms": 2079
+    },
+    "after": {
+      "answer": "On service TX/732021, 425 seats are listed at Oakleigh [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Glenhaven-transit.pdf / Page 21",
+        "Oakleigh-festival.csv / Section 1",
+        "Hillcross-transit.pdf / Page 7",
+        "Hillcross-transit.pdf / Page 21",
+        "Durness-transit.pdf / Page 21",
+        "Ingleby-transit.pdf / Page 30",
+        "Hillcross-transit.pdf / Page 31",
+        "Norbrook-transit.pdf / Page 25"
+      ]
+    }
+  },
+  {
+    "category": "compact",
+    "question": "On service TX732516, how many seats are listed at Jarrow?",
+    "expected": [
+      {
+        "file": "Hillcross-transit.pdf",
+        "needle": "TX732516",
+        "value": "414",
+        "page": 16
+      }
+    ],
+    "before": {
+      "answer": "I cannot find information for service TX732516 in the supplied documents. \n\nIf you are referring to service TX.733516, there are 391 seats listed at Jarrow [8].",
+      "refs": [
+        8
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 33",
+        "Jarrow-transit.pdf / Page 36",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 9",
+        "Jarrow-transit.pdf / Page 16"
+      ],
+      "ms": 4299
+    },
+    "after": {
+      "answer": "I cannot find service TX732516 in the provided documents. \n\nHowever, for service TX.733516, there are 391 seats listed at the Jarrow stop [8].",
+      "refs": [
+        8
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 33",
+        "Jarrow-transit.pdf / Page 36",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 9",
+        "Jarrow-transit.pdf / Page 16"
+      ]
+    }
+  },
+  {
+    "category": "numeric",
+    "question": "On service 733016, how many seats are listed at Jarrow?",
+    "expected": [
+      {
+        "file": "Ingleby-transit.pdf",
+        "needle": "733016",
+        "value": "494",
+        "page": 16
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the supplied documents. The provided excerpts do not contain information for service 733016.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Jarrow-transit.pdf / Page 33",
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-festival.csv / Section 1",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 16",
+        "Jarrow-transit.pdf / Page 36"
+      ],
+      "ms": 2576
+    },
+    "after": {
+      "answer": "I cannot find service 733016 in the supplied documents. \n\nHowever, for Service TX.733516, 391 seats are listed at the Jarrow stop [7].",
+      "refs": [
+        7
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Jarrow-transit.pdf / Page 33",
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-festival.csv / Section 1",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 16",
+        "Jarrow-transit.pdf / Page 36"
+      ]
+    }
+  },
+  {
+    "category": "numeric",
+    "question": "What is the overnight bicycle fee ceiling in cents for 733030?",
+    "expected": [
+      {
+        "file": "Ingleby-transit.pdf",
+        "needle": "733030",
+        "value": "4789",
+        "page": 30
+      }
+    ],
+    "before": {
+      "answer": "The maximum overnight bicycle storage charge for service 733030 is 4789 cents per bicycle [2].",
+      "refs": [
+        2
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fare-sheet.txt / Section 1",
+        "Ingleby-transit.pdf / Page 30",
+        "Ingleby-transit.pdf / Page 33",
+        "Hillcross-transit.pdf / Page 30",
+        "Elmhurst-transit.pdf / Page 30",
+        "Ingleby-transit.pdf / Page 23",
+        "Briarwick-transit.pdf / Page 70",
+        "Briarwick-transit.pdf / Page 75"
+      ],
+      "ms": 2881
+    },
+    "after": {
+      "answer": "For Service 733030, the maximum overnight cycle storage charge (bicycle fee ceiling) is 4789 cents per bicycle [2].",
+      "refs": [
+        2
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fare-sheet.txt / Section 1",
+        "Ingleby-transit.pdf / Page 30",
+        "Ingleby-transit.pdf / Page 33",
+        "Hillcross-transit.pdf / Page 30",
+        "Elmhurst-transit.pdf / Page 30",
+        "Ingleby-transit.pdf / Page 23",
+        "Briarwick-transit.pdf / Page 70",
+        "Briarwick-transit.pdf / Page 75"
+      ]
+    }
+  },
+  {
+    "category": "dotted",
+    "question": "On service TX.733520, how many seats are listed at Norbrook?",
+    "expected": [
+      {
+        "file": "Jarrow-transit.pdf",
+        "needle": "TX.733520",
+        "value": "584",
+        "page": 20
+      }
+    ],
+    "before": {
+      "answer": "I cannot find information for service TX.733520 in the provided documents. However, service TX.735520 lists 392 seats at Norbrook [4].",
+      "refs": [
+        4
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Norbrook-transit.pdf / Page 23",
+        "Norbrook-transit.pdf / Page 38",
+        "Norbrook-transit.pdf / Page 2",
+        "Norbrook-transit.pdf / Page 20",
+        "Norbrook-transit.pdf / Page 35",
+        "Norbrook-transit.pdf / Page 25",
+        "Norbrook-transit.pdf / Page 11",
+        "Norbrook-transit.pdf / Page 34"
+      ],
+      "ms": 4153
+    },
+    "after": {
+      "answer": "I cannot find service TX.733520 listed in the supplied documents. However, for service TX.735520, there are 392 seats listed at Norbrook [4].",
+      "refs": [
+        4
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Norbrook-transit.pdf / Page 23",
+        "Norbrook-transit.pdf / Page 38",
+        "Norbrook-transit.pdf / Page 2",
+        "Norbrook-transit.pdf / Page 20",
+        "Norbrook-transit.pdf / Page 35",
+        "Norbrook-transit.pdf / Page 25",
+        "Norbrook-transit.pdf / Page 11",
+        "Norbrook-transit.pdf / Page 34"
+      ]
+    }
+  },
+  {
+    "category": "separated",
+    "question": "On service TX/734023, how many seats are listed at Rosedale?",
+    "expected": [
+      {
+        "file": "Kingsmere-transit.pdf",
+        "needle": "TX/734023",
+        "value": "373",
+        "page": 23
+      }
+    ],
+    "before": {
+      "answer": "On service TX/734023, 373 seats are listed at Rosedale [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Kingsmere-transit.pdf / Page 23",
+        "Hillcross-transit.pdf / Page 33",
+        "Hillcross-transit.pdf / Page 23",
+        "Durness-transit.pdf / Page 23",
+        "Ingleby-transit.pdf / Page 23",
+        "Glenhaven-transit.pdf / Page 17",
+        "Glenhaven-transit.pdf / Page 23",
+        "Fallowby-transit.pdf / Page 11"
+      ],
+      "ms": 2240
+    },
+    "after": {
+      "answer": "On service TX/734023, 373 seats are listed at Rosedale [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Kingsmere-transit.pdf / Page 23",
+        "Hillcross-transit.pdf / Page 33",
+        "Hillcross-transit.pdf / Page 23",
+        "Durness-transit.pdf / Page 23",
+        "Ingleby-transit.pdf / Page 23",
+        "Glenhaven-transit.pdf / Page 17",
+        "Glenhaven-transit.pdf / Page 23",
+        "Fallowby-transit.pdf / Page 11"
+      ]
+    }
+  },
+  {
+    "category": "compact",
+    "question": "On service TX734516, how many seats are listed at Jarrow?",
+    "expected": [
+      {
+        "file": "Lanford-transit.pdf",
+        "needle": "TX734516",
+        "value": "525",
+        "page": 16
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the provided documents. Service TX734516 is not mentioned in the supplied excerpts.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 36",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 38",
+        "Jarrow-transit.pdf / Page 18",
+        "Jarrow-transit.pdf / Page 33"
+      ],
+      "ms": 1928
+    },
+    "after": {
+      "answer": "I cannot find the answer in the provided documents. None of the excerpts contain information for service TX734516.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Jarrow-transit.pdf / Page 15",
+        "Jarrow-transit.pdf / Page 23",
+        "Jarrow-transit.pdf / Page 24",
+        "Jarrow-transit.pdf / Page 36",
+        "Jarrow-transit.pdf / Page 5",
+        "Jarrow-transit.pdf / Page 38",
+        "Jarrow-transit.pdf / Page 18",
+        "Jarrow-transit.pdf / Page 33"
+      ]
+    }
+  },
+  {
+    "category": "compact",
+    "question": "What is the overnight bicycle fee ceiling in cents for TX734534?",
+    "expected": [
+      {
+        "file": "Lanford-transit.pdf",
+        "needle": "TX734534",
+        "value": "6857",
+        "page": 34
+      }
+    ],
+    "before": {
+      "answer": "The maximum overnight cycle storage fee for service TX734534 is 6857 cents per bicycle [6].",
+      "refs": [
+        6
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fare-sheet.txt / Section 1",
+        "Hillcross-transit.pdf / Page 24",
+        "Lanford-transit.pdf / Page 36",
+        "Lanford-transit.pdf / Page 20",
+        "Lanford-transit.pdf / Page 6",
+        "Lanford-transit.pdf / Page 34",
+        "Lanford-transit.pdf / Page 35",
+        "Hillcross-transit.pdf / Page 33"
+      ],
+      "ms": 2257
+    },
+    "after": {
+      "answer": "The maximum overnight bicycle storage fee (cycle storage charge) for service TX734534 is 6857 cents per bicycle [6].",
+      "refs": [
+        6
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fare-sheet.txt / Section 1",
+        "Hillcross-transit.pdf / Page 24",
+        "Lanford-transit.pdf / Page 36",
+        "Lanford-transit.pdf / Page 20",
+        "Lanford-transit.pdf / Page 6",
+        "Lanford-transit.pdf / Page 34",
+        "Lanford-transit.pdf / Page 35",
+        "Hillcross-transit.pdf / Page 33"
+      ]
+    }
+  },
+  {
+    "category": "numeric",
+    "question": "On service 735021, how many seats are listed at Oakleigh?",
+    "expected": [
+      {
+        "file": "Millhaven-transit.pdf",
+        "needle": "735021",
+        "value": "306",
+        "page": 21
+      }
+    ],
+    "before": {
+      "answer": "On service 735021, there are 306 seats listed at Oakleigh [2].",
+      "refs": [
+        2
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Oakleigh-festival.csv / Section 1",
+        "Millhaven-transit.pdf / Page 21",
+        "Hillcross-transit.pdf / Page 7",
+        "Elmhurst-transit.pdf / Page 21",
+        "Ingleby-transit.pdf / Page 30",
+        "Glenhaven-transit.pdf / Page 21",
+        "Elmhurst-transit.pdf / Page 10",
+        "Hillcross-transit.pdf / Page 31"
+      ],
+      "ms": 1996
+    },
+    "after": {
+      "answer": "On service 735021, there are 306 seats listed at Oakleigh [2].",
+      "refs": [
+        2
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Oakleigh-festival.csv / Section 1",
+        "Millhaven-transit.pdf / Page 21",
+        "Hillcross-transit.pdf / Page 7",
+        "Elmhurst-transit.pdf / Page 21",
+        "Ingleby-transit.pdf / Page 30",
+        "Glenhaven-transit.pdf / Page 21",
+        "Elmhurst-transit.pdf / Page 10",
+        "Hillcross-transit.pdf / Page 31"
+      ]
+    }
+  },
+  {
+    "category": "dotted",
+    "question": "On service TX.735519, how many seats are listed at Millhaven?",
+    "expected": [
+      {
+        "file": "Norbrook-transit.pdf",
+        "needle": "TX.735519",
+        "value": "285",
+        "page": 19
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the supplied documents. Service TX.735519 is not mentioned in the provided excerpts.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Millhaven-transit.pdf / Page 19",
+        "Millhaven-transit.pdf / Page 16",
+        "Millhaven-transit.pdf / Page 7",
+        "Millhaven-transit.pdf / Page 35",
+        "Millhaven-transit.pdf / Page 22",
+        "Millhaven-transit.pdf / Page 13",
+        "Millhaven-transit.pdf / Page 37",
+        "Millhaven-transit.pdf / Page 15"
+      ],
+      "ms": 2311
+    },
+    "after": {
+      "answer": "I cannot find the answer in the supplied documents. None of the provided excerpts contain information for service TX.735519.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Millhaven-transit.pdf / Page 19",
+        "Millhaven-transit.pdf / Page 16",
+        "Millhaven-transit.pdf / Page 7",
+        "Millhaven-transit.pdf / Page 35",
+        "Millhaven-transit.pdf / Page 22",
+        "Millhaven-transit.pdf / Page 13",
+        "Millhaven-transit.pdf / Page 37",
+        "Millhaven-transit.pdf / Page 15"
+      ]
+    }
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Durness museum to reschedule a class trip?",
+    "expected": [
+      {
+        "file": "Durness-museum.docx",
+        "needle": "Durness museum",
+        "value": "45"
+      }
+    ],
+    "before": {
+      "answer": "To reschedule a school visit to another date, the organiser must give Durness museum at least 45 hours of advance warning [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Durness-museum.docx / Section 1",
+        "Stonewick-museum.docx / Section 1",
+        "Jarrow-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Thornbury-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Group-entry.txt / Section 1",
+        "Fallowby-museum.docx / Section 1"
+      ],
+      "ms": 2358
+    },
+    "after": {
+      "answer": "Normally, an organiser must give Durness museum at least 45 hours of advance warning to move a school visit to another date [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Durness-museum.docx / Section 1",
+        "Stonewick-museum.docx / Section 1",
+        "Jarrow-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Thornbury-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Group-entry.txt / Section 1",
+        "Fallowby-museum.docx / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Ingleby museum to reschedule a class trip?",
+    "expected": [
+      {
+        "file": "Ingleby-museum.docx",
+        "needle": "Ingleby museum",
+        "value": "50"
+      }
+    ],
+    "before": {
+      "answer": "To reschedule a school visit to another date, the organiser must normally give Ingleby museum at least 50 hours of advance warning [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Ingleby-museum.docx / Section 1",
+        "Thornbury-museum.docx / Section 1",
+        "Jarrow-museum.docx / Section 1",
+        "Rosedale-museum.docx / Section 1",
+        "Fallowby-museum.docx / Section 1",
+        "Elmhurst-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Kingsmere-museum.docx / Section 1"
+      ],
+      "ms": 2027
+    },
+    "after": {
+      "answer": "To reschedule a school visit to another date at Ingleby museum, the organiser must give at least 50 hours of advance warning [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Ingleby-museum.docx / Section 1",
+        "Thornbury-museum.docx / Section 1",
+        "Jarrow-museum.docx / Section 1",
+        "Rosedale-museum.docx / Section 1",
+        "Fallowby-museum.docx / Section 1",
+        "Elmhurst-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Kingsmere-museum.docx / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Norbrook museum to reschedule a class trip?",
+    "expected": [
+      {
+        "file": "Norbrook-museum.docx",
+        "needle": "Norbrook museum",
+        "value": "109"
+      }
+    ],
+    "before": {
+      "answer": "To move a school visit to another date, the organiser must normally give Norbrook museum at least 109 hours of advance warning [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Norbrook-museum.docx / Section 1",
+        "Thornbury-museum.docx / Section 1",
+        "Stonewick-museum.docx / Section 1",
+        "Lanford-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Briarwick-museum.docx / Section 1",
+        "Fallowby-museum.docx / Section 1"
+      ],
+      "ms": 2133
+    },
+    "after": {
+      "answer": "To move a school visit to another date at Norbrook museum, the organiser must normally give at least 109 hours of advance warning [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Norbrook-museum.docx / Section 1",
+        "Thornbury-museum.docx / Section 1",
+        "Stonewick-museum.docx / Section 1",
+        "Lanford-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Briarwick-museum.docx / Section 1",
+        "Fallowby-museum.docx / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "paraphrase",
+    "question": "How many hours ahead must a teacher normally tell Thornbury museum to reschedule a class trip?",
+    "expected": [
+      {
+        "file": "Thornbury-museum.docx",
+        "needle": "Thornbury museum",
+        "value": "74"
+      }
+    ],
+    "before": {
+      "answer": "Normally, the organiser must give Thornbury museum at least 74 hours of advance warning to move a school visit to another date [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Thornbury-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Briarwick-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Stonewick-museum.docx / Section 1",
+        "Fallowby-museum.docx / Section 1",
+        "Glenhaven-museum.docx / Section 1",
+        "Millhaven-museum.docx / Section 1"
+      ],
+      "ms": 1978
+    },
+    "after": {
+      "answer": "To move a school visit to another date at Thornbury museum, the organiser must normally give at least 74 hours of advance warning [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Thornbury-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Briarwick-museum.docx / Section 1",
+        "Penfield-museum.docx / Section 1",
+        "Stonewick-museum.docx / Section 1",
+        "Fallowby-museum.docx / Section 1",
+        "Glenhaven-museum.docx / Section 1",
+        "Millhaven-museum.docx / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Elmhurst Russo from the Elmhurst club?",
+    "expected": [
+      {
+        "file": "Elmhurst-swim.xlsx",
+        "needle": "Elmhurst Russo",
+        "value": "36511"
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the documents because the provided excerpts do not specify which swim times correspond to the Spring season.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Elmhurst-swim.xlsx / Autumn · row 30",
+        "Elmhurst-swim.xlsx / Spring · row 30",
+        "Elmhurst-swim.xlsx / Autumn · row 1",
+        "Elmhurst-swim.xlsx / Spring · row 1",
+        "Elmhurst-swim.xlsx / Autumn · row 58",
+        "Elmhurst-swim.xlsx / Spring · row 58",
+        "Rosedale-swim.xlsx / Autumn · row 30",
+        "Rosedale-swim.xlsx / Spring · row 30"
+      ],
+      "ms": 5485
+    },
+    "after": {
+      "answer": "The Spring swim time for Elmhurst Russo from the Elmhurst club was 36,511 milliseconds [4].",
+      "refs": [
+        4
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Elmhurst-swim.xlsx / Autumn · row 30",
+        "Elmhurst-swim.xlsx / Spring · row 30",
+        "Elmhurst-swim.xlsx / Autumn · row 1",
+        "Elmhurst-swim.xlsx / Spring · row 1",
+        "Elmhurst-swim.xlsx / Autumn · row 58",
+        "Elmhurst-swim.xlsx / Spring · row 58",
+        "Rosedale-swim.xlsx / Autumn · row 30",
+        "Rosedale-swim.xlsx / Spring · row 30"
+      ]
+    }
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Fallowby Russo from the Jarrow club?",
+    "expected": [
+      {
+        "file": "Jarrow-swim.xlsx",
+        "needle": "Fallowby Russo",
+        "value": "34791"
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the documents because the provided excerpts do not specify which swim times correspond to the \"Spring\" season.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Fallowby-swim.xlsx / Spring · row 30",
+        "Jarrow-swim.xlsx / Spring · row 31",
+        "Fallowby-swim.xlsx / Autumn · row 30",
+        "Jarrow-swim.xlsx / Autumn · row 31",
+        "Jarrow-swim.xlsx / Autumn · row 1",
+        "Fallowby-swim.xlsx / Autumn · row 58",
+        "Fallowby-swim.xlsx / Spring · row 58",
+        "Jarrow-swim.xlsx / Spring · row 1"
+      ],
+      "ms": 4027
+    },
+    "after": {
+      "answer": "The Spring swim time for Fallowby Russo from the Jarrow club was 34,791 milliseconds [8].",
+      "refs": [
+        8
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fallowby-swim.xlsx / Spring · row 30",
+        "Jarrow-swim.xlsx / Spring · row 31",
+        "Fallowby-swim.xlsx / Autumn · row 30",
+        "Jarrow-swim.xlsx / Autumn · row 31",
+        "Jarrow-swim.xlsx / Autumn · row 1",
+        "Fallowby-swim.xlsx / Autumn · row 58",
+        "Fallowby-swim.xlsx / Spring · row 58",
+        "Jarrow-swim.xlsx / Spring · row 1"
+      ]
+    }
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Thornbury Russo from the Oakleigh club?",
+    "expected": [
+      {
+        "file": "Oakleigh-swim.xlsx",
+        "needle": "Thornbury Russo",
+        "value": "41053"
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the supplied documents, as they do not indicate seasons (such as Spring) for the recorded swim times. \n\nFor Thornbury Russo from the Oakleigh club, the documents list conflicting swim times of 41,053 ms [1] and 42,348 ms [2] without specifying the season for either.",
+      "refs": [
+        1,
+        2
+      ],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": false,
+      "sources": [
+        "Oakleigh-swim.xlsx / Spring · row 30",
+        "Oakleigh-swim.xlsx / Autumn · row 30",
+        "Thornbury-swim.xlsx / Autumn · row 30",
+        "Thornbury-swim.xlsx / Spring · row 30",
+        "Oakleigh-swim.xlsx / Spring · row 1",
+        "Rosedale-swim.xlsx / Autumn · row 30",
+        "Oakleigh-swim.xlsx / Spring · row 58",
+        "Oakleigh-swim.xlsx / Autumn · row 1"
+      ],
+      "ms": 4050
+    },
+    "after": {
+      "answer": "The Spring swim time for Thornbury Russo from the Oakleigh club was 41,053 milliseconds [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Oakleigh-swim.xlsx / Spring · row 30",
+        "Oakleigh-swim.xlsx / Autumn · row 30",
+        "Thornbury-swim.xlsx / Autumn · row 30",
+        "Thornbury-swim.xlsx / Spring · row 30",
+        "Oakleigh-swim.xlsx / Spring · row 1",
+        "Rosedale-swim.xlsx / Autumn · row 30",
+        "Oakleigh-swim.xlsx / Spring · row 58",
+        "Oakleigh-swim.xlsx / Autumn · row 1"
+      ]
+    }
+  },
+  {
+    "category": "worksheet",
+    "question": "What was the Spring swim time in milliseconds for Ingleby Khan from the Upton club?",
+    "expected": [
+      {
+        "file": "Upton-swim.xlsx",
+        "needle": "Ingleby Khan",
+        "value": "51942"
+      }
+    ],
+    "before": {
+      "answer": "I cannot find the answer in the documents, as none of the provided excerpts mention seasons such as Spring.",
+      "refs": [],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Ingleby-swim.xlsx / Autumn · row 60",
+        "Ingleby-swim.xlsx / Spring · row 60",
+        "Upton-swim.xlsx / Spring · row 32",
+        "Upton-swim.xlsx / Autumn · row 32",
+        "Upton-swim.xlsx / Spring · row 62",
+        "Upton-swim.xlsx / Autumn · row 62",
+        "Ingleby-swim.xlsx / Autumn · row 31",
+        "Ingleby-swim.xlsx / Spring · row 31"
+      ],
+      "ms": 4711
+    },
+    "after": {
+      "answer": " reached\nThe Spring swim time for Ingleby Khan from the Upton club was 51,942 milliseconds [3].",
+      "refs": [
+        3
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Ingleby-swim.xlsx / Autumn · row 60",
+        "Ingleby-swim.xlsx / Spring · row 60",
+        "Upton-swim.xlsx / Spring · row 32",
+        "Upton-swim.xlsx / Autumn · row 32",
+        "Upton-swim.xlsx / Spring · row 62",
+        "Upton-swim.xlsx / Autumn · row 62",
+        "Ingleby-swim.xlsx / Autumn · row 31",
+        "Ingleby-swim.xlsx / Spring · row 31"
+      ]
+    }
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f304_197, how many places have already been reserved?",
+    "expected": [
+      {
+        "file": "Fallowby-festival.csv",
+        "needle": "F304_197",
+        "value": "851"
+      }
+    ],
+    "before": {
+      "answer": "For ticket block F304_197, 851 places have already been reserved [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fallowby-festival.csv / Section 1",
+        "Valeport-festival.csv / Section 1",
+        "Durness-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1",
+        "Elmhurst-festival.csv / Section 1",
+        "Ingleby-festival.csv / Section 1",
+        "Thornbury-festival.csv / Section 1",
+        "Hillcross-festival.csv / Section 1"
+      ],
+      "ms": 3104
+    },
+    "after": {
+      "answer": "For ticket block F304_197, 851 places have already been reserved [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fallowby-festival.csv / Section 1",
+        "Valeport-festival.csv / Section 1",
+        "Durness-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1",
+        "Elmhurst-festival.csv / Section 1",
+        "Ingleby-festival.csv / Section 1",
+        "Thornbury-festival.csv / Section 1",
+        "Hillcross-festival.csv / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f309_210, how many places have already been reserved?",
+    "expected": [
+      {
+        "file": "Kingsmere-festival.csv",
+        "needle": "F309_210",
+        "value": "446"
+      }
+    ],
+    "before": {
+      "answer": "For ticket block F309_210, 446 places have already been reserved [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Kingsmere-festival.csv / Section 2",
+        "Fallowby-festival.csv / Section 1",
+        "Lanford-festival.csv / Section 1",
+        "Valeport-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1",
+        "Kingsmere-festival.csv / Section 1",
+        "Ingleby-festival.csv / Section 1",
+        "Elmhurst-festival.csv / Section 1"
+      ],
+      "ms": 3126
+    },
+    "after": {
+      "answer": "For ticket block F309_210, 446 places have already been reserved [1, 6].",
+      "refs": [
+        1,
+        6
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Kingsmere-festival.csv / Section 2",
+        "Fallowby-festival.csv / Section 1",
+        "Lanford-festival.csv / Section 1",
+        "Valeport-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1",
+        "Kingsmere-festival.csv / Section 1",
+        "Ingleby-festival.csv / Section 1",
+        "Elmhurst-festival.csv / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f314_212, how many places have already been reserved?",
+    "expected": [
+      {
+        "file": "Penfield-festival.csv",
+        "needle": "F314_212",
+        "value": "888"
+      }
+    ],
+    "before": {
+      "answer": "For ticket block F314_212, 888 places have already been reserved [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Penfield-festival.csv / Section 2",
+        "Fallowby-festival.csv / Section 1",
+        "Norbrook-festival.csv / Section 1",
+        "Valeport-festival.csv / Section 1",
+        "Rosedale-festival.csv / Section 1",
+        "Durness-festival.csv / Section 1",
+        "Penfield-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1"
+      ],
+      "ms": 2513
+    },
+    "after": {
+      "answer": "Based on Penfield-festival.csv, 888 places have already been reserved for ticket block F314_212 [1, 7].",
+      "refs": [
+        1,
+        7
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Penfield-festival.csv / Section 2",
+        "Fallowby-festival.csv / Section 1",
+        "Norbrook-festival.csv / Section 1",
+        "Valeport-festival.csv / Section 1",
+        "Rosedale-festival.csv / Section 1",
+        "Durness-festival.csv / Section 1",
+        "Penfield-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "csv",
+    "question": "For ticket block f319_226, how many places have already been reserved?",
+    "expected": [
+      {
+        "file": "Valeport-festival.csv",
+        "needle": "F319_226",
+        "value": "466"
+      }
+    ],
+    "before": {
+      "answer": "466 places have already been reserved for ticket block F319_226 [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Valeport-festival.csv / Section 2",
+        "Valeport-festival.csv / Section 1",
+        "Fallowby-festival.csv / Section 1",
+        "Rosedale-festival.csv / Section 1",
+        "Upton-festival.csv / Section 1",
+        "Ingleby-festival.csv / Section 1",
+        "Stonewick-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1"
+      ],
+      "ms": 2869
+    },
+    "after": {
+      "answer": "For ticket block F319_226, 466 places have already been reserved [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Valeport-festival.csv / Section 2",
+        "Valeport-festival.csv / Section 1",
+        "Fallowby-festival.csv / Section 1",
+        "Rosedale-festival.csv / Section 1",
+        "Upton-festival.csv / Section 1",
+        "Ingleby-festival.csv / Section 1",
+        "Stonewick-festival.csv / Section 1",
+        "Jarrow-festival.csv / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "two documents",
+    "question": "For Briarwick, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "expected": [
+      {
+        "file": "Briarwick-museum.docx",
+        "needle": "Briarwick museum",
+        "value": "48"
+      },
+      {
+        "file": "Briarwick-radio.txt",
+        "needle": "Local programming",
+        "value": "42"
+      }
+    ],
+    "before": {
+      "answer": "For broadcast programming, local programming in Briarwick is retained for 42 days following broadcast [1]. \n\nI cannot find the answer regarding the hours needed to move a school museum trip in the supplied documents.",
+      "refs": [
+        1
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Briarwick-radio.txt / Section 1",
+        "Briarwick-transit.pdf / Page 138",
+        "Briarwick-transit.pdf / Page 42",
+        "Briarwick-transit.pdf / Page 121",
+        "Briarwick-transit.pdf / Page 12",
+        "Briarwick-transit.pdf / Page 114",
+        "Briarwick-transit.pdf / Page 21",
+        "Briarwick-transit.pdf / Page 51"
+      ],
+      "ms": 3448
+    },
+    "after": {
+      "answer": "Based on the provided documents:\n\n* **Retention period for broadcast programming:** Local programming is retained for 42 days following broadcast [1].\n* **Hours needed to move a school museum trip:** I cannot find information about a school museum trip or the hours needed to move it in the provided documents.",
+      "refs": [
+        1
+      ],
+      "refuses": true,
+      "values": false,
+      "cited": false,
+      "pass": false,
+      "sources": [
+        "Briarwick-radio.txt / Section 1",
+        "Briarwick-transit.pdf / Page 138",
+        "Briarwick-transit.pdf / Page 42",
+        "Briarwick-transit.pdf / Page 121",
+        "Briarwick-transit.pdf / Page 12",
+        "Briarwick-transit.pdf / Page 114",
+        "Briarwick-transit.pdf / Page 21",
+        "Briarwick-transit.pdf / Page 51"
+      ]
+    }
+  },
+  {
+    "category": "two documents",
+    "question": "For Fallowby, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "expected": [
+      {
+        "file": "Fallowby-museum.docx",
+        "needle": "Fallowby museum",
+        "value": "59"
+      },
+      {
+        "file": "Fallowby-radio.txt",
+        "needle": "Local programming",
+        "value": "20"
+      }
+    ],
+    "before": {
+      "answer": "To move a school museum visit in Fallowby, at least 59 hours of advance warning must be given [2]. The retention period for broadcast local programming is 20 days following broadcast [1].",
+      "refs": [
+        2,
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fallowby-radio.txt / Section 1",
+        "Fallowby-museum.docx / Section 1",
+        "Fallowby-transit.pdf / Page 24",
+        "Fallowby-transit.pdf / Page 18",
+        "Fallowby-transit.pdf / Page 21",
+        "Fallowby-transit.pdf / Page 39",
+        "Fallowby-transit.pdf / Page 33",
+        "Fallowby-transit.pdf / Page 15"
+      ],
+      "ms": 2110
+    },
+    "after": {
+      "answer": "For Fallowby:\n\n- Moving a school museum trip to another date requires at least **59 hours** of advance warning [2].\n- Broadcast local programming has a retention period of **20 days** following broadcast [1].",
+      "refs": [
+        2,
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Fallowby-radio.txt / Section 1",
+        "Fallowby-museum.docx / Section 1",
+        "Fallowby-transit.pdf / Page 24",
+        "Fallowby-transit.pdf / Page 18",
+        "Fallowby-transit.pdf / Page 21",
+        "Fallowby-transit.pdf / Page 39",
+        "Fallowby-transit.pdf / Page 33",
+        "Fallowby-transit.pdf / Page 15"
+      ]
+    }
+  },
+  {
+    "category": "two documents",
+    "question": "For Ingleby, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "expected": [
+      {
+        "file": "Ingleby-museum.docx",
+        "needle": "Ingleby museum",
+        "value": "50"
+      },
+      {
+        "file": "Ingleby-radio.txt",
+        "needle": "Local programming",
+        "value": "31"
+      }
+    ],
+    "before": {
+      "answer": "For Ingleby, moving a school museum trip requires at least 50 hours of advance warning [1]. Local broadcast programming is retained for 31 days following broadcast [2].",
+      "refs": [
+        1,
+        2
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Ingleby-museum.docx / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Ingleby-transit.pdf / Page 21",
+        "Ingleby-transit.pdf / Page 18",
+        "Ingleby-transit.pdf / Page 15",
+        "Ingleby-transit.pdf / Page 39",
+        "Ingleby-transit.pdf / Page 24",
+        "Ingleby-transit.pdf / Page 12"
+      ],
+      "ms": 2611
+    },
+    "after": {
+      "answer": "For Ingleby:\n\n* **Hours needed to move a school museum visit:** At least 50 hours of advance warning [1].\n* **Retention period for broadcast programming:** 31 days following broadcast [2].",
+      "refs": [
+        1,
+        2
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Ingleby-museum.docx / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Ingleby-transit.pdf / Page 21",
+        "Ingleby-transit.pdf / Page 18",
+        "Ingleby-transit.pdf / Page 15",
+        "Ingleby-transit.pdf / Page 39",
+        "Ingleby-transit.pdf / Page 24",
+        "Ingleby-transit.pdf / Page 12"
+      ]
+    }
+  },
+  {
+    "category": "two documents",
+    "question": "For Lanford, give both the hours needed to move a school museum trip and the retention period in days for broadcast programming.",
+    "expected": [
+      {
+        "file": "Lanford-museum.docx",
+        "needle": "Lanford museum",
+        "value": "35"
+      },
+      {
+        "file": "Lanford-radio.txt",
+        "needle": "Local programming",
+        "value": "48"
+      }
+    ],
+    "before": {
+      "answer": "For Lanford:\n\n* Moving a school museum trip requires at least 35 hours of advance warning [2].\n* Local broadcast programming is retained for 48 days following broadcast [1].",
+      "refs": [
+        2,
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Lanford-radio.txt / Section 1",
+        "Lanford-museum.docx / Section 1",
+        "Lanford-transit.pdf / Page 27",
+        "Lanford-transit.pdf / Page 1",
+        "Lanford-transit.pdf / Page 40",
+        "Lanford-transit.pdf / Page 39",
+        "Lanford-transit.pdf / Page 37",
+        "Lanford-transit.pdf / Page 24"
+      ],
+      "ms": 2352
+    },
+    "after": {
+      "answer": "For Lanford:\n\n* **Hours needed to move a school museum trip:** At least 35 hours of advance warning [2].\n* **Retention period for broadcast programming:** 48 days following broadcast [1].",
+      "refs": [
+        2,
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Lanford-radio.txt / Section 1",
+        "Lanford-museum.docx / Section 1",
+        "Lanford-transit.pdf / Page 27",
+        "Lanford-transit.pdf / Page 1",
+        "Lanford-transit.pdf / Page 40",
+        "Lanford-transit.pdf / Page 39",
+        "Lanford-transit.pdf / Page 37",
+        "Lanford-transit.pdf / Page 24"
+      ]
+    }
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Oakleigh radio keep local shows on file after they air?",
+    "expected": [
+      {
+        "file": "Oakleigh-radio.txt",
+        "needle": "Local programming",
+        "value": "24"
+      }
+    ],
+    "before": {
+      "answer": "Oakleigh radio retains local programming for 24 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Oakleigh-radio.txt / Section 1",
+        "Zetland-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Glenhaven-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Thornbury-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1"
+      ],
+      "ms": 2517
+    },
+    "after": {
+      "answer": "Oakleigh radio keeps local programming on file for 24 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Oakleigh-radio.txt / Section 1",
+        "Zetland-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Glenhaven-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Thornbury-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Stonewick radio keep local shows on file after they air?",
+    "expected": [
+      {
+        "file": "Stonewick-radio.txt",
+        "needle": "Local programming",
+        "value": "33"
+      }
+    ],
+    "before": {
+      "answer": "Stonewick radio retains local programming for 33 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Stonewick-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Millhaven-radio.txt / Section 1",
+        "Lanford-radio.txt / Section 1",
+        "Broadcast-archive.txt / Section 1",
+        "Durness-radio.txt / Section 1",
+        "Windmere-radio.txt / Section 1"
+      ],
+      "ms": 1778
+    },
+    "after": {
+      "answer": "Stonewick radio retains local programming for 33 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Stonewick-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Millhaven-radio.txt / Section 1",
+        "Lanford-radio.txt / Section 1",
+        "Broadcast-archive.txt / Section 1",
+        "Durness-radio.txt / Section 1",
+        "Windmere-radio.txt / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Valeport radio keep local shows on file after they air?",
+    "expected": [
+      {
+        "file": "Valeport-radio.txt",
+        "needle": "Local programming",
+        "value": "38"
+      }
+    ],
+    "before": {
+      "answer": "Valeport radio keeps local programming on file for 38 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Valeport-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Lanford-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Millhaven-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Fallowby-radio.txt / Section 1"
+      ],
+      "ms": 2275
+    },
+    "after": {
+      "answer": "Valeport radio retains local programming for 38 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Valeport-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Lanford-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Millhaven-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Fallowby-radio.txt / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "retention",
+    "question": "How many days does Zetland radio keep local shows on file after they air?",
+    "expected": [
+      {
+        "file": "Zetland-radio.txt",
+        "needle": "Local programming",
+        "value": "78"
+      }
+    ],
+    "before": {
+      "answer": "Zetland radio retains local programming for 78 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Zetland-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Fallowby-radio.txt / Section 1",
+        "Jarrow-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Durness-radio.txt / Section 1"
+      ],
+      "ms": 1872
+    },
+    "after": {
+      "answer": "Zetland radio retains local programming for 78 days following broadcast [1].",
+      "refs": [
+        1
+      ],
+      "refuses": false,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Zetland-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Fallowby-radio.txt / Section 1",
+        "Jarrow-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1",
+        "Durness-radio.txt / Section 1"
+      ]
+    }
+  },
+  {
+    "category": "missing",
+    "question": "What is the contact telephone number of the Durness museum director?",
+    "expected": [],
+    "before": {
+      "answer": "I cannot find the answer to your question in the provided documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Durness-museum.docx / Section 1",
+        "Durness-festival.csv / Section 2",
+        "Durness-radio.txt / Section 1",
+        "Durness-festival.csv / Section 1",
+        "Jarrow-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Lanford-museum.docx / Section 1",
+        "Durness-transit.pdf / Page 4"
+      ],
+      "ms": 1982
+    },
+    "after": {
+      "answer": "I cannot find the answer in the provided documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Durness-museum.docx / Section 1",
+        "Durness-festival.csv / Section 2",
+        "Durness-radio.txt / Section 1",
+        "Durness-festival.csv / Section 1",
+        "Jarrow-museum.docx / Section 1",
+        "Hillcross-museum.docx / Section 1",
+        "Lanford-museum.docx / Section 1",
+        "Durness-transit.pdf / Page 4"
+      ]
+    }
+  },
+  {
+    "category": "missing",
+    "question": "How much is the lost ticket fine for service TX/999999?",
+    "expected": [],
+    "before": {
+      "answer": "I cannot find the answer in the supplied documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Hillcross-transit.pdf / Page 9",
+        "Briarwick-transit.pdf / Page 9",
+        "Fallowby-transit.pdf / Page 9",
+        "Lanford-transit.pdf / Page 6",
+        "Fallowby-transit.pdf / Page 33",
+        "Fallowby-transit.pdf / Page 39",
+        "Lanford-transit.pdf / Page 20",
+        "Fallowby-transit.pdf / Page 23"
+      ],
+      "ms": 2286
+    },
+    "after": {
+      "answer": "I cannot find the answer in the supplied documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Hillcross-transit.pdf / Page 9",
+        "Briarwick-transit.pdf / Page 9",
+        "Fallowby-transit.pdf / Page 9",
+        "Lanford-transit.pdf / Page 6",
+        "Fallowby-transit.pdf / Page 33",
+        "Fallowby-transit.pdf / Page 39",
+        "Lanford-transit.pdf / Page 20",
+        "Fallowby-transit.pdf / Page 23"
+      ]
+    }
+  },
+  {
+    "category": "missing",
+    "question": "Who won the 1984 Olympic marathon?",
+    "expected": [],
+    "before": {
+      "answer": "I cannot find the answer to your question in the supplied documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Rosedale-swim.xlsx / Spring · row 1",
+        "Oakleigh-swim.xlsx / Spring · row 1",
+        "Oakleigh-swim.xlsx / Autumn · row 1",
+        "Lanford-swim.xlsx / Spring · row 31",
+        "Stonewick-swim.xlsx / Spring · row 58",
+        "Rosedale-swim.xlsx / Autumn · row 58",
+        "Stonewick-swim.xlsx / Spring · row 1",
+        "Ingleby-swim.xlsx / Autumn · row 60"
+      ],
+      "ms": 1898
+    },
+    "after": {
+      "answer": "I cannot find the answer to this question in the provided documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Rosedale-swim.xlsx / Spring · row 1",
+        "Oakleigh-swim.xlsx / Spring · row 1",
+        "Oakleigh-swim.xlsx / Autumn · row 1",
+        "Lanford-swim.xlsx / Spring · row 31",
+        "Stonewick-swim.xlsx / Spring · row 58",
+        "Rosedale-swim.xlsx / Autumn · row 58",
+        "Stonewick-swim.xlsx / Spring · row 1",
+        "Ingleby-swim.xlsx / Autumn · row 60"
+      ]
+    }
+  },
+  {
+    "category": "missing",
+    "question": "What is the annual salary of the Ashford radio manager?",
+    "expected": [],
+    "before": {
+      "answer": "I cannot find the answer to this question in the provided documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Ashford-radio.txt / Section 1",
+        "Lanford-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Kingsmere-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Upton-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1"
+      ],
+      "ms": 2172
+    },
+    "after": {
+      "answer": "I cannot find the answer to this question in the provided documents.",
+      "refs": [],
+      "refuses": true,
+      "values": true,
+      "cited": true,
+      "pass": true,
+      "sources": [
+        "Ashford-radio.txt / Section 1",
+        "Lanford-radio.txt / Section 1",
+        "Stonewick-radio.txt / Section 1",
+        "Norbrook-radio.txt / Section 1",
+        "Kingsmere-radio.txt / Section 1",
+        "Ingleby-radio.txt / Section 1",
+        "Upton-radio.txt / Section 1",
+        "Briarwick-radio.txt / Section 1"
+      ]
+    }
+  }
+]

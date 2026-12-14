@@ -46,11 +46,7 @@ export class ChatService {
     if (!sources.length) throw new Error('No passages');
     yield { sources };
     let received = false;
-    for await (const text of this.gemini.answer(
-      question,
-      sources.map((s) => s.content),
-      signal,
-    )) {
+    for await (const text of this.gemini.answer(question, sources, signal)) {
       if (text.trim()) received = true;
       yield { text };
     }
