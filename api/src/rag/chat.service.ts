@@ -1,17 +1,11 @@
-﻿import {
+import {
   Injectable,
   NotFoundException,
   ConflictException,
 } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
 import { GeminiService } from './gemini.service.js';
-
-interface Source {
-  fileId: string;
-  name: string;
-  locator: string;
-  content: string;
-}
+import { retrieve } from './retrieve.js';
 
 @Injectable()
 export class ChatService {
@@ -48,11 +42,7 @@ export class ChatService {
     signal: AbortSignal,
   ) {
     const [vector] = await this.gemini.vectors([question], signal);
-    const sources = await this.db.$queryRaw<Source[]>`
-   SELECT c."fileId", f.name, c.locator, c.content
-   FROM chunks c JOIN files f ON c."fileId"=f.id JOIN folders d ON f."folderId"=d.id
-   WHERE d.id=${folderId}::uuid AND d."userId"=${userId}::uuid AND f."indexStatus"='READY'
-   ORDER BY c.embedding <=> ${JSON.stringify(vector)}::vector LIMIT 8`;
+    const sources = await retrieve(this.db, userId, folderId, question, vector);
     if (!sources.length) throw new Error('No passages');
     yield { sources };
     let received = false;
