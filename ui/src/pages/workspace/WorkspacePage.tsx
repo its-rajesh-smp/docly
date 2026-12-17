@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
-import { FolderChat } from "@/features/documents/components/FolderChat"
+import { ChatWorkspace } from "@/features/documents/components/ChatWorkspace"
 import { useFileList } from "@/features/documents/hooks/useFiles"
 import { useParams } from "react-router-dom"
 import { AppHeader } from "@/components/layouts/AppHeader"
@@ -73,7 +73,7 @@ export function WorkspacePage() {
         <div
           className={open ? "hidden min-w-0 flex-1 md:block" : "min-w-0 flex-1"}
         >
-          <FolderChat
+          <ChatWorkspace
             folderId={folder.id}
             ready={!!files.data?.some((file) => file.uploadedAt)}
           />

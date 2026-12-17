@@ -18,10 +18,20 @@ export function useFileList(folderId: string) {
   })
 }
 
+function refreshFolder(
+  client: ReturnType<typeof useQueryClient>,
+  folderId: string,
+) {
+  client.removeQueries({ queryKey: ["transcript", folderId], type: "inactive" })
+  return Promise.all(
+    ["files", "threads", "transcript"].map((key) =>
+      client.invalidateQueries({ queryKey: [key, folderId] }),
+    ),
+  )
+}
 export function useFiles(folderId: string) {
-  const queryKey = ["files", folderId]
   const client = useQueryClient()
-  const refresh = () => client.invalidateQueries({ queryKey })
+  const refresh = () => refreshFolder(client, folderId)
   const save = useMutation({
     mutationFn: async ({
       id,
@@ -32,7 +42,7 @@ export function useFiles(folderId: string) {
       name: string
       deleting: boolean
     }) => {
-      if (deleting) await api.delete("/files/" + id)
+      if (deleting) await api.delete("/files/" + id, { timeout: 125000 })
       else await api.patch("/files/" + id, { name })
     },
     onSuccess: refresh,
@@ -53,19 +63,29 @@ export function useUploads(folderId: string) {
   const client = useQueryClient()
   const [progress, setProgress] = useState("")
   const batch = useMutation({
-    mutationFn: async (files: File[]) => {
+    mutationFn: async ({
+      files,
+      target,
+    }: {
+      files: File[]
+      target?: DriveFile
+    }) => {
       const token = store.getState().token
       const failures: string[] = []
       for (const file of files) {
         if (token !== store.getState().token) break
         setProgress("Preparing " + file.name)
         try {
-          await upload(folderId, file, (percent) =>
-            setProgress(
-              file.name +
-                " · " +
-                (percent === 100 ? "Verifying…" : percent + "%"),
-            ),
+          await upload(
+            folderId,
+            file,
+            (percent) =>
+              setProgress(
+                file.name +
+                  " · " +
+                  (percent === 100 ? "Verifying…" : percent + "%"),
+              ),
+            target,
           )
         } catch (error) {
           failures.push(file.name + ": " + getAPIError(error))
@@ -73,8 +93,7 @@ export function useUploads(folderId: string) {
       }
       if (failures.length) throw new Error(failures.join("\n"))
     },
-    onSettled: () =>
-      client.invalidateQueries({ queryKey: ["files", folderId] }),
+    onSettled: () => refreshFolder(client, folderId),
   })
   return { batch, progress }
 }

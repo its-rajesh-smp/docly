@@ -9,6 +9,9 @@ datasource db {
 }
 
 model Folder {
+  fileRevision Int @default(0)
+  threads ChatThread[]
+  feedback ChatFeedback[]
   files       File[]
   id          String   @id @default(uuid()) @db.Uuid
   name        String   @db.VarChar(150)
@@ -36,6 +39,11 @@ model User {
 }
 
 model File {
+  documentId String @default(uuid()) @db.Uuid
+  version Int @default(1)
+  active Boolean @default(false)
+  @@unique([documentId,version])
+  summary DocumentSummary?
   embeddings DocumentEmbedding[]
   id          String    @id @default(uuid()) @db.Uuid
   folderId    String    @db.Uuid
@@ -62,4 +70,59 @@ model DocumentEmbedding {
 
   @@id([fileId, position])
   @@map("document_embeddings")
+}
+
+model ChatFeedback {
+  turnId String? @unique @db.Uuid
+  turn ChatTurn? @relation(fields:[turnId],references:[id],onDelete:Cascade)
+  id String @id @default(uuid()) @db.Uuid
+  folderId String @db.Uuid
+  folder Folder @relation(fields:[folderId], references:[id], onDelete:Cascade)
+  positive Boolean
+  details String
+  question String
+  answer String
+  createdAt DateTime @default(now())
+
+  @@index([folderId])
+  @@map("chat_feedback")
+}
+
+model ChatThread {
+  id String @id @default(uuid()) @db.Uuid
+  folderId String @db.Uuid
+  folder Folder @relation(fields:[folderId],references:[id],onDelete:Cascade)
+  name String @db.VarChar(150)
+  revision Int @default(0)
+  updatedAt DateTime @updatedAt
+  turns ChatTurn[]
+
+  @@index([folderId,updatedAt])
+  @@map("chat_threads")
+}
+
+model ChatTurn {
+  sourceIds String[] @default([]) @db.Uuid
+  outdated Boolean @default(false)
+  id String @id @default(uuid()) @db.Uuid
+  threadId String @db.Uuid
+  thread ChatThread @relation(fields:[threadId],references:[id],onDelete:Cascade)
+  position Int
+  question String
+  answer String
+  citations Json
+  feedback ChatFeedback?
+
+  @@unique([threadId,position])
+  @@map("chat_turns")
+}
+
+model DocumentSummary {
+  fileId    String   @id @db.Uuid
+  file      File     @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  answer    String
+  citations Json
+  updatedAt DateTime @updatedAt
+
+  @@map("document_summaries")
 }

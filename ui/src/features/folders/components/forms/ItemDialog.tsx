@@ -5,9 +5,10 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { itemSchema } from "../../schemas/item"
 import { Button } from "@/components/ui/button"
 interface Props {
-  kind: "folder" | "file"
+  kind: "folder" | "file" | "chat"
   name?: string
   description?: string
+  pendingFile?: boolean
   deleting?: boolean
   close: () => void
   submit: (name: string, description: string) => Promise<void>
@@ -16,6 +17,7 @@ export function ItemDialog({
   kind,
   name = "",
   description = "",
+  pendingFile,
   deleting,
   close,
   submit,
@@ -70,15 +72,21 @@ export function ItemDialog({
               <p className="break-words">
                 Delete {name}?{" "}
                 {kind === "folder"
-                  ? "The folder must be empty."
-                  : "This permanently removes the file."}
+                  ? "The folder must have no files. Its chats will also be deleted."
+                  : kind === "chat"
+                    ? "This permanently removes all messages and feedback in this chat. Your files stay in the folder."
+                    : pendingFile
+                      ? "This cancels only the pending upload."
+                      : "This permanently removes all versions, linked chat exchanges and their feedback."}
               </p>
             ) : (
               <>
                 <label className="block">
                   Name
                   <input className="field mt-2" {...register("name")} />
-                  <span className="text-destructive">{errors.name?.message}</span>
+                  <span className="text-destructive">
+                    {errors.name?.message}
+                  </span>
                 </label>
                 {kind === "folder" && (
                   <label className="block">
@@ -113,7 +121,7 @@ export function ItemDialog({
                 disabled={isSubmitting}
                 variant={deleting ? "destructive" : "default"}
               >
-                {deleting ? "Delete" : name ? "Save changes" : "Create folder"}
+                {deleting ? "Delete" : name ? "Save changes" : "Create " + kind}
               </Button>
             </div>
           </form>

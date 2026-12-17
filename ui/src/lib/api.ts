@@ -9,6 +9,9 @@ export const queries = new QueryClient({
   },
 })
 export function signOut() {
+  for (const key of Object.keys(sessionStorage)) {
+    if (key.startsWith("docly.chat.")) sessionStorage.removeItem(key)
+  }
   setSession(null)
   queries.clear()
 }

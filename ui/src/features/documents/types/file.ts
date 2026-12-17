@@ -1,6 +1,9 @@
 ﻿export interface DriveFile {
   id: string
   name: string
+  version: number
+  versions?: DriveFile[]
+  contentType: string
   size: number
   uploadedAt: string | null
 }

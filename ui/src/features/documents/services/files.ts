@@ -2,7 +2,7 @@ import axios from "axios"
 import { api } from "@/lib/api"
 import { store } from "@/stores/session"
 import { uploadSchema } from "../schemas/upload"
-import type { UploadTicket } from "../types/file"
+import type { UploadTicket, DriveFile } from "../types/file"
 
 export async function complete(id: string) {
   await api.post("/files/" + id + "/complete", undefined, { timeout: 300000 })
@@ -11,13 +11,16 @@ export async function upload(
   folderId: string,
   file: File,
   progress: (percent: number) => void,
+  target?: DriveFile,
 ) {
   const input = uploadSchema.safeParse(file)
   if (!input.success) throw new Error(input.error.issues[0].message)
+  if (target && target.contentType !== input.data.contentType)
+    throw new Error("Choose the same file type as the current document.")
   const token = store.getState().token
   const { data } = await api.post<UploadTicket>(
     "/folders/" + folderId + "/files/upload-url",
-    input.data,
+    { ...input.data, replaceId: target?.id },
   )
   if (token !== store.getState().token) return
   try {

@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
+import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { S3Service } from './s3.service.js';
 import type { UploadFileDto } from './dto/file.dto.js';
@@ -17,22 +18,77 @@ export class FilesService {
     private readonly rag: RagService,
   ) {}
 
+  // Serialize version changes per folder, and invalidate in-flight chat writes.
+  private async lock(tx: Prisma.TransactionClient, userId: string, id: string) {
+    await tx.folder.update({
+      where: { id, userId },
+      data: { fileRevision: { increment: 1 } },
+    });
+  }
+
   /** Reserve a fresh ID only after checking the parent folder. */
   async upload(userId: string, folderId: string, dto: UploadFileDto) {
     await this.checkFolder(userId, folderId);
     const id = uuidv4();
     const signed = await this.s3.upload(this.s3.key(userId, folderId, id), dto);
-    const file = await this.db.file.create({ data: { ...dto, id, folderId } });
+    const file = await this.db.$transaction(async (tx) => {
+      await this.lock(tx, userId, folderId);
+      const target = dto.replaceId
+        ? await tx.file.findFirst({
+            where: {
+              folderId,
+              id: dto.replaceId,
+              active: true,
+              contentType: dto.contentType,
+            },
+          })
+        : null;
+      if (dto.replaceId && !target)
+        throw new ConflictException(
+          'Select the current version and a matching file type.',
+        );
+      const last = await tx.file.findFirst({
+        where: target
+          ? { folderId, documentId: target.documentId }
+          : { folderId, name: { equals: dto.name, mode: 'insensitive' } },
+        orderBy: { version: 'desc' },
+      });
+      return tx.file.create({
+        data: {
+          id,
+          folderId,
+          name: last?.name ?? dto.name,
+          size: dto.size,
+          contentType: dto.contentType,
+          documentId: last?.documentId ?? id,
+          version: (last?.version ?? 0) + 1,
+        },
+      });
+    });
     return { file, ...signed };
   }
 
   /** List ready and pending files so incomplete uploads can be removed. */
   async list(userId: string, folderId: string) {
     await this.checkFolder(userId, folderId);
-    return this.db.file.findMany({
+    const rows = await this.db.file.findMany({
       where: { folderId, folder: { userId } },
-      orderBy: { createdAt: 'desc' },
+      orderBy: { version: 'desc' },
     });
+    const archived = new Map<string, typeof rows>();
+    for (const file of rows) {
+      if (file.active || !file.uploadedAt) continue;
+      const versions = archived.get(file.documentId) ?? [];
+      versions.push(file);
+      archived.set(file.documentId, versions);
+    }
+    return rows
+      .filter((file) => file.active || !file.uploadedAt)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .map((file) => ({
+        ...file,
+        versions: file.active ? (archived.get(file.documentId) ?? []) : [],
+      }));
   }
 
   /** Confirm uploads idempotently after S3 accepts the PUT. */
@@ -41,11 +97,31 @@ export class FilesService {
     if (file.uploadedAt) return file;
     const key = this.s3.key(userId, file.folderId, id);
     await this.s3.confirm(key, file);
-    const rows = await this.rag.process(key, file.contentType);
+    const { rows, summary } = await this.rag.process(key, file.contentType);
     return this.db.$transaction(async (tx) => {
+      await this.lock(tx, userId, file.folderId);
+      const fresh = await tx.file.findUniqueOrThrow({ where: { id } });
+      if (fresh.uploadedAt) return fresh;
+      const previous = await tx.file.findFirst({
+        where: { documentId: file.documentId, active: true },
+      });
+      const activate = !previous || previous.version < file.version;
+      if (activate && previous) {
+        await tx.file.update({
+          where: { id: previous.id },
+          data: { active: false },
+        });
+        await tx.chatTurn.updateMany({
+          where: {
+            thread: { folderId: file.folderId },
+            sourceIds: { has: previous.id },
+          },
+          data: { outdated: true },
+        });
+      }
       const completed = await tx.file.update({
         where: { id, folder: { userId } },
-        data: { uploadedAt: new Date() },
+        data: { uploadedAt: new Date(), active: activate },
       });
       await tx.$executeRaw`DELETE FROM document_embeddings WHERE "fileId" = ${id}::uuid`;
       for (let i = 0; i < rows.length; i += 100) {
@@ -54,6 +130,15 @@ export class FilesService {
         SELECT ${id}::uuid,position,kind,content,metadata,embedding::vector
         FROM jsonb_to_recordset(${batch}::jsonb)
         AS r(position integer,kind text,content text,metadata jsonb,embedding text)`;
+      }
+      if (summary) {
+        await tx.documentSummary.upsert({
+          where: { fileId: id },
+          create: { fileId: id, ...summary },
+          update: summary,
+        });
+      } else {
+        await tx.documentSummary.deleteMany({ where: { fileId: id } });
       }
       return completed;
     });
@@ -68,20 +153,67 @@ export class FilesService {
 
   /** Rename metadata without changing the storage key. */
   async rename(userId: string, id: string, name: string) {
-    await this.owned(userId, id);
-    return this.db.file.update({
-      where: { id, folder: { userId } },
-      data: { name },
+    const file = await this.owned(userId, id);
+    return this.db.$transaction(async (tx) => {
+      await this.lock(tx, userId, file.folderId);
+      const conflict = await tx.file.findFirst({
+        where: {
+          folderId: file.folderId,
+          documentId: { not: file.documentId },
+          name: { equals: name, mode: 'insensitive' },
+        },
+      });
+      if (conflict)
+        throw new ConflictException('A document with that name already exists');
+      await tx.file.updateMany({
+        where: { documentId: file.documentId },
+        data: { name },
+      });
+      return tx.file.findUniqueOrThrow({ where: { id } });
     });
   }
 
-  /** Keep metadata available for retry if S3 deletion fails. */
   async remove(userId: string, id: string) {
     const file = await this.owned(userId, id);
-    const key = this.s3.key(userId, file.folderId, id);
-    await this.rag.remove(key);
-    await this.s3.remove(key);
-    await this.db.file.delete({ where: { id, folder: { userId } } });
+    const folderId = file.folderId;
+    await this.db.$transaction(
+      async (tx) => {
+        await this.lock(tx, userId, folderId);
+        const current = await tx.file.findUnique({ where: { id } });
+        if (
+          !current ||
+          current.active !== file.active ||
+          !!current.uploadedAt !== !!file.uploadedAt
+        )
+          throw new ConflictException('File changed. Refresh before deleting.');
+        if (current.uploadedAt && !current.active)
+          throw new ConflictException(
+            'Delete the current document to remove its versions.',
+          );
+        const versions = current.active
+          ? await tx.file.findMany({
+              where: { folderId, documentId: file.documentId },
+              orderBy: { version: 'asc' },
+            })
+          : [current];
+        const ids = versions.map((v) => v.id);
+        const affected = { sourceIds: { hasSome: ids } };
+        await tx.chatThread.updateMany({
+          where: { folderId, turns: { some: affected } },
+          data: { revision: { increment: 1 } },
+        });
+        await tx.chatTurn.deleteMany({
+          where: { thread: { folderId }, ...affected },
+        });
+        for (const version of versions) {
+          const key = this.s3.key(userId, folderId, version.id);
+          await this.rag.remove(key);
+          await this.s3.remove(key);
+        }
+        await tx.file.deleteMany({ where: { folderId, id: { in: ids } } });
+      },
+      { timeout: 120000 },
+    );
   }
 
   private async checkFolder(userId: string, id: string) {

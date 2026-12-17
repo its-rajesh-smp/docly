@@ -19,6 +19,7 @@ export class RenameFileDto {
 
 export class UploadFileDto extends RenameFileDto {
   static override readonly schema = RenameFileDto.schema.extend({
+    replaceId: z.uuid().optional(),
     contentType: z.enum([
       'application/pdf',
       'text/plain',
@@ -33,6 +34,7 @@ export class UploadFileDto extends RenameFileDto {
       .max(50 * 1024 * 1024),
   });
 
+  declare replaceId?: string;
   declare contentType: string;
   declare size: number;
 }

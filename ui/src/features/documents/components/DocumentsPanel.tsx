@@ -1,5 +1,5 @@
 import { Search } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { RequestError } from "@/components/ui/RequestError"
 import { ItemDialog } from "@/features/folders/components/forms/ItemDialog"
 import type { Folder } from "@/features/folders/types/folder"
@@ -17,6 +17,8 @@ export function DocumentsPanel({
 }) {
   const { save, action } = useFiles(folder.id)
   const { batch, progress } = useUploads(folder.id)
+  const picker = useRef<HTMLInputElement>(null)
+  const replacement = useRef<DriveFile | null>(null)
   const [search, setSearch] = useState("")
   const query = search.trim().toLowerCase()
   const visibleFiles = (files.data ?? []).filter((file) =>
@@ -38,9 +40,12 @@ export function DocumentsPanel({
         progress={progress}
         add={(items) => {
           action.reset()
-          batch.mutate(items)
+          batch.mutate({ files: items })
         }}
       />
+      <p className="mt-2 text-xs text-muted-foreground">
+        Upload a file with the same name to add a new version.
+      </p>
       {batch.isError && (
         <div className="whitespace-pre-line break-words">
           <RequestError error={batch.error} />
@@ -85,7 +90,30 @@ export function DocumentsPanel({
           )}
         </>
       )}
+      <input
+        hidden
+        type="file"
+        ref={picker}
+        aria-label="Choose new version"
+        onChange={(event) => {
+          const file = event.target.files?.[0]
+          const target = replacement.current
+          event.target.value = ""
+          if (file && target) batch.mutate({ files: [file], target })
+        }}
+      />
       <DocumentList
+        replace={
+          batch.isPending
+            ? undefined
+            : (file) => {
+                replacement.current = file
+                if (picker.current) {
+                  picker.current.accept = file.contentType
+                  picker.current.click()
+                }
+              }
+        }
         files={visibleFiles}
         active={action.isPending ? action.variables.id : undefined}
         act={(file) => {
@@ -97,6 +125,7 @@ export function DocumentsPanel({
       {dialog && (
         <ItemDialog
           kind="file"
+          pendingFile={!dialog.file.uploadedAt}
           name={dialog.file.name}
           deleting={dialog.deleting}
           close={() => setDialog(undefined)}

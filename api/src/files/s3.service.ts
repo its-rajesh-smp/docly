@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import {
   S3Client,
-  paginateListObjectsV2,
+  ListObjectVersionsCommand,
   PutObjectCommand,
   HeadObjectCommand,
   GetObjectCommand,
@@ -66,17 +66,7 @@ export class S3Service implements OnModuleDestroy {
   }
 
   async removeImages(key: string) {
-    await this.run(async () => {
-      const pages = paginateListObjectsV2(
-        { client: this.client },
-        { Bucket: this.bucket, Prefix: key + '/images/' },
-      );
-      for await (const page of pages) {
-        for (const image of page.Contents ?? []) {
-          if (image.Key) await this.remove(image.Key);
-        }
-      }
-    });
+    await this.purge(key + '/images/', true);
   }
 
   async write(key: string, body: Buffer | string, contentType: string) {
@@ -124,13 +114,34 @@ export class S3Service implements OnModuleDestroy {
     };
   }
 
-  /** Delete the current object before removing its database reference. */
   async remove(key: string) {
-    await this.run(() =>
-      this.client.send(
-        new DeleteObjectCommand({ Bucket: this.bucket, Key: key }),
-      ),
-    );
+    await this.purge(key, false);
+  }
+
+  private async purge(prefix: string, descendants: boolean) {
+    await this.run(async () => {
+      // Drain one page at a time. Exact keys sort before their descendants.
+      for (;;) {
+        const page = await this.client.send(
+          new ListObjectVersionsCommand({
+            Bucket: this.bucket,
+            Prefix: prefix,
+          }),
+        );
+        const entries = [
+          ...(page.Versions ?? []),
+          ...(page.DeleteMarkers ?? []),
+        ].filter((v) => descendants || v.Key === prefix);
+        if (!entries.length) return;
+        for (const { Key, VersionId } of entries) {
+          if (!Key || !VersionId) throw new Error('Missing object version');
+          await this.client.send(
+            new DeleteObjectCommand({ Bucket: this.bucket, Key, VersionId }),
+          );
+        }
+        if (!page.IsTruncated) return;
+      }
+    });
   }
 
   private async run<T>(operation: () => Promise<T>): Promise<T> {

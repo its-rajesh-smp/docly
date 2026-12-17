@@ -1,5 +1,5 @@
 ﻿import { z } from "zod"
-export const itemSchema = (kind: "file" | "folder") =>
+export const itemSchema = (kind: "file" | "folder" | "chat") =>
   z.object({
     name: z
       .string()
@@ -8,7 +8,7 @@ export const itemSchema = (kind: "file" | "folder") =>
       .max(kind === "file" ? 255 : 150)
       .refine(
         (name) =>
-          kind === "folder" || (!name.includes("/") && !name.includes("\\")),
+          kind !== "file" || (!name.includes("/") && !name.includes("\\")),
         "Remove slashes from the file name",
       ),
     description: z.string().trim().max(500).optional(),

@@ -3,9 +3,11 @@ import { Ellipsis } from "lucide-react"
 export function ItemMenu({
   name,
   editLabel,
+  onReplace,
   onSelect,
 }: {
   name: string
+  onReplace?: () => void
   editLabel: string
   onSelect: (action: "edit" | "delete") => void
 }) {
@@ -28,6 +30,14 @@ export function ItemMenu({
           >
             {editLabel}
           </Menu.Item>
+          {onReplace && (
+            <Menu.Item
+              className="rounded-lg p-2 outline-none focus:bg-accent focus:text-accent-foreground"
+              onSelect={onReplace}
+            >
+              Upload new version
+            </Menu.Item>
+          )}
           <Menu.Item
             className="rounded-lg p-2 text-destructive outline-none focus:bg-destructive/10"
             onSelect={() => onSelect("delete")}

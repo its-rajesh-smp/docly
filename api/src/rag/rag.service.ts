@@ -1,3 +1,4 @@
+import { buildDocumentSummary } from './document-summary.js';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { extractDocument } from './extract-document.js';
@@ -94,7 +95,10 @@ export class RagService {
         metadata: { imageKey, pageNumber, ...drawing },
       });
     }
-    const rows = await embed(parts);
+    const [rows, summary] = await Promise.all([
+      embed(parts),
+      buildDocumentSummary(parts),
+    ]);
     const artifact = this.artifactPath(key);
     const sections = ['# Document ' + basename(key)];
     let tableIndex = 0;
@@ -136,6 +140,6 @@ export class RagService {
       images: images.length,
       vectors: rows.length,
     });
-    return rows;
+    return { rows, summary };
   }
 }
