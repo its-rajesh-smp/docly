@@ -32,7 +32,7 @@ export function FoldersPage() {
           {folders.map((folder) => (
             <article
               key={folder.id}
-              className="relative flex flex-col rounded-2xl border p-5 hover:border-primary/50 hover:shadow-sm"
+              className="relative flex flex-col rounded-2xl border bg-card text-card-foreground p-5 hover:border-primary/50 hover:shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <FolderClosed className="size-9 fill-violet-100 text-primary" />

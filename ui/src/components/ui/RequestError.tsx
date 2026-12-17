@@ -7,7 +7,7 @@ export function RequestError({
   retry?: () => void
 }) {
   return (
-    <div role="alert" className="my-3 text-sm text-red-600">
+    <div role="alert" className="my-3 text-sm text-destructive">
       {getAPIError(error)}{" "}
       {retry && (
         <button type="button" className="underline" onClick={retry}>

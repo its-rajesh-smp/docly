@@ -50,7 +50,7 @@ export function ItemDialog({
         <Dialog.Overlay className="fixed inset-0 bg-black/30" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-1/2 left-1/2 max-h-[95dvh] w-[min(92vw,420px)] -translate-1/2 overflow-auto rounded-2xl bg-background p-6 shadow-xl"
+          className="fixed top-1/2 left-1/2 max-h-[95dvh] w-[min(92vw,420px)] -translate-1/2 overflow-auto rounded-2xl bg-popover text-popover-foreground p-6 shadow-xl"
         >
           <Dialog.Title className="mb-5 text-lg font-semibold">
             {title}
@@ -78,7 +78,7 @@ export function ItemDialog({
                 <label className="block">
                   Name
                   <input className="field mt-2" {...register("name")} />
-                  <span className="text-red-600">{errors.name?.message}</span>
+                  <span className="text-destructive">{errors.name?.message}</span>
                 </label>
                 {kind === "folder" && (
                   <label className="block">
@@ -88,7 +88,7 @@ export function ItemDialog({
                       rows={3}
                       {...register("description")}
                     />
-                    <span className="text-red-600">
+                    <span className="text-destructive">
                       {errors.description?.message}
                     </span>
                   </label>
@@ -96,7 +96,7 @@ export function ItemDialog({
               </>
             )}
             {errors.root && (
-              <p role="alert" className="text-red-600">
+              <p role="alert" className="text-destructive">
                 {errors.root.message}
               </p>
             )}
@@ -111,7 +111,7 @@ export function ItemDialog({
               </Button>
               <Button
                 disabled={isSubmitting}
-                className={deleting ? "bg-red-600 hover:bg-red-700" : ""}
+                variant={deleting ? "destructive" : "default"}
               >
                 {deleting ? "Delete" : name ? "Save changes" : "Create folder"}
               </Button>

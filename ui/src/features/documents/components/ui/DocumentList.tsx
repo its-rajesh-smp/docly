@@ -7,14 +7,9 @@ interface Props {
   act: (file: DriveFile) => void
   active?: string
 }
-export function DocumentList({
-  files,
-  select,
-  act,
-  active,
-}: Props) {
+export function DocumentList({ files, select, act, active }: Props) {
   return (
-    <ul className="mt-5 space-y-2">
+    <ul className="mt-2 divide-y">
       {files.map((file) => {
         const label = file.uploadedAt ? "Download" : "Verify"
         const Icon =
@@ -24,19 +19,18 @@ export function DocumentList({
               ? Download
               : RefreshCw
         return (
-          <li
-            key={file.id}
-            className="flex items-center gap-1 rounded-xl border bg-background p-3"
-          >
-            <FileText className="mr-2 size-5 shrink-0 text-primary" />
+          <li key={file.id} className="flex items-center gap-1 py-3">
+            <FileText className="mr-2 size-9 shrink-0 rounded-lg border bg-card p-2 text-primary" />
             <div className="min-w-0 flex-1">
-              <p className="break-all text-sm font-medium">{file.name}</p>
+              <p title={file.name} className="truncate text-[13px] font-medium">
+                {file.name}
+              </p>
               <p className="text-xs text-muted-foreground">
                 {file.size < 1048576
                   ? Math.ceil(file.size / 1024) + " KB"
                   : (file.size / 1048576).toFixed(1) + " MB"}
                 {!file.uploadedAt && (
-                  <span className="text-amber-700"> · Pending</span>
+                  <span className="text-muted-foreground"> · Pending</span>
                 )}
               </p>
             </div>
@@ -45,7 +39,7 @@ export function DocumentList({
               aria-label={label + " " + file.name}
               title={label}
               onClick={() => act(file)}
-              className="rounded-md p-2 hover:bg-accent"
+              className="rounded-md p-2 hover:bg-muted"
             >
               <Icon
                 size={17}

@@ -75,6 +75,11 @@ Reuse a recipe only for a project that should openly look related. Otherwise mak
 - **Imagery is all painterly here.** The owner felt photographic images looked off next to the painted closing card ("this image is not real so it is looking good"), so every slot (hero, tiles, step cards, planner backdrop) uses the hand-painted anime film-background style with a restrained lilac pastel palette. For this owner, prefer painterly over photographic when in doubt.
 - Rejected on this project: a person working out in the hero image, and a photo-filled (`bg-clip-text`) footer wordmark. Both "not looking good". Keep the hero free of people and the wordmark as the faint accent fade.
 
+**Docly (Lake archive)**
+- Mist accent #c5e8e6 / #acdbd8 / #6caca9, cool graphite ink #151e21 on white.
+- Deep spruce #112b2e stage with a dotted grid and a soft aqua glow. Consolas for file labels.
+- Photographic Pacific Northwest inlet with silver mist and rocky headlands. Folded document corners mark the feature cards.
+
 ## Tokens
 
 Use semantic names, never raw hex in components. Always call the accent **`accent`** (never by its hue, e.g. `lime`), so a project can re-theme by editing three lines. This is the Tailwind v4 `@theme` block, filled with the default (Lime) values; for other stacks use the same values as CSS custom properties.

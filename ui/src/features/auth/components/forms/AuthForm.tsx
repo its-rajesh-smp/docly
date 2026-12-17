@@ -15,7 +15,7 @@ export function AuthForm({ signup }: { signup: boolean }) {
     <form
       noValidate
       onSubmit={handleSubmit((values) => auth.mutate(values))}
-      className="rounded-2xl border bg-background p-7 shadow-sm"
+      className="rounded-2xl border bg-card text-card-foreground p-7 shadow-sm"
     >
       <h1 className="text-center text-lg font-semibold">
         {signup ? "Create your account" : "Welcome back"}
@@ -31,7 +31,7 @@ export function AuthForm({ signup }: { signup: boolean }) {
             className="field mt-1.5"
             {...register("name")}
           />
-          <span className="text-red-500">{errors.name?.message}</span>
+          <span className="text-destructive">{errors.name?.message}</span>
         </label>
       )}
       {(["email", "password"] as const).map((key) => (
@@ -53,7 +53,7 @@ export function AuthForm({ signup }: { signup: boolean }) {
             className="field mt-1.5"
           />
           {errors[key] && (
-            <span role="alert" className="text-red-500">
+            <span role="alert" className="text-destructive">
               {errors[key].message}
             </span>
           )}

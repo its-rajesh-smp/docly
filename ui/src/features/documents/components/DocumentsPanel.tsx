@@ -1,4 +1,5 @@
-﻿import { useState } from "react"
+import { Search } from "lucide-react"
+import { useState } from "react"
 import { RequestError } from "@/components/ui/RequestError"
 import { ItemDialog } from "@/features/folders/components/forms/ItemDialog"
 import type { Folder } from "@/features/folders/types/folder"
@@ -16,11 +17,21 @@ export function DocumentsPanel({
 }) {
   const { save, action } = useFiles(folder.id)
   const { batch, progress } = useUploads(folder.id)
+  const [search, setSearch] = useState("")
+  const query = search.trim().toLowerCase()
+  const visibleFiles = (files.data ?? []).filter((file) =>
+    file.name.toLowerCase().includes(query),
+  )
   const [dialog, setDialog] = useState<{ file: DriveFile; deleting: boolean }>()
   return (
     <section>
-      <h2 className="text-lg font-semibold">
-        Files {files.data && "(" + files.data.length + ")"}
+      <h2 className="flex items-center gap-2 text-sm font-semibold">
+        Files{" "}
+        {files.data && (
+          <span className="text-xs font-medium text-muted-foreground">
+            {files.data.length}
+          </span>
+        )}
       </h2>
       <UploadDropzone
         busy={batch.isPending}
@@ -45,8 +56,37 @@ export function DocumentsPanel({
           No files in this folder yet.
         </p>
       )}
+      {!!files.data?.length && (
+        <>
+          <label className="mt-5 flex items-center gap-2 rounded-lg border bg-card px-3 py-2 focus-within:ring-2 focus-within:ring-ring">
+            <Search size={16} className="text-muted-foreground" />
+            <input
+              type="search"
+              aria-label="Search files by name"
+              placeholder="Search files by name"
+              className="min-w-0 flex-1 text-sm outline-none"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && search) {
+                  event.stopPropagation()
+                  setSearch("")
+                }
+              }}
+            />
+          </label>
+          {!visibleFiles.length && (
+            <p
+              role="status"
+              className="mt-5 text-center text-sm text-muted-foreground"
+            >
+              No matching files
+            </p>
+          )}
+        </>
+      )}
       <DocumentList
-        files={files.data ?? []}
+        files={visibleFiles}
         active={action.isPending ? action.variables.id : undefined}
         act={(file) => {
           if (!batch.isPending) batch.reset()
