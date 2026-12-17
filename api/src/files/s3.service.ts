@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import {
   S3Client,
+  paginateListObjectsV2,
   PutObjectCommand,
   HeadObjectCommand,
   GetObjectCommand,
@@ -66,26 +67,16 @@ export class S3Service implements OnModuleDestroy {
 
   async removeImages(key: string) {
     await this.run(async () => {
-      const manifest = await this.client
-        .send(
-          new GetObjectCommand({ Bucket: this.bucket, Key: key + '/rag.json' }),
-        )
-        .catch((error: unknown) => {
-          if (error instanceof Error && error.name === 'NoSuchKey') return null;
-          throw error;
-        });
-      if (!manifest?.Body) return;
-      const { images } = JSON.parse(
-        await manifest.Body.transformToString(),
-      ) as { images: { imageKey?: string }[] };
-      for (const { imageKey } of images) {
-        if (imageKey?.startsWith(key + '/images/')) await this.remove(imageKey);
+      const pages = paginateListObjectsV2(
+        { client: this.client },
+        { Bucket: this.bucket, Prefix: key + '/images/' },
+      );
+      for await (const page of pages) {
+        for (const image of page.Contents ?? []) {
+          if (image.Key) await this.remove(image.Key);
+        }
       }
     });
-  }
-
-  async writeJson(key: string, value: unknown) {
-    await this.write(key, JSON.stringify(value), 'application/json');
   }
 
   async write(key: string, body: Buffer | string, contentType: string) {

@@ -1,3 +1,5 @@
+import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { basename, join } from 'node:path';
 import { extractDocument } from './extract-document.js';
 import { embed, type DocumentPart } from './embeddings.js';
 import { describeImage, summarizeTable } from './image-caption.js';
@@ -15,13 +17,15 @@ export class RagService {
 
   constructor(private readonly s3: S3Service) {}
 
-  private artifactKey(key: string) {
-    return key + '/rag.json';
+  private artifactPath(key: string) {
+    return join('rag', basename(key) + '.md');
   }
 
   async remove(key: string) {
     await this.s3.removeImages(key);
-    return this.s3.remove(this.artifactKey(key));
+    // Clean up legacy manifests too.
+    await this.s3.remove(key + '/rag.json');
+    await rm(this.artifactPath(key), { force: true });
   }
 
   async process(key: string, contentType: string) {
@@ -83,8 +87,6 @@ export class RagService {
         mimeType,
         pageNumber,
         description,
-        markdown:
-          '![Image ' + (index + 1) + '](images/' + index + '.' + type + ')',
       });
       parts.push({
         kind: 'image',
@@ -93,9 +95,33 @@ export class RagService {
       });
     }
     const rows = await embed(parts);
-    const artifact = this.artifactKey(key);
-    // Write the manifest first so deletion can clean up a partially uploaded set.
-    await this.s3.writeJson(artifact, { chunks, tables, images });
+    const artifact = this.artifactPath(key);
+    const sections = ['# Document ' + basename(key)];
+    let tableIndex = 0;
+    for (const chunk of chunks) {
+      const { pageNumber, chunkIndex } = chunk.metadata;
+      const page = pageNumber ? ' ? Page ' + pageNumber : '';
+      if (chunk.table) {
+        const table = tables[tableIndex++];
+        sections.push(
+          '## Table ' + tableIndex + page,
+          table.markdown,
+          '**Summary** ' + table.summary,
+        );
+      } else {
+        sections.push('## Chunk ' + (chunkIndex + 1) + page, chunk.markdown);
+      }
+    }
+    for (const [index, image] of images.entries()) {
+      const page = image.pageNumber ? ' ? Page ' + image.pageNumber : '';
+      sections.push(
+        '## Image ' + (index + 1) + page,
+        image.description,
+        'S3 key: ' + image.imageKey,
+      );
+    }
+    await mkdir('rag', { recursive: true });
+    await writeFile(artifact, sections.join('\n\n') + '\n', { mode: 0o600 });
     for (const [index, image] of images.entries()) {
       await this.s3.write(
         image.imageKey,
