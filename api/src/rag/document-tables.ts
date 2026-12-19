@@ -25,7 +25,7 @@ export function renderTables(
   const count = file.embeddings.length;
   const description =
     '**' +
-    file.name.replace(/[\\`*_\[\]<>]/g, '\\$&') +
+    file.name.replace(/[\\`*_[\]<>]/g, '\\$&') +
     '** contains **' +
     count +
     ' extracted ' +

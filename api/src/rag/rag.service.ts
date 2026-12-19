@@ -1,8 +1,9 @@
+import type { DocumentPart } from './rag.types.js';
 import { buildDocumentSummary } from './document-summary.js';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { extractDocument } from './extract-document.js';
-import { embed, type DocumentPart } from './embeddings.js';
+import { embed } from './embeddings.js';
 import { describeImage, summarizeTable } from './image-caption.js';
 import {
   Injectable,
@@ -29,22 +30,24 @@ export class RagService {
     await rm(this.artifactPath(key), { force: true });
   }
 
+  /** Build searchable parts and the Markdown artifact from the same extraction. */
   async process(key: string, contentType: string) {
     const bytes = await this.s3.read(key);
-    const result = await extractDocument(bytes, contentType).catch(
-      (error: unknown) => {
-        this.logger.error({
-          key,
-          message: 'Document extraction failed',
-          cause: error instanceof Error ? error.name : 'Unknown',
-          location:
-            error instanceof Error
-              ? error.stack?.split('\n')[1]?.trim().split(' (')[0]
-              : undefined,
-        });
-        throw new UnprocessableEntityException('Unable to parse document');
-      },
-    );
+    let result;
+    try {
+      result = await extractDocument(bytes, contentType);
+    } catch (error) {
+      this.logger.error({
+        key,
+        message: 'Document extraction failed',
+        cause: error instanceof Error ? error.name : 'Unknown',
+        location:
+          error instanceof Error
+            ? error.stack?.split('\n')[1]?.trim().split(' (')[0]
+            : undefined,
+      });
+      throw new UnprocessableEntityException('Unable to parse document');
+    }
 
     const chunks = result.chunks;
     const parts: DocumentPart[] = chunks

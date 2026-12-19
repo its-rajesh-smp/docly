@@ -1,6 +1,10 @@
 export function publicAnswer(text: string) {
   return text
     .replace(
+      /(?:calculate_from_documents|gather_evidence)/gi,
+      'document analysis',
+    )
+    .replace(
       /`*(?:functions\.)?(?:list|get)\\?[_-]tables(?:\(\))?`*/gi,
       'the document tables',
     )
@@ -9,7 +13,7 @@ export function publicAnswer(text: string) {
       'the file list',
     )
     .replace(
-      /`*(?:functions\.)?search\\?[_-]?folder(?:\(\))?`*/gi,
+      /`*(?:functions\.)?(?:search\\?[_-]?(?:folder|table|documents)|read\\?[_-]?page)(?:\(\))?`*/gi,
       'folder search',
     )
     .replace(

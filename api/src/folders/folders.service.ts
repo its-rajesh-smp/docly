@@ -9,7 +9,9 @@ export class FoldersService {
 
   /** Inserts a folder using the database default for an omitted description. */
   create(userId: string, data: CreateFolderDto) {
-    return this.db.folder.create({ data: { ...data, userId } });
+    return this.db.folder.create({
+      data: { name: data.name, description: data.description, userId },
+    });
   }
 
   /** Orders by creation time with a stable UUID tie-breaker. */

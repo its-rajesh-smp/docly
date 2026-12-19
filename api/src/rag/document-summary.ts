@@ -1,5 +1,6 @@
+import { DOCUMENT_SUMMARY_PROMPT } from './rag.prompts.js';
 import { z } from 'zod';
-import type { DocumentPart } from './embeddings.js';
+import type { DocumentPart } from './rag.types.js';
 import { groundedAnswer } from './grounded-answer.js';
 
 export const summaryCitations = z.array(
@@ -11,8 +12,7 @@ export const summaryCitations = z.array(
   }),
 );
 
-const question =
-  'Summarize the document: its subject, purpose, main sections and key findings. Preserve exact amounts, units, deadlines, dates, obligations and unresolved terms. Compare preliminary and final terms explicitly with their respective values and status. Give a concise overview with citations across the available sections.';
+const question = DOCUMENT_SUMMARY_PROMPT;
 
 export async function buildDocumentSummary(parts: DocumentPart[]) {
   const sections = parts
