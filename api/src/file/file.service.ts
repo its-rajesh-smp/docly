@@ -97,7 +97,10 @@ export class FileService {
     if (file.uploadedAt) return file;
     const key = this.s3.key(userId, file.folderId, id);
     await this.s3.confirm(key, file);
-    const { rows, summary } = await this.rag.process(key, file.contentType);
+    const { rows, summary, tables } = await this.rag.process(
+      key,
+      file.contentType,
+    );
     return this.db.$transaction(async (tx) => {
       await this.lock(tx, userId, file.folderId);
       const fresh = await tx.file.findUniqueOrThrow({ where: { id } });
@@ -130,6 +133,20 @@ export class FileService {
         SELECT ${id}::uuid,position,kind,content,metadata,embedding::vector
         FROM jsonb_to_recordset(${batch}::jsonb)
         AS r(position integer,kind text,content text,metadata jsonb,embedding text)`;
+      }
+      for (const { position, data } of tables) {
+        for (let start = 0; start < data.length; start += 500) {
+          await tx.documentTableRow.createMany({
+            data: data
+              .slice(start, start + 500)
+              .map((row, index) => ({
+                fileId: id,
+                position,
+                rowNumber: start + index + 1,
+                data: row,
+              })),
+          });
+        }
       }
       if (summary) {
         await tx.documentSummary.upsert({

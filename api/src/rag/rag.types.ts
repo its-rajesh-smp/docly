@@ -16,7 +16,7 @@ export interface Hit {
   content: string;
   metadata: {
     imageKey?: string;
-    markdown?: string;
+    evidence?: string;
     pageNumber?: number;
     firstPage?: number;
   };

@@ -8,20 +8,10 @@ type Image = {
   pageNumber?: number;
   bounds?: number[];
 };
-type Block = { text: string; pageNumber?: number; table?: boolean };
+type Block = { text: string; pageNumber?: number; cells?: string[][] };
 
 function table(rows: string[][], pageNumber?: number): Block {
-  const width = rows.reduce((n, row) => Math.max(n, row.length), 0);
-  const lines = rows.map(
-    (row) =>
-      '| ' +
-      Array.from({ length: width }, (_, i) =>
-        (row[i] ?? '').replaceAll('|', '\\|').replace(/\r?\n/g, '<br>'),
-      ).join(' | ') +
-      ' |',
-  );
-  lines.splice(1, 0, '| ' + '--- | '.repeat(width).trim());
-  return { text: lines.join('\n'), pageNumber, table: true };
+  return { text: '', pageNumber, cells: rows };
 }
 
 type Cell = { x: number; right: number; text: string };
@@ -252,22 +242,21 @@ export async function extractDocument(bytes: Buffer, type: string) {
       }
     });
   } else throw new Error('Unsupported document');
-  const tables = blocks
-    .filter((b) => b.table)
-    .map((b) => ({ markdown: b.text, pageNumber: b.pageNumber }));
+  const tables = blocks.flatMap((b) =>
+    b.cells
+      ? [{ rows: b.cells, context: b.text, pageNumber: b.pageNumber }]
+      : [],
+  );
   const chunks = [];
-  for (const { text, pageNumber, table } of blocks) {
+  for (const { text, pageNumber, cells } of blocks) {
+    if (cells) continue;
     const chars = Array.from(text.trim());
     for (let start = 0; start < chars.length; start += 1350) {
-      const markdown = chars
-        .slice(start, table ? undefined : start + 1500)
-        .join('');
       chunks.push({
-        markdown,
-        table,
+        content: chars.slice(start, start + 1500).join(''),
         metadata: { pageNumber, chunkIndex: chunks.length },
       });
-      if (table || start + 1500 >= chars.length) break;
+      if (start + 1500 >= chars.length) break;
     }
   }
   return { chunks, tables, images };

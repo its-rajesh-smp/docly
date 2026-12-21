@@ -1,6 +1,7 @@
+import { structureTable } from './ingestion/structure-table.js';
 import type { DocumentPart } from './rag.types.js';
 import { buildDocumentSummary } from './ingestion/document-summary.js';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { rm } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { extractDocument } from './ingestion/extract-document.js';
 import { embed } from './ingestion/embeddings.js';
@@ -30,7 +31,7 @@ export class RagService {
     await rm(this.artifactPath(key), { force: true });
   }
 
-  /** Build searchable parts and the Markdown artifact from the same extraction. */
+  /** Build searchable summaries and structured rows from the same extraction. */
   async process(key: string, contentType: string) {
     const bytes = await this.s3.read(key);
     let result;
@@ -50,21 +51,27 @@ export class RagService {
     }
 
     const chunks = result.chunks;
-    const parts: DocumentPart[] = chunks
-      .filter((c) => !c.table)
-      .map((c) => ({
-        kind: 'text',
-        content: c.markdown,
-        metadata: c.metadata,
-      }));
+    const parts: DocumentPart[] = chunks.map((c) => ({
+      kind: 'text',
+      content: c.content,
+      metadata: c.metadata,
+    }));
     const tables = [];
-    for (const { markdown, pageNumber } of result.tables) {
-      const summary = await summarizeTable(markdown);
-      tables.push({ markdown, pageNumber, summary });
+    for (const { context, pageNumber, rows: cells } of result.tables) {
+      const { columns, data } = structureTable(cells);
+      const summary = await summarizeTable(
+        JSON.stringify({
+          context,
+          columns,
+          rowCount: data.length,
+          sample: data.slice(0, 30),
+        }).slice(0, 12000),
+      );
+      tables.push({ position: parts.length, data });
       parts.push({
         kind: 'table',
         content: summary,
-        metadata: { pageNumber, markdown },
+        metadata: { pageNumber, columns, rowCount: data.length },
       });
     }
     const images = [];
@@ -102,33 +109,6 @@ export class RagService {
       embed(parts),
       buildDocumentSummary(parts),
     ]);
-    const artifact = this.artifactPath(key);
-    const sections = ['# Document ' + basename(key)];
-    let tableIndex = 0;
-    for (const chunk of chunks) {
-      const { pageNumber, chunkIndex } = chunk.metadata;
-      const page = pageNumber ? ' ? Page ' + pageNumber : '';
-      if (chunk.table) {
-        const table = tables[tableIndex++];
-        sections.push(
-          '## Table ' + tableIndex + page,
-          table.markdown,
-          '**Summary** ' + table.summary,
-        );
-      } else {
-        sections.push('## Chunk ' + (chunkIndex + 1) + page, chunk.markdown);
-      }
-    }
-    for (const [index, image] of images.entries()) {
-      const page = image.pageNumber ? ' ? Page ' + image.pageNumber : '';
-      sections.push(
-        '## Image ' + (index + 1) + page,
-        image.description,
-        'S3 key: ' + image.imageKey,
-      );
-    }
-    await mkdir('rag', { recursive: true });
-    await writeFile(artifact, sections.join('\n\n') + '\n', { mode: 0o600 });
     for (const [index, image] of images.entries()) {
       await this.s3.write(
         image.imageKey,
@@ -137,12 +117,11 @@ export class RagService {
       );
     }
     this.logger.log({
-      artifact,
       chunks: chunks.length,
       tables: tables.length,
       images: images.length,
       vectors: rows.length,
     });
-    return { rows, summary };
+    return { rows, summary, tables };
   }
 }

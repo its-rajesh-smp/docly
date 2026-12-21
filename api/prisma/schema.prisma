@@ -60,6 +60,7 @@ model File {
 }
 
 model DocumentEmbedding {
+  tableRows DocumentTableRow[]
   fileId String @db.Uuid
   file File @relation(fields: [fileId], references: [id], onDelete: Cascade)
   position Int
@@ -125,4 +126,15 @@ model DocumentSummary {
   updatedAt DateTime @updatedAt
 
   @@map("document_summaries")
+}
+
+model DocumentTableRow {
+  fileId String @db.Uuid
+  position Int
+  rowNumber Int
+  data Json @db.JsonB
+  embedding DocumentEmbedding @relation(fields: [fileId, position], references: [fileId, position], onDelete: Cascade)
+
+  @@id([fileId, position, rowNumber])
+  @@map("document_table_rows")
 }

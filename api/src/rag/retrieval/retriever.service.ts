@@ -1,9 +1,10 @@
+import { evidenceMetadata } from './table-evidence.js';
 import { CITATION_CHECK_PROMPT } from '../rag.prompts.js';
 import type { Hit, ChatOptions } from '../rag.types.js';
 import { calculateFromEvidence } from './calculator.js';
 import { generate } from '../ingestion/image-caption.js';
 import type { SearchScope } from './search-scope.js';
-import { renderTables } from '../ingestion/document-tables.js';
+import { renderTables, tableCatalog } from '../ingestion/document-tables.js';
 import { runAgent } from '../agents/chat-agent.js';
 import { decisionRerank } from './rerank.js';
 import {
@@ -77,26 +78,11 @@ export class RetrieverService {
             ready: !!uploadedAt,
           }));
         },
-        tables: async (name, show, filter) => {
-          const file = await this.db.file.findFirst({
-            where: {
-              folderId,
-              folder: { userId },
-              name,
-              active: true,
-              uploadedAt: { not: null },
-            },
-            select: {
-              id: true,
-              name: true,
-              embeddings: {
-                where: { kind: 'table' },
-                orderBy: { position: 'asc' },
-                select: { position: true, metadata: true },
-              },
-            },
-          });
-          return file ? renderTables(file, show, filter) : null;
+        catalog: async (name) =>
+          (await tableCatalog(this.db, userId, folderId, name))?.tables ?? [],
+        tables: async (name, show, filter, query) => {
+          const file = await tableCatalog(this.db, userId, folderId, name);
+          return file ? renderTables(this.db, file, show, filter, query) : null;
         },
         summarize: (name) => this.summarizeDocument(userId, folderId, name),
       },
@@ -267,7 +253,7 @@ export class RetrieverService {
     kind?: Hit['kind'],
   ) {
     const rows = await this.db.$queryRaw<Hit[]>`
-      SELECT e."fileId",f.name,e.position,e.kind,e.content,e.metadata
+      SELECT e."fileId",f.name,e.position,e.kind,e.content,${evidenceMetadata('')} AS metadata
       FROM document_embeddings e JOIN files f ON f.id=e."fileId"
       JOIN folders d ON d.id=f."folderId"
       WHERE d.id=${folderId}::uuid AND d."userId"=${userId}::uuid
@@ -294,14 +280,18 @@ export class RetrieverService {
         (!kind || text.some((r) => r.kind === kind))
       ) {
         const content = text
-          .map((h) => (h.kind === 'table' ? h.metadata.markdown : h.content))
+          .map((h) =>
+            h.kind === 'table'
+              ? [h.content, h.metadata.evidence].join('\n')
+              : h.content,
+          )
           .filter(Boolean)
           .join('\n\n');
         const first = text.find((r) => r.kind === kind) ?? text[0];
         hits.push({
           ...first,
           content,
-          metadata: { ...first.metadata, markdown: content },
+          metadata: { ...first.metadata, evidence: content },
         });
       }
       if (kind !== 'table')
@@ -334,7 +324,7 @@ export class RetrieverService {
       .slice(0, 24);
     const candidates = await this.db.$queryRaw<(Hit & { distance: number })[]>`
       WITH eligible AS (
-        SELECT e."fileId", f.name,e.position,e.kind,e.content,e.metadata,
+        SELECT e."fileId", f.name,e.position,e.kind,e.content,${evidenceMetadata(lexical)} AS metadata,
           COALESCE(e.metadata->>'pageNumber',e.metadata->>'firstPage') AS page,
           e.embedding <=> ${query.embedding}::vector AS distance
         FROM document_embeddings e
@@ -352,7 +342,7 @@ export class RetrieverService {
           END AS heading
         FROM eligible
       ), pool AS MATERIALIZED (
-        SELECT *, concat_ws(' ',name,heading,content,metadata->>'markdown') AS body
+        SELECT *, concat_ws(' ',name,heading,content,metadata->>'evidence') AS body
         FROM contextual WHERE ${scope.kind ?? null}::text IS NULL OR kind=${scope.kind ?? null}::text
       ), scores AS (
         SELECT *,ts_rank_cd(to_tsvector('simple',left(body,100000)),to_tsquery('simple',${lexical})) AS lexical,
@@ -421,7 +411,9 @@ export class RetrieverService {
       } else {
         const text =
           kind === 'table'
-            ? [hit.heading, metadata.markdown].filter(Boolean).join('\n')
+            ? [hit.heading, hit.content, metadata.evidence]
+                .filter(Boolean)
+                .join('\n')
             : hit.content;
         if (!text) continue;
         evidence = { text };

@@ -17,7 +17,7 @@ type Candidate = {
   heading?: string;
   distance: number;
   content: string;
-  metadata: { markdown?: string };
+  metadata: { evidence?: string };
 };
 
 export function rerank<T extends Candidate>(question: string, candidates: T[]) {
@@ -29,7 +29,7 @@ export function rerank<T extends Candidate>(question: string, candidates: T[]) {
     const found = new Set<string>();
     let nearby = 0;
     // Keep table cells and summaries separate so matches cannot cross their boundary.
-    for (const text of [hit.heading, hit.content, hit.metadata.markdown]) {
+    for (const text of [hit.heading, hit.content, hit.metadata.evidence]) {
       if (!text) continue;
       const words = tokens(text);
       const window = new Map<string, number>();
@@ -77,7 +77,7 @@ export async function decisionRerank<T extends Candidate>(
   try {
     const documents = candidates.map((hit, index) => ({
       id: 'doc' + index,
-      text: [hit.name, hit.heading, hit.metadata.markdown || hit.content]
+      text: [hit.name, hit.heading, hit.metadata.evidence || hit.content]
         .filter(Boolean)
         .join('\n')
         .slice(0, 12000),

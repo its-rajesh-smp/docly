@@ -1,3 +1,4 @@
+import { tableQuery } from '../retrieval/table-query.js';
 import { tool, type ToolSet } from 'ai';
 import { z } from 'zod';
 import { tableFilter } from '../ingestion/document-tables.js';
@@ -12,9 +13,47 @@ export function createTools<T>(session: Session<T>): ToolSet {
     documentActions(session);
   const retrieve = createSearch(session, resolveFile);
   return {
+    ...(documents?.catalog && documents.tables
+      ? {
+          describe_tables: tool({
+            description:
+              'Get table numbers, column names and row counts before querying.',
+            inputSchema: tableFilter.pick({ fileName: true }),
+            execute: async ({ fileName }) => {
+              const file = await resolveFile(fileName);
+              return 'status' in file ? file : documents.catalog!(file.name);
+            },
+          }),
+          query_table: tool({
+            description:
+              'Query one structured table. Use exact column names. eq compares text, inequalities use numbers. For rows with numeric order specify column. Count counts rows.',
+            inputSchema: tableQuery,
+            execute: async (q) => {
+              const file = await resolveFile(q.fileName);
+              if ('status' in file) return file;
+              if (session.finished() || session.state.searchSteps)
+                return { status: 'Already answered' };
+              session.status('Querying table');
+              const result = await documents.tables!(
+                file.name,
+                true,
+                { tableNumber: q.tableNumber },
+                q,
+              );
+              if (!result)
+                return {
+                  status: 'Check table number, columns and numeric filters',
+                };
+              session.state.result = result;
+              session.state.tableRequested = true;
+              return { status: 'ready' };
+            },
+          }),
+        }
+      : {}),
     calculate_from_documents: tool({
       description:
-        'Retrieve and verify two document values, then compute the requested result with exact decimal arithmetic. Use for any derived figure.',
+        'Retrieve and verify two document values, then compute the requested result with exact decimal arithmetic. For two operands only. Use query_table for aggregations.',
       inputSchema: lookup.pick({
         query: true,
         queries: true,

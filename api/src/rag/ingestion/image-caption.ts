@@ -19,13 +19,13 @@ export async function describeImage(
   );
 }
 
-export function summarizeTable(markdown: string) {
+export function summarizeTable(sample: string) {
   return generate(
     [
       {
         text: TABLE_SUMMARY_PROMPT,
       },
-      { text: markdown },
+      { text: sample },
     ],
     'Table summarization',
   );
