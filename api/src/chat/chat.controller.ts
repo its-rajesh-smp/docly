@@ -12,7 +12,7 @@ import {
 import type { Response } from 'express';
 import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
 import { ChatService } from './chat.service.js';
-import { RetrieverService } from '../rag/retriever.service.js';
+import { RetrieverService } from '../rag/retrieval/retriever.service.js';
 import { QuestionDto, ChatDto, FeedbackDto } from './chat.dto.js';
 
 @Controller('folders/:folderId')
@@ -23,6 +23,7 @@ export class ChatController {
     private readonly chats: ChatService,
   ) {}
 
+  /** Returns a single JSON answer without saving a thread. */
   @Post('ask')
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
@@ -34,6 +35,7 @@ export class ChatController {
     return this.retriever.ask(userId, folderId, body.question);
   }
 
+  /** Rates the reply identified by turnId in the request body. */
   @Post('chat/feedback')
   @HttpCode(204)
   feedback(
@@ -44,6 +46,7 @@ export class ChatController {
     return this.chats.feedback(userId, folderId, body);
   }
 
+  /** Streams server-sent events and saves the conversation in a thread. */
   @Post('chat')
   async chat(
     @CurrentUserId() userId: string,

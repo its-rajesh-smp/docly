@@ -6,8 +6,8 @@ import {
 } from 'ai';
 import { ServiceUnavailableException } from '@nestjs/common';
 import { presentation, FINAL_ANSWER_PROMPT } from './agent.prompts.js';
-import { conflictsWithQuarter } from '../grounded-answer.js';
-import { publicAnswer, answerStream } from '../public-answer.js';
+import { conflictsWithQuarter } from '../answer/grounded-answer.js';
+import { publicAnswer, answerStream } from '../answer/public-answer.js';
 import type { Result } from '../rag.types.js';
 import type { Session } from './session.js';
 

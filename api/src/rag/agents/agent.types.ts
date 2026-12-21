@@ -1,6 +1,6 @@
 import type { Result } from '../rag.types.js';
-import type { SearchScope } from '../search-scope.js';
-import type { TableFilter } from '../document-tables.js';
+import type { SearchScope } from '../retrieval/search-scope.js';
+import type { TableFilter } from '../ingestion/document-tables.js';
 
 export type Search<T> = (
   query: string,

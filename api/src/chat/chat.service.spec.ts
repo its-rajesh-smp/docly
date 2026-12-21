@@ -1,7 +1,7 @@
 ﻿import { describe, expect, it, vi } from 'vitest';
 import { ConflictException } from '@nestjs/common';
 import type { PrismaService } from '../database/prisma.service.js';
-import type { RetrieverService } from '../rag/retriever.service.js';
+import type { RetrieverService } from '../rag/retrieval/retriever.service.js';
 import { ChatDto } from './chat.dto.js';
 import { ChatService } from './chat.service.js';
 

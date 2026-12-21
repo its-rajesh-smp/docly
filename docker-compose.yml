@@ -45,7 +45,7 @@ services:
     ports:
       - "127.0.0.1:${API_PORT:-8080}:3000" # HOST_PORT : CONTAINER_PORT
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/auth/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 5s
       timeout: 4s
       retries: 12

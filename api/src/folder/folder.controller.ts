@@ -14,15 +14,14 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { PrismaExceptionFilter } from '../common/filters/prisma-exception.filter.js';
-import { CreateFolderDto } from './dto/create-folder.dto.js';
-import { UpdateFolderDto } from './dto/update-folder.dto.js';
-import { FoldersService } from './folders.service.js';
+import { CreateFolderDto, UpdateFolderDto } from './folder.dto.js';
+import { FolderService } from './folder.service.js';
 
 @Controller('folders')
 @UseFilters(PrismaExceptionFilter)
 @UseGuards(JwtGuard)
-export class FoldersController {
-  constructor(private readonly folders: FoldersService) {}
+export class FolderController {
+  constructor(private readonly folders: FolderService) {}
 
   /** Creates a folder and returns the stored record with HTTP 201. */
   @Post()

@@ -15,12 +15,12 @@ import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
 import { ThreadService } from './thread.service.js';
 import { NameDto } from './thread.dto.js';
 
-@Controller('folders/:folderId')
+@Controller('folders/:folderId/threads')
 @UseGuards(JwtGuard)
 export class ThreadController {
   constructor(private readonly threads: ThreadService) {}
 
-  @Get('threads')
+  @Get()
   @Header('Cache-Control', 'no-store')
   list(
     @CurrentUserId() user: string,
@@ -29,7 +29,7 @@ export class ThreadController {
     return this.threads.list(user, folder);
   }
 
-  @Post('threads')
+  @Post()
   create(
     @CurrentUserId() user: string,
     @Param('folderId', ParseUUIDPipe) folder: string,
@@ -38,7 +38,7 @@ export class ThreadController {
     return this.threads.create(user, folder, body.name);
   }
 
-  @Get('threads/:id')
+  @Get(':id')
   @Header('Cache-Control', 'no-store')
   read(
     @CurrentUserId() user: string,
@@ -48,7 +48,7 @@ export class ThreadController {
     return this.threads.read(user, folder, id);
   }
 
-  @Patch('threads/:id')
+  @Patch(':id')
   @HttpCode(204)
   rename(
     @CurrentUserId() user: string,
@@ -59,7 +59,7 @@ export class ThreadController {
     return this.threads.rename(user, folder, id, body.name);
   }
 
-  @Delete('threads/:id')
+  @Delete(':id')
   @HttpCode(204)
   remove(
     @CurrentUserId() user: string,

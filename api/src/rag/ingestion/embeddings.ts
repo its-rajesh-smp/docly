@@ -1,4 +1,4 @@
-import type { DocumentPart } from './rag.types.js';
+import type { DocumentPart } from '../rag.types.js';
 import { ServiceUnavailableException } from '@nestjs/common';
 
 export async function embed(

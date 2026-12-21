@@ -13,7 +13,8 @@ import {
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import type { UploadFileDto } from './dto/file.dto.js';
+
+type FileMetadata = { contentType: string; size: number };
 
 @Injectable()
 export class S3Service implements OnModuleDestroy {
@@ -29,7 +30,7 @@ export class S3Service implements OnModuleDestroy {
   }
 
   /** Bind the upload to one key, exact byte count, and media type. */
-  async upload(key: string, file: UploadFileDto) {
+  async upload(key: string, file: FileMetadata) {
     const expiresIn = 300;
     const command = new PutObjectCommand({
       Bucket: this.bucket,
@@ -83,7 +84,7 @@ export class S3Service implements OnModuleDestroy {
   }
 
   /** Check S3 metadata before allowing downloads. */
-  async confirm(key: string, file: UploadFileDto) {
+  async confirm(key: string, file: FileMetadata) {
     const result = await this.run(() =>
       this.client.send(
         new HeadObjectCommand({ Bucket: this.bucket, Key: key }),

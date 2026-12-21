@@ -1,4 +1,4 @@
-import { IMAGE_CAPTION_PROMPT, TABLE_SUMMARY_PROMPT } from './rag.prompts.js';
+import { IMAGE_CAPTION_PROMPT, TABLE_SUMMARY_PROMPT } from '../rag.prompts.js';
 import { Logger, ServiceUnavailableException } from '@nestjs/common';
 
 const model = 'gemini-3.5-flash-lite';

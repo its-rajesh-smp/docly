@@ -1,7 +1,7 @@
 import { PROVENANCE_PROMPT } from './chat.prompts.js';
-import { threadScope } from '../threads/thread-scope.js';
+import { threadScope } from '../thread/thread-scope.js';
 import type { ChatDto, FeedbackDto } from './chat.dto.js';
-import { generate } from '../rag/image-caption.js';
+import { generate } from '../rag/ingestion/image-caption.js';
 
 import {
   ConflictException,
@@ -9,7 +9,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
-import { RetrieverService } from '../rag/retriever.service.js';
+import { RetrieverService } from '../rag/retrieval/retriever.service.js';
 import type { ChatOptions } from '../rag/rag.types.js';
 
 @Injectable()

@@ -1,17 +1,17 @@
 import type { DocumentPart } from './rag.types.js';
-import { buildDocumentSummary } from './document-summary.js';
+import { buildDocumentSummary } from './ingestion/document-summary.js';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
-import { extractDocument } from './extract-document.js';
-import { embed } from './embeddings.js';
-import { describeImage, summarizeTable } from './image-caption.js';
+import { extractDocument } from './ingestion/extract-document.js';
+import { embed } from './ingestion/embeddings.js';
+import { describeImage, summarizeTable } from './ingestion/image-caption.js';
 import {
   Injectable,
   Logger,
   UnprocessableEntityException,
 } from '@nestjs/common';
 
-import { S3Service } from '../files/s3.service.js';
+import { S3Service } from '../storage/s3.service.js';
 
 @Injectable()
 export class RagService {

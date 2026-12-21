@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai';
 import { z } from 'zod';
-import { tableFilter } from '../document-tables.js';
+import { tableFilter } from '../ingestion/document-tables.js';
 import type { Session } from './session.js';
 import { documentActions } from './documents.js';
 import { createSearch, lookup } from './search.js';

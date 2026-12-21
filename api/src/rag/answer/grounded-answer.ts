@@ -1,5 +1,5 @@
-import { GROUNDING_PROMPT, OVERVIEW_PROMPT } from './rag.prompts.js';
-import { generate } from './image-caption.js';
+import { GROUNDING_PROMPT, OVERVIEW_PROMPT } from '../rag.prompts.js';
+import { generate } from '../ingestion/image-caption.js';
 
 function parseArray(raw: string): unknown[] {
   try {

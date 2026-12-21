@@ -1,5 +1,5 @@
 import type { ChatOptions, Result } from '../rag.types.js';
-import type { SearchScope } from '../search-scope.js';
+import type { SearchScope } from '../retrieval/search-scope.js';
 import type { Documents, Search } from './agent.types.js';
 
 /** Each turn owns its inventory cache, search budget and evidence. */

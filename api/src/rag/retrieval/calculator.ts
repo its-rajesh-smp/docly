@@ -2,9 +2,9 @@ import {
   CALCULATION_PROMPT,
   ROW_SELECTION_PROMPT,
   CALCULATION_CHECK_PROMPT,
-} from './rag.prompts.js';
+} from '../rag.prompts.js';
 import { z } from 'zod';
-import { generate } from './image-caption.js';
+import { generate } from '../ingestion/image-caption.js';
 
 const decimal = z.string().regex(/^-?\d{1,24}(?:\.\d{1,12})?$/);
 const label = z

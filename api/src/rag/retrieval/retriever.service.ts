@@ -1,21 +1,21 @@
-import { CITATION_CHECK_PROMPT } from './rag.prompts.js';
-import type { Hit, ChatOptions } from './rag.types.js';
+import { CITATION_CHECK_PROMPT } from '../rag.prompts.js';
+import type { Hit, ChatOptions } from '../rag.types.js';
 import { calculateFromEvidence } from './calculator.js';
-import { generate } from './image-caption.js';
+import { generate } from '../ingestion/image-caption.js';
 import type { SearchScope } from './search-scope.js';
-import { renderTables } from './document-tables.js';
-import { runAgent } from './agents/chat-agent.js';
+import { renderTables } from '../ingestion/document-tables.js';
+import { runAgent } from '../agents/chat-agent.js';
 import { decisionRerank } from './rerank.js';
 import {
   Injectable,
   NotFoundException,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import { PrismaService } from '../database/prisma.service.js';
-import { S3Service } from '../files/s3.service.js';
-import { embed } from './embeddings.js';
-import { groundedAnswer } from './grounded-answer.js';
-import { summaryCitations } from './document-summary.js';
+import { PrismaService } from '../../database/prisma.service.js';
+import { S3Service } from '../../storage/s3.service.js';
+import { embed } from '../ingestion/embeddings.js';
+import { groundedAnswer } from '../answer/grounded-answer.js';
+import { summaryCitations } from '../ingestion/document-summary.js';
 
 @Injectable()
 export class RetrieverService {

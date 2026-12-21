@@ -1,8 +1,8 @@
 import { threadScope } from './thread-scope.js';
-import { publicAnswer } from '../rag/public-answer.js';
+import { publicAnswer } from '../rag/answer/public-answer.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
-import { RetrieverService } from '../rag/retriever.service.js';
+import { RetrieverService } from '../rag/retrieval/retriever.service.js';
 
 const summary = {
   id: true,

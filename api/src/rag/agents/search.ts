@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { namedFiles, explicitPage, requestedPages } from '../search-scope.js';
+import { namedFiles, explicitPage, requestedPages } from '../retrieval/search-scope.js';
 import type { Session } from './session.js';
 import type { documentActions } from './documents.js';
 

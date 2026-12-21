@@ -14,12 +14,6 @@ import { CurrentUserId, JwtGuard } from './jwt.guard.js';
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
-  /** Reports API availability to Docker Compose. */
-  @Get('health')
-  health() {
-    return { ok: true };
-  }
-
   /** Registers an account with an optional display name. */
   @Post('sign-up')
   signUp(@Body() dto: SignUpDto) {

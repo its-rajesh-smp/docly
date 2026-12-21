@@ -1,7 +1,7 @@
-import { DOCUMENT_SUMMARY_PROMPT } from './rag.prompts.js';
+import { DOCUMENT_SUMMARY_PROMPT } from '../rag.prompts.js';
 import { z } from 'zod';
-import type { DocumentPart } from './rag.types.js';
-import { groundedAnswer } from './grounded-answer.js';
+import type { DocumentPart } from '../rag.types.js';
+import { groundedAnswer } from '../answer/grounded-answer.js';
 
 export const summaryCitations = z.array(
   z.object({

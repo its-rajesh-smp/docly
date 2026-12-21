@@ -7,11 +7,11 @@ import {
 import { v4 as uuidv4 } from 'uuid';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../database/prisma.service.js';
-import { S3Service } from './s3.service.js';
-import type { UploadFileDto } from './dto/file.dto.js';
+import { S3Service } from '../storage/s3.service.js';
+import type { UploadFileDto } from './file.dto.js';
 
 @Injectable()
-export class FilesService {
+export class FileService {
   constructor(
     private readonly db: PrismaService,
     private readonly s3: S3Service,

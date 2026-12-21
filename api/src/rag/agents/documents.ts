@@ -1,6 +1,6 @@
 import type { Session } from './session.js';
-import { namedFiles, explicitPage } from '../search-scope.js';
-import type { TableFilter } from '../document-tables.js';
+import { namedFiles, explicitPage } from '../retrieval/search-scope.js';
+import type { TableFilter } from '../ingestion/document-tables.js';
 
 export function documentActions<T>({
   question,

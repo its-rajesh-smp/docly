@@ -12,13 +12,13 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
-import { RenameFileDto, UploadFileDto } from './dto/file.dto.js';
-import { FilesService } from './files.service.js';
+import { RenameFileDto, UploadFileDto } from './file.dto.js';
+import { FileService } from './file.service.js';
 
 @Controller()
 @UseGuards(JwtGuard)
-export class FilesController {
-  constructor(private readonly files: FilesService) {}
+export class FileController {
+  constructor(private readonly files: FileService) {}
 
   /** Request an S3 PUT URL for a new file. */
   @Post('folders/:folderId/files/upload-url')

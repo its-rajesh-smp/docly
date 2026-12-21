@@ -1,7 +1,7 @@
 ﻿import { expect, it, vi } from 'vitest';
 import { NotFoundException } from '@nestjs/common';
 import type { PrismaService } from '../database/prisma.service.js';
-import type { RetrieverService } from '../rag/retriever.service.js';
+import type { RetrieverService } from '../rag/retrieval/retriever.service.js';
 import { ThreadService } from './thread.service.js';
 
 it('limits renames to the owner and folder and reports a missing thread', async () => {

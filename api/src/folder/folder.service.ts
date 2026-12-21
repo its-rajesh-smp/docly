@@ -1,10 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
-import type { CreateFolderDto } from './dto/create-folder.dto.js';
-import type { UpdateFolderDto } from './dto/update-folder.dto.js';
+import type { CreateFolderDto, UpdateFolderDto } from './folder.dto.js';
 
 @Injectable()
-export class FoldersService {
+export class FolderService {
   constructor(private readonly db: PrismaService) {}
 
   /** Inserts a folder using the database default for an omitted description. */
