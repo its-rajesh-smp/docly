@@ -38,6 +38,15 @@ export async function streamResponse<T extends { id: number }>(
     const results: unknown[] = [];
     for await (const part of stream) {
       if (part.type === 'tool-result') results.push(part.output);
+      // Invalid calls are returned to the model for correction within the step budget.
+      if (
+        part.type === 'tool-error' &&
+        part.error instanceof Error &&
+        part.error.name === 'AI_InvalidToolInputError'
+      ) {
+        console.warn('Invalid tool input', part.toolName);
+        continue;
+      }
       if (
         part.type === 'error' ||
         part.type === 'tool-error' ||

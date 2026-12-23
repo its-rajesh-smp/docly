@@ -1,6 +1,7 @@
 import { instruction, presentation } from './agent.prompts.js';
 import type { ChatOptions, Result } from '../rag.types.js';
 import type { Documents, Search } from './agent.types.js';
+import { explicitSum } from './explicit-sum.js';
 import { createSession } from './session.js';
 import { createTools } from './tools.js';
 import { streamResponse } from './response.js';
@@ -22,6 +23,12 @@ export async function runAgent<T extends { id: number }>(
 
   const session = createSession(question, search, options, documents);
   session.status('Thinking');
+  const sum = await explicitSum(session);
+  if (sum) {
+    session.status('Preparing answer');
+    options.emit?.('delta', sum.answer);
+    return sum;
+  }
   const model = google('gemini-3.5-flash-lite');
   const agent = new ToolLoopAgent({
     model,

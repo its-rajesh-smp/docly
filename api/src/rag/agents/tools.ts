@@ -12,6 +12,9 @@ export function createTools<T>(session: Session<T>): ToolSet {
   const { resolveFile, readTables, listFiles, summarize } =
     documentActions(session);
   const retrieve = createSearch(session, resolveFile);
+  const flexibleLookup = lookup.extend({
+    query: lookup.shape.query.default(question),
+  });
   return {
     ...(documents?.catalog && documents.tables
       ? {
@@ -54,7 +57,7 @@ export function createTools<T>(session: Session<T>): ToolSet {
     calculate_from_documents: tool({
       description:
         'Retrieve and verify two document values, then compute the requested result with exact decimal arithmetic. For two operands only. Use query_table for aggregations.',
-      inputSchema: lookup.pick({
+      inputSchema: flexibleLookup.pick({
         query: true,
         queries: true,
         fileName: true,
@@ -108,19 +111,19 @@ export function createTools<T>(session: Session<T>): ToolSet {
     search_folder: tool({
       description:
         'Search selected documents for a grounded answer. Preserve identifiers and constraints.',
-      inputSchema: lookup,
+      inputSchema: flexibleLookup,
       execute: retrieve,
     }),
     search_table: tool({
       description:
         'Find a specific table row or column value using the ledger title and exact row and column labels.',
-      inputSchema: lookup.omit({ kind: true }),
+      inputSchema: flexibleLookup.omit({ kind: true }),
       execute: (args) => retrieve({ ...args, kind: 'table' }),
     }),
     read_page: tool({
       description:
         'Read evidence on an explicitly numbered page of a document.',
-      inputSchema: lookup.required({ pageNumber: true }),
+      inputSchema: flexibleLookup.required({ pageNumber: true }),
       execute: retrieve,
     }),
   };

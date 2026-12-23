@@ -24,7 +24,10 @@ export const tableQuery = z.object({
   limit: z.number().int().min(1).max(100).optional(),
   offset: z.number().int().min(0).max(10000000).optional(),
 });
-export type TableQuery = z.infer<typeof tableQuery>;
+export type TableQuery = z.infer<typeof tableQuery> & {
+  labels?: [string, string];
+  expectedRows?: number;
+};
 const sql = Prisma.sql;
 function numeric(column: string) {
   const value = sql`trim(data->>${column}::text)`;
@@ -73,6 +76,12 @@ export function buildTableQuery(
       conditions.push(sql`${numeric(f.column)} ${op} ${f.value}::numeric`);
     }
   }
+  if (q.labels) {
+    const label = sql`lower(trim(data->>${columns[0]}::text))`;
+    conditions.push(
+      sql`${label} IN (${Prisma.join(q.labels.map((s) => s.toLowerCase()))})`,
+    );
+  }
   const where = Prisma.join(conditions, ' AND ');
   const direction = order === 'desc' ? sql`DESC` : sql`ASC`;
   const page = sql`LIMIT ${limit + 1} OFFSET ${offset}`;
@@ -94,7 +103,11 @@ export function buildTableQuery(
   }[operation];
   const grouping = groupBy ? sql`GROUP BY label` : Prisma.empty;
   const label = groupBy ? sql`label` : sql`NULL::text`;
-  return sql`WITH selected AS (SELECT ${group} AS label,${value} AS v FROM document_table_rows WHERE ${where})
+  const distinctRows = q.labels
+    ? sql`HAVING count(DISTINCT label)=2`
+    : Prisma.empty;
+  const key = q.labels ? sql`lower(trim(data->>${columns[0]}::text))` : group;
+  return sql`WITH selected AS (SELECT ${key} AS label,${value} AS v FROM document_table_rows WHERE ${where})
  SELECT ${label} AS label, ${fn}::text AS result, count(*)::int AS matched,count(v)::int AS used
- FROM selected ${grouping} ORDER BY ${fn} ${direction} NULLS LAST,1 ${page}`;
+ FROM selected ${grouping} ${distinctRows} ORDER BY ${fn} ${direction} NULLS LAST,1 ${page}`;
 }

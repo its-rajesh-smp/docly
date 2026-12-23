@@ -120,6 +120,15 @@ export async function renderTables(
     const stmt = buildTableQuery(file.id, position, columns, q);
     if (!stmt) return null;
     const results = await db.$queryRaw<Row[]>(stmt);
+    if (
+      q.expectedRows !== undefined &&
+      (results[0]?.used !== q.expectedRows ||
+        results[0]?.matched !== q.expectedRows)
+    ) {
+      sections.push('Could not verify every requested numeric row.');
+      continue;
+    }
+    if (q.labels) sections.push('Rows: ' + q.labels.join(', '));
     const limit = q.limit ?? 50;
     const rows = results.slice(0, limit);
     const agg = q.operation !== 'rows';
