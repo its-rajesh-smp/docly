@@ -1,25 +1,26 @@
-import type { Env } from '../config/env.js';
-import { ConfigService } from '@nestjs/config';
 import {
-  Injectable,
-  ConflictException,
-  ServiceUnavailableException,
-  OnModuleDestroy,
-} from '@nestjs/common';
-import {
-  S3Client,
-  ListObjectVersionsCommand,
-  PutObjectCommand,
-  HeadObjectCommand,
-  GetObjectCommand,
   DeleteObjectCommand,
+  DeleteObjectsCommand,
+  GetObjectCommand,
+  HeadObjectCommand,
+  paginateListObjectsV2,
+  PutObjectCommand,
+  S3Client,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import {
+  ConflictException,
+  Injectable,
+  ServiceUnavailableException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { Env } from '../config/env.js';
 
 type FileMetadata = { contentType: string; size: number };
+const S3_TIMEOUT = 300; // seconds
 
 @Injectable()
-export class S3Service implements OnModuleDestroy {
+export class S3Service {
   private readonly bucket: string | undefined;
   private readonly region: string | undefined;
   private readonly client: S3Client;
@@ -33,14 +34,42 @@ export class S3Service implements OnModuleDestroy {
     });
   }
 
-  /** Derive a stable storage key independent of display name. */
-  key(userId: string, folderId: string, id: string) {
-    return ['users', userId, 'folders', folderId, 'files', id].join('/');
+  /**
+   * Run an S3 operation and handle errors, throwing appropriate exceptions.
+   * @param operation
+   * @returns
+   */
+  private async run<T>(operation: () => Promise<T>): Promise<T> {
+    if (!this.bucket || !this.region)
+      throw new ServiceUnavailableException('S3 is not configured');
+    try {
+      return await operation();
+    } catch (error) {
+      if (error instanceof Error && error.name === 'NotFound')
+        throw new ConflictException('Upload not found in S3');
+      throw new ServiceUnavailableException('S3 operation failed');
+    }
   }
 
-  /** Bind the upload to one key, exact byte count, and media type. */
+  /**
+   * Generate the S3 key for a file version.
+   * @param userId
+   * @param folderId
+   * @param versionId
+   * @returns
+   */
+  key(userId: string, folderId: string, versionId: string) {
+    return ['users', userId, 'folders', folderId, 'files', versionId].join('/');
+  }
+
+  /**
+   * Generate a signed URL for uploading a file to S3.
+   * @param key
+   * @param file
+   * @returns
+   */
   async upload(key: string, file: FileMetadata) {
-    const expiresIn = 300;
+    const expiresIn = S3_TIMEOUT;
     const command = new PutObjectCommand({
       Bucket: this.bucket,
       Key: key,
@@ -65,6 +94,11 @@ export class S3Service implements OnModuleDestroy {
     };
   }
 
+  /**
+   * Read an object from S3 into memory.
+   * @param key
+   * @returns
+   */
   async read(key: string) {
     return this.run(async () => {
       const { Body } = await this.client.send(
@@ -75,10 +109,42 @@ export class S3Service implements OnModuleDestroy {
     });
   }
 
+  /**
+   * Delete all extracted images for a file in S3.
+   * @param key
+   */
   async removeImages(key: string) {
-    await this.purge(key + '/images/', true);
+    await this.run(async () => {
+      const pages = paginateListObjectsV2(
+        { client: this.client, pageSize: 1000 },
+        { Bucket: this.bucket, Prefix: key + '/images/' },
+      );
+
+      for await (const page of pages) {
+        if (!page.Contents?.length) continue;
+
+        const objects = page.Contents.map(({ Key }) => ({ Key }));
+        const result = await this.client.send(
+          new DeleteObjectsCommand({
+            Bucket: this.bucket,
+            Delete: { Objects: objects, Quiet: true },
+          }),
+        );
+
+        // S3 can report individual failures even when the request succeeds.
+        if (result.Errors?.length) {
+          throw new Error('Some extracted images could not be deleted');
+        }
+      }
+    });
   }
 
+  /**
+   * Write an object to S3, overwriting any existing object with the same key.
+   * @param key
+   * @param body
+   * @param contentType
+   */
   async write(key: string, body: Buffer | string, contentType: string) {
     await this.run(() =>
       this.client.send(
@@ -92,7 +158,12 @@ export class S3Service implements OnModuleDestroy {
     );
   }
 
-  /** Check S3 metadata before allowing downloads. */
+  /**
+   * Confirm that an object exists in S3 with the expected metadata.
+   * @param key
+   * @param file
+   * @returns
+   */
   async confirm(key: string, file: FileMetadata) {
     const result = await this.run(() =>
       this.client.send(
@@ -107,9 +178,14 @@ export class S3Service implements OnModuleDestroy {
     }
   }
 
-  /** Use the current display name without moving the S3 object. */
+  /**
+   * Generate a signed URL for downloading a file from S3.
+   * @param key
+   * @param name
+   * @returns
+   */
   async download(key: string, name: string) {
-    const expiresIn = 60;
+    const expiresIn = S3_TIMEOUT;
     const encoded = encodeURIComponent(name).replace(/'/g, '%27');
     const command = new GetObjectCommand({
       Bucket: this.bucket,
@@ -124,49 +200,15 @@ export class S3Service implements OnModuleDestroy {
     };
   }
 
+  /**
+   * Permanently delete one object in the unversioned bucket.
+   * @param key
+   */
   async remove(key: string) {
-    await this.purge(key, false);
-  }
-
-  private async purge(prefix: string, descendants: boolean) {
-    await this.run(async () => {
-      // Drain one page at a time. Exact keys sort before their descendants.
-      for (;;) {
-        const page = await this.client.send(
-          new ListObjectVersionsCommand({
-            Bucket: this.bucket,
-            Prefix: prefix,
-          }),
-        );
-        const entries = [
-          ...(page.Versions ?? []),
-          ...(page.DeleteMarkers ?? []),
-        ].filter((v) => descendants || v.Key === prefix);
-        if (!entries.length) return;
-        for (const { Key, VersionId } of entries) {
-          if (!Key || !VersionId) throw new Error('Missing object version');
-          await this.client.send(
-            new DeleteObjectCommand({ Bucket: this.bucket, Key, VersionId }),
-          );
-        }
-        if (!page.IsTruncated) return;
-      }
-    });
-  }
-
-  private async run<T>(operation: () => Promise<T>): Promise<T> {
-    if (!this.bucket || !this.region)
-      throw new ServiceUnavailableException('S3 is not configured');
-    try {
-      return await operation();
-    } catch (error) {
-      if (error instanceof Error && error.name === 'NotFound')
-        throw new ConflictException('Upload not found in S3');
-      throw new ServiceUnavailableException('S3 operation failed');
-    }
-  }
-
-  onModuleDestroy() {
-    this.client.destroy();
+    await this.run(() =>
+      this.client.send(
+        new DeleteObjectCommand({ Bucket: this.bucket, Key: key }),
+      ),
+    );
   }
 }

@@ -27,6 +27,9 @@ before removal so the file service can clean up storage.
 
 ## File identity
 
+Use a private, unversioned S3 bucket. Docly assigns a separate object key to every file version.
+Image cleanup requires s3:ListBucket for the users/ prefix.
+
 - A file owns the display name. A file version owns the S3 key, summary and embeddings.
 - Upload and file list responses use `id` for the file and `versionId` for the upload.
   Use the stable file ID for `replaceId`, rename and deletion. The folder list returns only active versions.
