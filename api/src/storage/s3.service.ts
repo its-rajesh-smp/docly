@@ -23,6 +23,7 @@ export class S3Service implements OnModuleDestroy {
   private readonly bucket: string | undefined;
   private readonly region: string | undefined;
   private readonly client: S3Client;
+
   constructor(config: ConfigService<Env, true>) {
     this.bucket = config.get('AWS_BUCKET_NAME', { infer: true });
     this.region = config.get('AWS_REGION', { infer: true });

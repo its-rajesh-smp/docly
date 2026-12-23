@@ -32,7 +32,7 @@ export class FolderController {
   /** Lists the signed-in user's folders, newest first. */
   @Get()
   list(@CurrentUserId() userId: string) {
-    return this.folders.list(userId);
+    return this.folders.getAll(userId);
   }
 
   /** Looks up a folder by UUID and returns HTTP 404 if it is missing. */
