@@ -44,10 +44,12 @@ export class FileService {
   /** Reserve a fresh ID only after checking the parent folder. */
   async upload(userId: string, folderId: string, dto: UploadFileDto) {
     await this.folder.assertExists(userId, folderId);
+
     const id = uuidv4();
     const s3Key = this.s3.key(userId, folderId, id);
     const signed = await this.s3.upload(s3Key, dto);
     const scope = { userId, folderId };
+
     const file = await this.db.$transaction(async (tx) => {
       const existing = await tx.file.findFirst({
         where: {
@@ -95,23 +97,23 @@ export class FileService {
     return { file, ...signed };
   }
 
+  /**
+   * List all files in a folder for the specified user, returning only the latest version of each file.
+   * @param userId
+   * @param folderId
+   * @returns
+   */
   async list(userId: string, folderId: string) {
     await this.folder.assertExists(userId, folderId);
-    const files = await this.db.file.findMany({
-      where: { userId, folderId },
-      select: {
-        versions: {
-          select: versionFields,
-          // Prefer the active version while a replacement is still pending.
-          orderBy: [{ isActive: 'desc' }, { version: 'desc' }],
-        },
+
+    return this.db.fileVersion.findMany({
+      where: {
+        userId,
+        folderId,
+        isActive: true,
       },
+      select: versionFields,
       orderBy: { createdAt: 'desc' },
-    });
-    return files.flatMap(({ versions }) => {
-      const [current, ...history] = versions;
-      if (!current) return [];
-      return [{ ...present(current), versions: history.map(present) }];
     });
   }
 
@@ -164,18 +166,38 @@ export class FileService {
     );
   }
 
-  async download(userId: string, id: string) {
-    const version = await this.findVersionOrThrow(userId, id);
-    if (!version.uploadedAt) throw new ConflictException('Upload is pending');
+  /**
+   * Create a download URL for a completed file version.
+   * @param userId The owner of the file.
+   * @param versionId The version to download.
+   */
+  async download(userId: string, versionId: string) {
+    const version = await this.findVersionOrThrow(userId, versionId);
+
+    if (!version.uploadedAt) {
+      throw new ConflictException('Upload is pending');
+    }
+
     return this.s3.download(version.s3Key, version.file.name);
   }
 
+  /**
+   * Rename a file for the specified user and file ID, ensuring no name conflicts within the same folder.
+   * @param userId
+   * @param fileId
+   * @param name
+   * @returns
+   */
   async rename(userId: string, fileId: string, name: string) {
     const file = await this.db.file.findUnique({
       where: { id: fileId, userId },
       select: { folderId: true },
     });
+
     if (!file) throw new NotFoundException('File not found');
+
+    // [NOTE]: We should implement a slug based naming system to avoid conflicts and ensure unique names within a folder.
+    // For now, we check for conflicts manually.
     const conflict = await this.db.file.findFirst({
       where: {
         userId,
@@ -185,8 +207,10 @@ export class FileService {
       },
       select: { id: true },
     });
+
     if (conflict)
-      throw new ConflictException('A document with that name already exists');
+      throw new ConflictException('A document with that name already exists.');
+
     return this.db.file.update({
       where: { id: fileId, userId },
       data: { name },
@@ -239,6 +263,12 @@ export class FileService {
     });
   }
 
+  /**
+   * Find a file version by user ID and version ID, throwing a NotFoundException if it does not exist.
+   * @param userId
+   * @param id
+   * @returns
+   */
   private async findVersionOrThrow(userId: string, id: string) {
     const version = await this.db.fileVersion.findUnique({
       where: { id, userId },
