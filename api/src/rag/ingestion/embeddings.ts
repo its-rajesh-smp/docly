@@ -1,3 +1,4 @@
+import { geminiApiKey } from '../../config/env.js';
 import type { DocumentPart } from '../rag.types.js';
 import { ServiceUnavailableException } from '@nestjs/common';
 
@@ -6,7 +7,7 @@ export async function embed(
   taskType: 'RETRIEVAL_DOCUMENT' | 'RETRIEVAL_QUERY' = 'RETRIEVAL_DOCUMENT',
 ) {
   const model = 'models/gemini-embedding-001';
-  const key = process.env.GEMINI_API_KEY;
+  const key = geminiApiKey();
   if (!key) throw new ServiceUnavailableException('Gemini is not configured');
   const rows = [];
   for (let start = 0; start < parts.length; start += 32) {

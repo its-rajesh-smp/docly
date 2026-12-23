@@ -137,14 +137,12 @@ export class FileService {
       for (const { position, data } of tables) {
         for (let start = 0; start < data.length; start += 500) {
           await tx.documentTableRow.createMany({
-            data: data
-              .slice(start, start + 500)
-              .map((row, index) => ({
-                fileId: id,
-                position,
-                rowNumber: start + index + 1,
-                data: row,
-              })),
+            data: data.slice(start, start + 500).map((row, index) => ({
+              fileId: id,
+              position,
+              rowNumber: start + index + 1,
+              data: row,
+            })),
           });
         }
       }

@@ -1,3 +1,4 @@
+import { geminiApiKey } from '../../config/env.js';
 import { Logger } from '@nestjs/common';
 const weights = { vector: 0.6, coverage: 0.2, numeric: 0.1, proximity: 0.1 };
 const stop = new Set(
@@ -72,7 +73,7 @@ export async function decisionRerank<T extends Candidate>(
   question: string,
   candidates: T[],
 ) {
-  const key = process.env.GEMINI_API_KEY;
+  const key = geminiApiKey();
   if (!key || candidates.length <= 8) return rerank(question, candidates);
   try {
     const documents = candidates.map((hit, index) => ({

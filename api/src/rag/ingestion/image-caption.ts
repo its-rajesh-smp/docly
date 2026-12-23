@@ -1,3 +1,4 @@
+import { geminiApiKey } from '../../config/env.js';
 import { IMAGE_CAPTION_PROMPT, TABLE_SUMMARY_PROMPT } from '../rag.prompts.js';
 import { Logger, ServiceUnavailableException } from '@nestjs/common';
 
@@ -36,7 +37,7 @@ export async function generate(
   operation: string,
   instruction?: string,
 ) {
-  const key = process.env.GEMINI_API_KEY;
+  const key = geminiApiKey();
   if (!key) throw new ServiceUnavailableException('Gemini is not configured');
   try {
     const response = await fetch(

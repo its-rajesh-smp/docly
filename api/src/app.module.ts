@@ -1,3 +1,5 @@
+import { ConfigModule } from '@nestjs/config';
+import { validateEnv } from './config/env.js';
 import { HealthController } from './health/health.controller.js';
 import { ChatModule } from './chat/chat.module.js';
 import { ThreadModule } from './thread/thread.module.js';
@@ -11,7 +13,14 @@ import { FolderModule } from './folder/folder.module.js';
 
 @Module({
   controllers: [HealthController],
-  imports: [AuthModule, FolderModule, FileModule, ThreadModule, ChatModule],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
+    AuthModule,
+    FolderModule,
+    FileModule,
+    ThreadModule,
+    ChatModule,
+  ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },
     { provide: APP_INTERCEPTOR, useClass: RequestTimingInterceptor },

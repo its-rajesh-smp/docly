@@ -1,3 +1,4 @@
+import { geminiApiKey } from '../../config/env.js';
 import { instruction, presentation } from './agent.prompts.js';
 import type { ChatOptions, Result } from '../rag.types.js';
 import type { Documents, Search } from './agent.types.js';
@@ -16,7 +17,7 @@ export async function runAgent<T extends { id: number }>(
   options: ChatOptions = {},
   documents?: Documents<T>,
 ): Promise<Result<T>> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = geminiApiKey();
   if (!apiKey)
     throw new ServiceUnavailableException('Gemini is not configured');
   const google = createGoogleGenerativeAI({ apiKey });

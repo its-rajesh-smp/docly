@@ -1,3 +1,5 @@
+import type { Env } from '../config/env.js';
+import { ConfigService } from '@nestjs/config';
 import {
   Injectable,
   ConflictException,
@@ -18,11 +20,17 @@ type FileMetadata = { contentType: string; size: number };
 
 @Injectable()
 export class S3Service implements OnModuleDestroy {
-  private readonly bucket = process.env.AWS_BUCKET_NAME;
-  private readonly client = new S3Client({
-    region: process.env.AWS_REGION,
-    requestChecksumCalculation: 'WHEN_REQUIRED',
-  });
+  private readonly bucket: string | undefined;
+  private readonly region: string | undefined;
+  private readonly client: S3Client;
+  constructor(config: ConfigService<Env, true>) {
+    this.bucket = config.get('AWS_BUCKET_NAME', { infer: true });
+    this.region = config.get('AWS_REGION', { infer: true });
+    this.client = new S3Client({
+      region: this.region,
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+    });
+  }
 
   /** Derive a stable storage key independent of display name. */
   key(userId: string, folderId: string, id: string) {
@@ -146,7 +154,7 @@ export class S3Service implements OnModuleDestroy {
   }
 
   private async run<T>(operation: () => Promise<T>): Promise<T> {
-    if (!this.bucket || !process.env.AWS_REGION)
+    if (!this.bucket || !this.region)
       throw new ServiceUnavailableException('S3 is not configured');
     try {
       return await operation();
