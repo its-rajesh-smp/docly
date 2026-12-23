@@ -6,7 +6,7 @@ export function useFolderChat(
   thread: Transcript | undefined,
   save: (thread: Transcript) => void,
 ) {
-  const history = thread?.turns ?? []
+  const history = thread?.messages ?? []
   const [draft, setDraft] = useState("")
   const [error, setError] = useState("")
   const [pending, setPending] = useState<{
@@ -23,10 +23,12 @@ export function useFolderChat(
     },
     [],
   )
-  async function send(index = history.length, edited?: string) {
+  async function send(target = history.length, edited?: string) {
+    // Retrying an AI message shows its question while the new response streams.
+    const index = history[target]?.role === "AI" ? target - 1 : target
     const retry = index < history.length
     const question = retry
-      ? (edited ?? history[index].question).trim()
+      ? (edited ?? history[index].body).trim()
       : draft.trim()
     if (!question || active.current) return
     const controller = new AbortController()
@@ -46,7 +48,7 @@ export function useFolderChat(
         retry
           ? edited !== undefined
             ? { editId: history[index].id }
-            : { regenerateId: history[index].id }
+            : { regenerateId: history[target].id }
           : undefined,
         controller.signal,
         update,
@@ -54,9 +56,8 @@ export function useFolderChat(
       if (!controller.signal.aborted)
         save({
           id: result.threadId,
-          name: thread?.name ?? question.slice(0, 70),
-          revision: result.revision,
-          turns: [...history.slice(0, index), result],
+          title: thread?.title ?? question.slice(0, 70),
+          messages: [...history.slice(0, index), ...result.messages],
         })
     } catch {
       if (active.current !== controller) return
@@ -87,8 +88,8 @@ export function useFolderChat(
       thread &&
       save({
         ...thread,
-        turns: history.map((turn, i) =>
-          i === index ? { ...turn, rating } : turn,
+        messages: history.map((message, i) =>
+          i === index ? { ...message, rating } : message,
         ),
       }),
   }

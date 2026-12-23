@@ -41,42 +41,42 @@ export class FileController {
   }
 
   /** Validate a completed upload against S3. */
-  @Post('files/:id/complete')
+  @Post('file-versions/:versionId/complete')
   @HttpCode(200)
   complete(
     @CurrentUserId() userId: string,
-    @Param('id', ParseUUIDPipe) id: string,
+    @Param('versionId', ParseUUIDPipe) versionId: string,
   ) {
-    return this.files.complete(userId, id);
+    return this.files.complete(userId, versionId);
   }
 
   /** Request an S3 GET URL. */
-  @Get('files/:id/download-url')
+  @Get('file-versions/:versionId/download-url')
   @Header('Cache-Control', 'no-store')
   download(
     @CurrentUserId() userId: string,
-    @Param('id', ParseUUIDPipe) id: string,
+    @Param('versionId', ParseUUIDPipe) versionId: string,
   ) {
-    return this.files.download(userId, id);
+    return this.files.download(userId, versionId);
   }
 
   /** Change a file's display name. */
-  @Patch('files/:id')
+  @Patch('files/:fileId')
   rename(
     @CurrentUserId() userId: string,
-    @Param('id', ParseUUIDPipe) id: string,
+    @Param('fileId', ParseUUIDPipe) fileId: string,
     @Body() dto: RenameFileDto,
   ) {
-    return this.files.rename(userId, id, dto.name);
+    return this.files.rename(userId, fileId, dto.name);
   }
 
   /** Remove a file and its metadata. */
-  @Delete('files/:id')
+  @Delete('files/:fileId')
   @HttpCode(204)
   remove(
     @CurrentUserId() userId: string,
-    @Param('id', ParseUUIDPipe) id: string,
+    @Param('fileId', ParseUUIDPipe) fileId: string,
   ) {
-    return this.files.remove(userId, id);
+    return this.files.remove(userId, fileId);
   }
 }

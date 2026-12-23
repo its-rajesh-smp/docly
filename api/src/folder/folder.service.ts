@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
 import type { CreateFolderDto, UpdateFolderDto } from './folder.dto.js';
-import { Prisma } from '../generated/prisma/browser.js';
 
 @Injectable()
 export class FolderService {
@@ -52,19 +51,6 @@ export class FolderService {
       select: { id: true },
     });
     if (!folder) throw new NotFoundException('Folder not found');
-  }
-
-  /**
-   * Locks a folder for the specified user and folder ID.
-   * @param tx
-   * @param userId
-   * @param id
-   */
-  async lock(tx: Prisma.TransactionClient, userId: string, id: string) {
-    await tx.folder.update({
-      where: { id, userId },
-      data: { fileRevision: { increment: 1 } },
-    });
   }
 
   /**

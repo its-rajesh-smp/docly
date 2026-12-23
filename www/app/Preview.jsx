@@ -1,35 +1,29 @@
 ﻿"use client";
 import { useState } from "react";
-import { Layers, FileText, ArrowUpRight, BookOpen } from "lucide-react";
+import { Layers, FileText } from "lucide-react";
 const examples = [
   [
     "Water clarity",
     "Which site had the clearest water?",
     "North Cove had the clearest water. Visibility reached 8.2 metres there, compared with 5.6 metres at East Bay.",
     "Water samples.pdf",
-    4,
-    "Visibility (m) · North Cove 8.2 · East Bay 5.6",
   ],
   [
     "Fieldwork",
     "When did the team visit North Cove?",
     "The team arrived at North Cove at 7:30 am on June 12, just before low tide.",
     "Field notes.pdf",
-    2,
-    "June 12 · 07:30 · Arrived at North Cove before low tide.",
   ],
   [
     "Survey goals",
     "Why were these sites selected?",
     "The researchers wanted to compare a sheltered cove with an exposed bay.",
     "Survey brief.pdf",
-    1,
-    "Compare water clarity at two sites with different levels of exposure to waves.",
   ],
 ];
 export default function Preview() {
   const [index, choose] = useState(0);
-  const [, question, answer, file, page, excerpt] = examples[index];
+  const [, question, answer] = examples[index];
   return (
     <figure aria-label="Interactive sample folder chat">
       <figcaption>Try a sample question</figcaption>
@@ -62,14 +56,6 @@ export default function Preview() {
             <strong>Chat with files</strong>
             <p className="question">{question}</p>
             <p>{answer}</p>
-            <details className="source">
-              <summary>
-                <BookOpen size={16} />
-                {file} · p. {page}
-                <ArrowUpRight size={15} />
-              </summary>
-              <p>{excerpt}</p>
-            </details>
           </div>
         </div>
       </div>

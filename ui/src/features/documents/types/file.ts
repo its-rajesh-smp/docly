@@ -1,5 +1,8 @@
 ﻿export interface DriveFile {
+  /** Stable across all uploads of the same file. */
   id: string
+  versionId: string
+  isActive: boolean
   name: string
   version: number
   versions?: DriveFile[]

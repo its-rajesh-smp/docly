@@ -8,22 +8,15 @@ datasource db {
   provider = "postgresql"
 }
 
-model Folder {
-  fileRevision Int @default(0)
-  threads ChatThread[]
-  feedback ChatFeedback[]
-  files       File[]
-  id          String   @id @default(uuid()) @db.Uuid
-  name        String   @db.VarChar(150)
-  description String   @default("") @db.VarChar(500)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+enum MessageRole {
+  HUMAN
+  AI
+}
 
-  userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId, createdAt])
-  @@map("folders")
+enum ChunkType {
+  TEXT
+  TABLE
+  IMAGE
 }
 
 model User {
@@ -31,110 +24,151 @@ model User {
   name      String?
   email     String   @unique
   password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
   folders   Folder[]
 
   @@map("users")
 }
 
-model File {
-  documentId String @default(uuid()) @db.Uuid
-  version Int @default(1)
-  active Boolean @default(false)
-  @@unique([documentId,version])
-  summary DocumentSummary?
-  embeddings DocumentEmbedding[]
-  id          String    @id @default(uuid()) @db.Uuid
-  folderId    String    @db.Uuid
-  folder      Folder    @relation(fields: [folderId], references: [id], onDelete: Restrict)
-  name        String    @db.VarChar(255)
-  contentType String
-  size        Int
-  uploadedAt  DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+model Folder {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  name        String   @db.VarChar(150)
+  description String   @default("") @db.VarChar(500)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
 
-  @@index([folderId, createdAt])
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files   File[]
+  threads ChatThread[]
+
+  @@unique([id, userId])
+  @@index([userId, createdAt])
+  @@map("folders")
+}
+
+/// The initial SQL migration enforces case-insensitive names within each folder.
+model File {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  folderId  String   @map("folder_id") @db.Uuid
+  name      String   @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  folder Folder @relation(fields: [folderId, userId], references: [id, userId], onDelete: Restrict)
+
+  versions FileVersion[]
+
+  @@unique([id, userId, folderId])
+  @@index([userId, folderId])
   @@map("files")
 }
 
-model DocumentEmbedding {
-  tableRows DocumentTableRow[]
-  fileId String @db.Uuid
-  file File @relation(fields: [fileId], references: [id], onDelete: Cascade)
-  position Int
-  kind String
-  content String
-  metadata Json
-  embedding Unsupported("vector(768)")
+/// The initial SQL migration enforces one active version per file.
+model FileVersion {
+  id          String    @id @default(uuid()) @db.Uuid
+  fileId      String    @map("file_id") @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  folderId    String    @map("folder_id") @db.Uuid
+  version     Int
+  s3Key       String    @unique @map("s3_key")
+  contentType String    @map("content_type")
+  size        Int
+  isActive    Boolean   @default(false) @map("is_active")
+  summary     String?
+  uploadedAt  DateTime? @map("uploaded_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
 
-  @@id([fileId, position])
-  @@map("document_embeddings")
-}
+  file       File                @relation(fields: [fileId, userId, folderId], references: [id, userId, folderId], onDelete: Cascade)
+  embeddings DocumentEmbedding[]
 
-model ChatFeedback {
-  turnId String? @unique @db.Uuid
-  turn ChatTurn? @relation(fields:[turnId],references:[id],onDelete:Cascade)
-  id String @id @default(uuid()) @db.Uuid
-  folderId String @db.Uuid
-  folder Folder @relation(fields:[folderId], references:[id], onDelete:Cascade)
-  positive Boolean
-  details String
-  question String
-  answer String
-  createdAt DateTime @default(now())
-
-  @@index([folderId])
-  @@map("chat_feedback")
+  @@unique([id, userId, folderId])
+  @@unique([fileId, version])
+  @@index([userId, folderId, isActive])
+  @@map("file_versions")
 }
 
 model ChatThread {
-  id String @id @default(uuid()) @db.Uuid
-  folderId String @db.Uuid
-  folder Folder @relation(fields:[folderId],references:[id],onDelete:Cascade)
-  name String @db.VarChar(150)
-  revision Int @default(0)
-  updatedAt DateTime @updatedAt
-  turns ChatTurn[]
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  folderId  String   @map("folder_id") @db.Uuid
+  title     String   @db.VarChar(150)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  @@index([folderId,updatedAt])
+  folder Folder @relation(fields: [folderId, userId], references: [id, userId], onDelete: Cascade)
+
+  messages ChatMessage[]
+
+  @@unique([id, userId, folderId])
+  @@index([userId, folderId, updatedAt])
   @@map("chat_threads")
 }
 
-model ChatTurn {
-  sourceIds String[] @default([]) @db.Uuid
-  outdated Boolean @default(false)
-  id String @id @default(uuid()) @db.Uuid
-  threadId String @db.Uuid
-  thread ChatThread @relation(fields:[threadId],references:[id],onDelete:Cascade)
-  position Int
-  question String
-  answer String
-  citations Json
+model ChatMessage {
+  id            String      @id @default(uuid()) @db.Uuid
+  threadId      String      @map("thread_id") @db.Uuid
+  userId        String      @map("user_id") @db.Uuid
+  folderId      String      @map("folder_id") @db.Uuid
+  role          MessageRole
+  body          String
+  orderIndex    Int         @map("order_index")
+  sourceFileIds String[]    @default([]) @map("source_file_ids") @db.Uuid
+  isOutdated    Boolean     @default(false) @map("is_outdated")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  thread   ChatThread    @relation(fields: [threadId, userId, folderId], references: [id, userId, folderId], onDelete: Cascade)
   feedback ChatFeedback?
 
-  @@unique([threadId,position])
-  @@map("chat_turns")
+  @@unique([threadId, orderIndex])
+  @@index([userId, folderId])
+  @@index([sourceFileIds], type: Gin)
+  @@map("chat_messages")
 }
 
-model DocumentSummary {
-  fileId    String   @id @db.Uuid
-  file      File     @relation(fields: [fileId], references: [id], onDelete: Cascade)
-  answer    String
-  citations Json
-  updatedAt DateTime @updatedAt
+model ChatFeedback {
+  id         String   @id @default(uuid()) @db.Uuid
+  messageId  String   @unique @map("message_id") @db.Uuid
+  isPositive Boolean  @map("is_positive")
+  feedback   String?
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
 
-  @@map("document_summaries")
+  message ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@map("chat_feedback")
+}
+
+model DocumentEmbedding {
+  id            String                     @id @default(uuid()) @db.Uuid
+  fileVersionId String                     @map("file_version_id") @db.Uuid
+  userId        String                     @map("user_id") @db.Uuid
+  folderId      String                     @map("folder_id") @db.Uuid
+  chunkIndex    Int                        @map("chunk_index")
+  chunkType     ChunkType                  @map("chunk_type")
+  content       String
+  metadata      Json                       @db.JsonB
+  embedding     Unsupported("vector(768)")
+
+  fileVersion FileVersion        @relation(fields: [fileVersionId, userId, folderId], references: [id, userId, folderId], onDelete: Cascade)
+  tableRows   DocumentTableRow[]
+
+  @@unique([fileVersionId, chunkIndex])
+  @@index([userId, folderId, chunkType])
+  @@map("document_embeddings")
 }
 
 model DocumentTableRow {
-  fileId String @db.Uuid
-  position Int
-  rowNumber Int
-  data Json @db.JsonB
-  embedding DocumentEmbedding @relation(fields: [fileId, position], references: [fileId, position], onDelete: Cascade)
+  id          String            @id @default(uuid()) @db.Uuid
+  embeddingId String            @map("embedding_id") @db.Uuid
+  rowNumber   Int               @map("row_number")
+  data        Json              @db.JsonB
+  embedding   DocumentEmbedding @relation(fields: [embeddingId], references: [id], onDelete: Cascade)
 
-  @@id([fileId, position, rowNumber])
+  @@unique([embeddingId, rowNumber])
   @@map("document_table_rows")
 }

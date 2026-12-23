@@ -52,9 +52,17 @@ it('does not broaden a missing file request to the whole folder', async () => {
   expect(session.finished()).toBe(true);
 });
 
-it('retains the verified answer when synthesis drops a citation', () => {
-  const verified = { answer: 'Total [1]', citations: [{ id: 1 }] };
+it('retains the verified answer when synthesis changes the quarter', () => {
+  const verified = {
+    answer: 'Q1 2025 total',
+    sourceFileIds: ['report'],
+  };
   expect(
-    validateAnswer('Total', 'What is the total?', 'total', verified),
+    validateAnswer(
+      'Q2 2025 total',
+      'What is the Q1 2025 total?',
+      'total',
+      verified,
+    ),
   ).toEqual(verified);
 });

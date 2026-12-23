@@ -21,7 +21,7 @@ type Row = {
   matched: number;
   used: number;
 };
-function line(values: unknown[]) {
+function line(values: (string | number | null)[]) {
   return (
     '| ' +
     values
@@ -40,21 +40,20 @@ export async function tableCatalog(
   folderId: string,
   name: string,
 ) {
-  const file = await db.file.findFirst({
+  const file = await db.fileVersion.findFirst({
     where: {
       folderId,
-      folder: { userId },
-      name,
-      active: true,
+      userId,
+      file: { name },
+      isActive: true,
       uploadedAt: { not: null },
     },
     select: {
-      id: true,
-      name: true,
+      fileId: true,
       embeddings: {
-        where: { kind: 'table' },
-        orderBy: { position: 'asc' },
-        select: { position: true, metadata: true },
+        where: { chunkType: 'TABLE' },
+        orderBy: { chunkIndex: 'asc' },
+        select: { id: true, metadata: true },
       },
     },
   });
@@ -62,10 +61,16 @@ export async function tableCatalog(
   const tables = file.embeddings.flatMap((e, i) => {
     const m = metadata.safeParse(e.metadata);
     return m.success
-      ? [{ ...m.data, position: e.position, tableNumber: i + 1 }]
+      ? [
+          {
+            ...m.data,
+            embeddingId: e.id,
+            tableNumber: i + 1,
+          },
+        ]
       : [];
   });
-  return { id: file.id, name, tables };
+  return { id: file.fileId, name, tables };
 }
 
 export async function renderTables(
@@ -75,7 +80,7 @@ export async function renderTables(
   filter: TableFilter,
   query?: TableQuery,
 ) {
-  const citations = [];
+  let matched = false;
   const sections = [
     file.name +
       ' contains **' +
@@ -85,31 +90,14 @@ export async function renderTables(
       '**.',
   ];
   for (const table of file.tables) {
-    const { columns, position, pageNumber, tableNumber, rowCount } = table;
+    const { columns, pageNumber, tableNumber, rowCount } = table;
     if (
       (filter.tableNumber && tableNumber !== filter.tableNumber) ||
       (filter.pageNumber && pageNumber !== filter.pageNumber)
     )
       continue;
-    const id: number = citations.length + 1;
-    citations.push({
-      id,
-      fileId: file.id,
-      fileName: file.name,
-      position,
-      kind: 'table' as const,
-      pageNumber: pageNumber ?? null,
-    });
-    sections.push(
-      '### Table ' +
-        tableNumber +
-        (pageNumber ? ' � Page ' + pageNumber : '') +
-        ' � ' +
-        rowCount +
-        ' rows [' +
-        id +
-        ']',
-    );
+    matched = true;
+    sections.push(`### Table ${tableNumber} - ${rowCount} rows`);
     if (!show) continue;
     const q: TableQuery = query ?? {
       operation: 'rows',
@@ -117,7 +105,7 @@ export async function renderTables(
       offset: filter.offset,
       limit: 100,
     };
-    const stmt = buildTableQuery(file.id, position, columns, q);
+    const stmt = buildTableQuery(table.embeddingId, columns, q);
     if (!stmt) return null;
     const results = await db.$queryRaw<Row[]>(stmt);
     if (
@@ -173,7 +161,7 @@ export async function renderTables(
         'More results available at offset ' + ((q.offset ?? 0) + limit) + '.',
       );
   }
-  if (!citations.length && file.tables.length)
+  if (!matched && file.tables.length)
     sections.push('No table matches that selection.');
-  return { answer: sections.join('\n\n'), citations };
+  return { answer: sections.join('\n\n'), sourceFileIds: [file.id] };
 }

@@ -6,10 +6,10 @@ Open this directory in Bruno and select Local. Set email and the secret password
 
 Requests 9 through 16 use your configured S3 bucket. The sample uploads the five ASCII bytes `hello` without a newline. For another file, change the metadata and send the raw bytes as a binary body. Use the exact size in bytes, Content-Type and If-None-Match headers. Do not send a Docly bearer token to S3.
 
-1. Request an upload URL. It expires in five minutes. Each request creates a new pending file.
+1. Request an upload URL. It expires in five minutes. Each request creates a pending version. Same-name uploads reuse the file ID.
 2. PUT the bytes directly to S3, then call Complete upload. A null uploadedAt means the file is pending.
 3. Request a download URL and GET it within one minute. Treat signed URLs as private and do not save them in the collection.
-4. Delete the file before deleting the folder. Delete abandoned pending entries explicitly.
+4. Delete the file before deleting the folder. Deleting a file removes every version, including any pending uploads.
 
 Allowed types are PDF, DOCX, XLSX, TXT and CSV up to 50 MiB. Content type is declared metadata. The API does not inspect file contents.
 

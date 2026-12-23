@@ -4,7 +4,7 @@
   FolderOpen,
   Layers,
   MessagesSquare,
-  BookOpen,
+  ChartColumn,
   Plus,
 } from "lucide-react";
 import Preview from "./Preview";
@@ -26,10 +26,10 @@ const features = [
     "Compare details from text, tables and images in the same folder.",
   ],
   [
-    BookOpen,
-    "Check",
-    "the source",
-    "Use the file name and page number in a citation to check the original wording.",
+    ChartColumn,
+    "Compare",
+    "the numbers",
+    "Ask how measurements differ across sites, dates or reports.",
   ],
 ];
 const questions = [
@@ -42,8 +42,8 @@ const questions = [
     "Yes. Open the folder and use the download action beside the file.",
   ],
   [
-    "How do I check an answer?",
-    "Look for the sources under the reply. Open the cited file and check the page when one is listed.",
+    "Can I ask a follow-up question?",
+    "Yes. Keep chatting in the same thread to build on your earlier questions.",
   ],
 ];
 function Start() {
@@ -68,21 +68,18 @@ export default function Home() {
           <h1>
             Ask your files.
             <br />
-            Find the <span>source.</span>
+            Find <span>answers.</span>
           </h1>
           <p>
-            Chat with a folder of documents and see where each answer comes
-            from.
+            Explore text, tables and images across the documents in a folder.
           </p>
           <Start />
           <Preview />
         </section>
         <section id="features">
           <div className="badge">How it works</div>
-          <h2>From folder to footnote</h2>
-          <p className="intro">
-            Keep the question, the answer and the evidence together.
-          </p>
+          <h2>From folder to conversation</h2>
+          <p className="intro">Keep your files and conversations together.</p>
           <div className="cards">
             {features.map(([Icon, verb, title, copy], i) => (
               <article key={verb}>
@@ -115,7 +112,8 @@ export default function Home() {
                   ) : (
                     <div className="excerpt">
                       <FileText />
-                      Water samples.pdf ? 4<hr />
+                      Visibility in metres
+                      <hr />
                       North Cove<mark>8.2 m</mark>
                       <hr />
                       East Bay<mark>5.6 m</mark>

@@ -31,7 +31,7 @@ export function DocumentList({ files, select, act, active, replace }: Props) {
                 {file.size < 1048576
                   ? Math.ceil(file.size / 1024) + " KB"
                   : (file.size / 1048576).toFixed(1) + " MB"}
-                {" ? "}
+                {" / "}
                 {file.versions?.length ? (
                   <Popover.Root>
                     <Popover.Trigger
@@ -39,6 +39,9 @@ export function DocumentList({ files, select, act, active, replace }: Props) {
                       aria-label={"Version history for " + file.name}
                     >
                       v{file.version}
+                      {file.isActive &&
+                        file.versions.some((v) => !v.uploadedAt) &&
+                        " / Pending upload"}
                     </Popover.Trigger>
                     <Popover.Portal>
                       <Popover.Content
@@ -52,29 +55,38 @@ export function DocumentList({ files, select, act, active, replace }: Props) {
                         <ul className="max-h-[45dvh] divide-y overflow-auto">
                           {[file, ...file.versions].map((v) => (
                             <li
-                              key={v.id}
+                              key={v.versionId}
                               className="flex items-center justify-between gap-2 py-2"
                             >
                               <div>
                                 Version {v.version}{" "}
-                                {v.id === file.id && (
+                                {v.isActive && (
                                   <span className="text-xs text-muted-foreground">
                                     {" "}
-                                    ? Current
+                                    Current
                                   </span>
                                 )}
                                 <div className="text-xs text-muted-foreground">
-                                  {v.uploadedAt &&
-                                    new Date(v.uploadedAt).toLocaleString()}
+                                  {v.uploadedAt
+                                    ? new Date(v.uploadedAt).toLocaleString()
+                                    : "Pending"}
                                 </div>
                               </div>
                               <button
                                 disabled={!!active}
                                 className="rounded-lg p-2 hover:bg-muted"
-                                aria-label={"Download version " + v.version}
+                                aria-label={
+                                  (v.uploadedAt ? "Download" : "Verify") +
+                                  " version " +
+                                  v.version
+                                }
                                 onClick={() => act(v)}
                               >
-                                <Download size={16} />
+                                {v.uploadedAt ? (
+                                  <Download size={16} />
+                                ) : (
+                                  <RefreshCw size={16} />
+                                )}
                               </button>
                             </li>
                           ))}

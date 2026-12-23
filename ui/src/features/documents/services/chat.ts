@@ -1,20 +1,14 @@
 ﻿import { createParser } from "eventsource-parser"
 import { api } from "@/lib/api"
 
-export type Citation = {
-  id: number
-  fileName: string
-  kind: string
-  pageNumber: number | null
-}
-export type Thread = { id: string; name: string; revision: number }
-export type Transcript = Thread & { turns: Turn[] }
-export type Turn = {
+export type Thread = { id: string; title: string }
+export type Transcript = Thread & { messages: ChatMessage[] }
+export type ChatMessage = {
   id: string
-  question: string
-  answer: string
-  citations: Citation[]
-  outdated?: boolean
+  role: "HUMAN" | "AI"
+  body: string
+  orderIndex: number
+  isOutdated: boolean
   rating?: boolean
 }
 
@@ -31,7 +25,6 @@ export async function streamChat(
     {
       question,
       threadId: thread?.id,
-      revision: thread?.revision,
       ...replacement,
     },
     {
@@ -42,7 +35,7 @@ export async function streamChat(
       headers: { Accept: "text/event-stream" },
     },
   )
-  let result: (Turn & { threadId: string; revision: number }) | undefined
+  let result: { messages: ChatMessage[]; threadId: string } | undefined
   let text = ""
   const parser = createParser({
     onEvent({ event, data }) {

@@ -38,7 +38,6 @@ export function conflictsWithQuarter(question: string, claim: string) {
 }
 export async function groundedAnswer(
   parts: object[],
-  sourceCount: number,
   question: string,
   mode: 'question' | 'summary' = 'question',
   onPartial?: () => void,
@@ -62,12 +61,7 @@ export async function groundedAnswer(
       return null;
     if (mode === 'question' && conflictsWithQuarter(question, item.claim))
       return null;
-    const ids = Array.from(item.claim.matchAll(/\[(\d+)\]/g), (m) =>
-      Number(m[1]),
-    );
-    return ids.length && ids.every((id) => id >= 1 && id <= sourceCount)
-      ? item.claim.trim()
-      : null;
+    return item.claim.trim() || null;
   });
   const accepted = claims.filter(Boolean);
   if (!accepted.length) return null;

@@ -11,12 +11,12 @@ import { ServiceUnavailableException } from '@nestjs/common';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 
 /** Coordinate document tools and stream only the public answer to the client. */
-export async function runAgent<T extends { id: number }>(
+export async function runAgent(
   question: string,
-  search: Search<T>,
+  search: Search,
   options: ChatOptions = {},
-  documents?: Documents<T>,
-): Promise<Result<T>> {
+  documents?: Documents,
+): Promise<Result> {
   const apiKey = geminiApiKey();
   if (!apiKey)
     throw new ServiceUnavailableException('Gemini is not configured');

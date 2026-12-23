@@ -7,7 +7,7 @@ import { documentActions } from './documents.js';
 import { createSearch, lookup } from './search.js';
 
 /** Expose only the capabilities supported by the current folder. */
-export function createTools<T>(session: Session<T>): ToolSet {
+export function createTools(session: Session): ToolSet {
   const { documents, question } = session;
   const { resolveFile, readTables, listFiles, summarize } =
     documentActions(session);

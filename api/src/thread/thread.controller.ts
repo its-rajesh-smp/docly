@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
 import { ThreadService } from './thread.service.js';
-import { NameDto } from './thread.dto.js';
+import { TitleDto } from './thread.dto.js';
 
 @Controller('folders/:folderId/threads')
 @UseGuards(JwtGuard)
@@ -33,9 +33,9 @@ export class ThreadController {
   create(
     @CurrentUserId() user: string,
     @Param('folderId', ParseUUIDPipe) folder: string,
-    @Body() body: NameDto,
+    @Body() body: TitleDto,
   ) {
-    return this.threads.create(user, folder, body.name);
+    return this.threads.create(user, folder, body.title);
   }
 
   @Get(':id')
@@ -54,9 +54,9 @@ export class ThreadController {
     @CurrentUserId() user: string,
     @Param('folderId', ParseUUIDPipe) folder: string,
     @Param('id', ParseUUIDPipe) id: string,
-    @Body() body: NameDto,
+    @Body() body: TitleDto,
   ) {
-    return this.threads.rename(user, folder, id, body.name);
+    return this.threads.rename(user, folder, id, body.title);
   }
 
   @Delete(':id')

@@ -3,11 +3,11 @@ import type { SearchScope } from '../retrieval/search-scope.js';
 import type { Documents, Search } from './agent.types.js';
 
 /** Each turn owns its inventory cache, search budget and evidence. */
-export function createSession<T>(
+export function createSession(
   question: string,
-  search: Search<T>,
+  search: Search,
   options: ChatOptions,
-  documents?: Documents<T>,
+  documents?: Documents,
 ) {
   const state = {
     summaryRequested: false,
@@ -15,14 +15,14 @@ export function createSession<T>(
     searchSteps: 0,
     attempts: new Set<string>(),
     originalSearch: '',
-    result: null as Result<T> | null,
+    result: null as Result | null,
     locked: undefined as SearchScope | undefined,
     emptyFolder: false,
     unavailable: false,
     failed: false,
   };
 
-  let inventory: ReturnType<Documents<T>['list']> | undefined;
+  let inventory: ReturnType<Documents['list']> | undefined;
   function files() {
     if (!documents) throw new Error('Document listing is unavailable');
     return (inventory ??= documents.list());
@@ -49,4 +49,4 @@ export function createSession<T>(
   };
 }
 
-export type Session<T> = ReturnType<typeof createSession<T>>;
+export type Session = ReturnType<typeof createSession>;

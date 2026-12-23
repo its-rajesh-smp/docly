@@ -26,7 +26,7 @@ export function FolderChat({
     useFolderChat(folderId, thread, save)
   const [edit, setEdit] = useState<{ id: string; text: string }>()
   const editing =
-    !!edit && history.some((turn) => turn.id === edit.id) && !pending
+    !!edit && history.some((message) => message.id === edit.id) && !pending
   const empty = !history.length && !pending
   const log = useRef<HTMLDivElement>(null)
   const follow = useRef(true)
@@ -50,17 +50,38 @@ export function FolderChat({
         className="min-h-0 flex-1 overflow-y-auto"
       >
         <div className="mx-auto max-w-3xl space-y-8 px-5 py-10 text-[15px] leading-7 [overflow-wrap:anywhere]">
-          {(pending
-            ? [...history.slice(0, pending.index), pending]
-            : history
-          ).map((turn, index) => (
-            <div key={index} className="space-y-3">
-              {editing && edit && "id" in turn && edit.id === turn.id ? (
+          {history.slice(0, pending?.index).map((message, index) => (
+            <div key={message.id} className="space-y-3">
+              {message.role === "AI" ? (
+                <>
+                  {message.isOutdated && (
+                    <p className="rounded-lg border bg-muted px-3 py-2 text-xs text-muted-foreground">
+                      <strong>Outdated source</strong> A file was replaced or
+                      deleted. This answer is excluded from chat memory.
+                    </p>
+                  )}
+                  <Answer answer={message.body} />
+                  <Actions
+                    folderId={folderId}
+                    message={message}
+                    disabled={!!pending || editing}
+                    retry={
+                      !pending && index === history.length - 1
+                        ? () => {
+                            follow.current = false
+                            void send(index)
+                          }
+                        : undefined
+                    }
+                    rate={(v) => rate(index, v)}
+                  />
+                </>
+              ) : editing && edit && edit.id === message.id ? (
                 <form
                   className="ml-auto flex max-w-full flex-col items-end sm:max-w-[90%]"
                   onSubmit={(event) => {
                     event.preventDefault()
-                    if (!edit.text.trim() || edit.text.trim() === turn.question)
+                    if (!edit.text.trim() || edit.text.trim() === message.body)
                       return
                     follow.current = true
                     setEdit(undefined)
@@ -84,7 +105,7 @@ export function FolderChat({
                       setEdit({ ...edit, text: event.target.value })
                     }
                   />
-                  {index < history.length - 1 && (
+                  {index < history.length - 2 && (
                     <p className="mt-2 text-right text-xs text-muted-foreground">
                       Saving will remove all later messages.
                     </p>
@@ -121,7 +142,7 @@ export function FolderChat({
                     <button
                       type="submit"
                       disabled={
-                        !edit.text.trim() || edit.text.trim() === turn.question
+                        !edit.text.trim() || edit.text.trim() === message.body
                       }
                       className="rounded-lg bg-primary px-2.5 py-1 font-medium text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground"
                     >
@@ -131,19 +152,15 @@ export function FolderChat({
                 </form>
               ) : (
                 <div className="group/message ml-auto w-fit max-w-[90%]">
-                  <p className={bubble}>
-                    {pending?.index === index
-                      ? pending.question
-                      : turn.question}
-                  </p>
-                  {!pending && !editing && "id" in turn && (
+                  <p className={bubble}>{message.body}</p>
+                  {!pending && !editing && (
                     <div className="mt-1 flex justify-end transition-opacity [@media(hover:hover)]:opacity-0 group-hover/message:opacity-100 group-focus-within/message:opacity-100">
                       <button
                         type="button"
                         aria-label="Edit message"
                         title="Edit message"
                         onClick={() =>
-                          setEdit({ id: turn.id, text: turn.question })
+                          setEdit({ id: message.id, text: message.body })
                         }
                         className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
                       >
@@ -153,47 +170,26 @@ export function FolderChat({
                   )}
                 </div>
               )}
-              {pending?.index === index ? (
-                pending.status ? (
-                  <p
-                    role="status"
-                    className="flex items-center gap-2 text-sm text-muted-foreground"
-                  >
-                    <LoaderCircle className="size-4 animate-spin" />
-                    {pending.status}...
-                  </p>
-                ) : (
-                  <Answer answer={pending.text} />
-                )
-              ) : (
-                "answer" in turn && (
-                  <>
-                    {turn.outdated && (
-                      <p className="rounded-lg border bg-muted px-3 py-2 text-xs text-muted-foreground">
-                        <strong>Outdated source</strong> ? This answer uses an
-                        older document version and is excluded from chat memory.
-                      </p>
-                    )}
-                    <Answer {...turn} />
-                    <Actions
-                      folderId={folderId}
-                      turn={turn}
-                      disabled={!!pending || editing}
-                      retry={
-                        !pending && index === history.length - 1
-                          ? () => {
-                              follow.current = false
-                              void send(index)
-                            }
-                          : undefined
-                      }
-                      rate={(v) => rate(index, v)}
-                    />
-                  </>
-                )
-              )}
             </div>
           ))}
+          {pending && (
+            <div className="space-y-3">
+              <p className={bubble + " ml-auto w-fit max-w-[90%]"}>
+                {pending.question}
+              </p>
+              {pending.status ? (
+                <p
+                  role="status"
+                  className="flex items-center gap-2 text-sm text-muted-foreground"
+                >
+                  <LoaderCircle className="size-4 animate-spin" />
+                  {pending.status}...
+                </p>
+              ) : (
+                <Answer answer={pending.text} />
+              )}
+            </div>
+          )}
         </div>
       </div>
       <div
@@ -210,7 +206,7 @@ export function FolderChat({
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {ready
-                  ? "Ask about this folder and check the sources in each reply."
+                  ? "Ask about the documents in this folder."
                   : "Ask what I can do, or add files in the sidebar to get started."}
               </p>
             </div>

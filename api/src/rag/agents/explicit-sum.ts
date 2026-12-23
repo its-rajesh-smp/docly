@@ -12,7 +12,7 @@ const catalog = z.array(
   }),
 );
 
-export async function explicitSum<T>(session: Session<T>) {
+export async function explicitSum(session: Session) {
   const { question, documents, options } = session;
   const page = explicitPage(question);
   if (!page || !documents?.catalog || !documents.tables) return;

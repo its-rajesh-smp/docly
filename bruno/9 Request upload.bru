@@ -26,5 +26,6 @@ script:post-response {
   if (res.status >= 200 && res.status < 300) {
     bru.setVar("uploadUrl", res.body.url);
     bru.setVar("fileId", res.body.file.id);
+    bru.setVar("versionId", res.body.file.versionId);
   }
 }

@@ -7,7 +7,7 @@ const inter = localFont({
 export const metadata = {
   title: "Docly — Chat with your documents",
   description:
-    "Organize documents in folders and ask questions with citations.",
+    "Organize documents in folders and ask questions across your files.",
 };
 export default function Layout({ children }) {
   return (

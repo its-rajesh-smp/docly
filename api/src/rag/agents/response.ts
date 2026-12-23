@@ -14,13 +14,13 @@ import type { Session } from './session.js';
 type Message = { role: 'user' | 'assistant'; content: string };
 
 /** Pass verified evidence through unchanged, otherwise synthesize a final reply without tools. */
-export async function streamResponse<T extends { id: number }>(
-  { question, options, documents, state, status, finished }: Session<T>,
+export async function streamResponse(
+  { question, options, documents, state, status, finished }: Session,
   model: LanguageModel,
   start: (
     messages: Message[],
   ) => Promise<AsyncIterable<TextStreamPart<ToolSet>>>,
-): Promise<Result<T>> {
+): Promise<Result> {
   const messages = (options.history ?? []).flatMap((turn) => [
     { role: 'user' as const, content: turn.question },
     { role: 'assistant' as const, content: publicAnswer(turn.answer) },
@@ -118,26 +118,19 @@ export async function streamResponse<T extends { id: number }>(
   );
 }
 
-/** Fall back to the grounded answer if synthesis changes the quarter or drops citations. */
-export function validateAnswer<T extends { id: number }>(
+/** Fall back to the grounded answer if synthesis changes the quarter. */
+export function validateAnswer(
   answer: string,
   question: string,
   originalSearch: string,
-  result: Result<T> | null,
-): Result<T> {
-  const citations = result?.citations ?? [];
-  const ids = new Set(
-    Array.from(answer.matchAll(/\[(\d+)\]/g), (m) => Number(m[1])),
-  );
+  result: Result | null,
+): Result {
   if (
     !answer ||
-    (result && conflictsWithQuarter(question + ' ' + originalSearch, answer)) ||
-    ids.size !== citations.length ||
-    citations.some((c) => !ids.has(c.id))
+    (result && conflictsWithQuarter(question + ' ' + originalSearch, answer))
   ) {
-    // Retain the already validated AI answer if rewriting lost its references.
     if (result) return { ...result, answer: publicAnswer(result.answer) };
     throw new ServiceUnavailableException('Invalid assistant response.');
   }
-  return { answer, citations };
+  return { answer, sourceFileIds: result?.sourceFileIds ?? [] };
 }

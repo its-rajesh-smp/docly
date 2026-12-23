@@ -4,12 +4,14 @@ export type ChatOptions = {
   signal?: AbortSignal;
   emit?: (event: 'status' | 'delta', value: string) => void;
 };
-export type Result<T> = { answer: string; citations: T[] };
+export type Result = { answer: string; sourceFileIds: string[] };
 
 export interface Hit {
   heading?: string;
   distance?: number;
   fileId: string;
+  /** Used to validate the storage path for extracted images. */
+  versionId: string;
   name: string;
   position: number;
   kind: 'text' | 'table' | 'image';

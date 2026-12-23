@@ -16,9 +16,9 @@ export const lookup = z.object({
 });
 
 /** Keep the original document and page scope across alternative search phrases. */
-export function createSearch<T>(
-  { question, search, options, documents, state, files, status }: Session<T>,
-  resolveFile: ReturnType<typeof documentActions<T>>['resolveFile'],
+export function createSearch(
+  { question, search, options, documents, state, files, status }: Session,
+  resolveFile: ReturnType<typeof documentActions>['resolveFile'],
 ) {
   const retrieve = async ({
     query,
@@ -88,12 +88,12 @@ export function createSearch<T>(
       throw error;
     }
     if (!state.result && !documents?.verified) status('Checking evidence');
-    return (
-      state.result ?? {
-        evidence: false,
-        status: 'Search completed. No matching evidence for this question.',
-      }
-    );
+    return state.result
+      ? { answer: state.result.answer }
+      : {
+          evidence: false,
+          status: 'Search completed. No matching evidence for this question.',
+        };
   };
   return retrieve;
 }

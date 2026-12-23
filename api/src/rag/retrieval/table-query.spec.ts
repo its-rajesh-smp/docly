@@ -26,10 +26,10 @@ it('binds table filters and rejects unknown columns and unsupported operations',
     filters: [{ column: 'Name', operator: 'eq', value: "O'Brien" }],
   };
   const q = tableQuery.parse(input);
-  const stmt = buildTableQuery('file', 2, ['Name', 'Salary'], q)!;
+  const stmt = buildTableQuery('embedding', ['Name', 'Salary'], q)!;
   expect(stmt.values).toContain("O'Brien");
   expect(stmt.text).not.toContain("O'Brien");
-  expect(buildTableQuery('file', 2, ['Name'], q)).toBeNull();
+  expect(buildTableQuery('embedding', ['Name'], q)).toBeNull();
   expect(tableQuery.safeParse({ ...input, operation: 'other' }).success).toBe(
     false,
   );

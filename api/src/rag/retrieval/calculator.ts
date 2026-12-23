@@ -155,9 +155,9 @@ async function relevantRows(text: string, question: string) {
   return rows.filter((_, i) => i < 7 || ids.includes(i)).join('\n');
 }
 
-export async function calculateFromEvidence<T extends { id: number }>(
+export async function calculateFromEvidence(
   parts: object[],
-  sources: T[],
+  sources: { id: number; fileId: string }[],
   question: string,
 ) {
   const input = await Promise.all(
@@ -192,8 +192,8 @@ export async function calculateFromEvidence<T extends { id: number }>(
   if (!plan.success) return null;
   const { left, right, operation, title, precision, unit } = plan.data;
   const used = new Set([left.source, right.source]);
-  const citations = sources.filter((s) => used.has(s.id));
-  if (citations.length !== used.size) return null;
+  const operands = sources.filter((s) => used.has(s.id));
+  if (operands.length !== used.size) return null;
   for (const item of [left, right]) {
     const evidence = parts[2 * item.source] as { text?: string };
     if (!evidence?.text) return null;
@@ -216,7 +216,7 @@ export async function calculateFromEvidence<T extends { id: number }>(
   }
   const check = await generate(
     [
-      ...citations.flatMap((s) => input.slice(2 * s.id - 1, 2 * s.id + 1)),
+      ...operands.flatMap((s) => input.slice(2 * s.id - 1, 2 * s.id + 1)),
       {
         text:
           '\nEnd of sources. Verify this plan. Answer YES or NO. ' +
@@ -245,32 +245,12 @@ export async function calculateFromEvidence<T extends { id: number }>(
           { add: '+', subtract: '-', multiply: '×', divide: '/' }[operation] +
           ' ' +
           b;
-  const refs = citations.map((c) => '[' + c.id + ']').join(' ');
   return {
-    answer:
-      title +
-      ' **' +
-      result +
-      suffix +
-      '** ' +
-      refs +
-      '\n\n' +
-      left.label +
-      ' ' +
-      a +
-      ' [' +
-      left.source +
-      ']  \n' +
-      right.label +
-      ' ' +
-      b +
-      ' [' +
-      right.source +
-      ']\n\n' +
-      expression +
-      ' = ' +
-      result +
-      (pct ? '%' : ''),
-    citations,
+    answer: [
+      `${title} **${result}${suffix}**`,
+      `${left.label} ${a}  \n${right.label} ${b}`,
+      `${expression} = ${result}${pct ? '%' : ''}`,
+    ].join('\n\n'),
+    sourceFileIds: [...new Set(operands.map((input) => input.fileId))],
   };
 }

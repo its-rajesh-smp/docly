@@ -15,7 +15,7 @@ it('limits renames to the owner and folder and reports a missing thread', async 
     service.rename('user', 'folder', 'thread', 'Name'),
   ).rejects.toThrow(NotFoundException);
   expect(updateMany).toHaveBeenCalledWith({
-    where: { id: 'thread', folderId: 'folder', folder: { userId: 'user' } },
-    data: { name: 'Name' },
+    where: { id: 'thread', folderId: 'folder', userId: 'user' },
+    data: { title: 'Name' },
   });
 });

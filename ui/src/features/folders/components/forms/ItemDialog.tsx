@@ -8,7 +8,6 @@ interface Props {
   kind: "folder" | "file" | "chat"
   name?: string
   description?: string
-  pendingFile?: boolean
   deleting?: boolean
   close: () => void
   submit: (name: string, description: string) => Promise<void>
@@ -17,7 +16,6 @@ export function ItemDialog({
   kind,
   name = "",
   description = "",
-  pendingFile,
   deleting,
   close,
   submit,
@@ -75,9 +73,7 @@ export function ItemDialog({
                   ? "The folder must have no files. Its chats will also be deleted."
                   : kind === "chat"
                     ? "This permanently removes all messages and feedback in this chat. Your files stay in the folder."
-                    : pendingFile
-                      ? "This cancels only the pending upload."
-                      : "This permanently removes all versions, linked chat exchanges and their feedback."}
+                    : "This permanently deletes all versions, including pending uploads. Chat messages and feedback stay, and affected answers are marked outdated."}
               </p>
             ) : (
               <>

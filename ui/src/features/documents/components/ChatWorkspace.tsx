@@ -44,9 +44,9 @@ export function ChatWorkspace({
   }
   function save(data: Transcript) {
     client.setQueryData(key(data.id), data)
-    const { id, name, revision } = data
+    const { id, title } = data
     client.setQueryData<Thread[]>(listKey, (old) => [
-      { id, name, revision },
+      { id, title },
       ...(old ?? []).filter((t) => t.id !== id),
     ])
     if (params.get("chat") !== id) select(id)
@@ -68,7 +68,7 @@ export function ChatWorkspace({
               size={17}
               className="shrink-0 text-muted-foreground"
             />
-            <span className="truncate">{current?.name ?? "Chats"}</span>
+            <span className="truncate">{current?.title ?? "Chats"}</span>
             {current && (
               <ChevronDown
                 size={15}
@@ -91,7 +91,7 @@ export function ChatWorkspace({
                   onSelect={() => select(t.id)}
                   className="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 outline-none focus:bg-muted"
                 >
-                  <span className="truncate">{t.name}</span>
+                  <span className="truncate">{t.title}</span>
                   {current?.id === t.id && (
                     <Check size={15} className="shrink-0" />
                   )}
@@ -102,7 +102,7 @@ export function ChatWorkspace({
         </Menu.Root>
         {current && (
           <ItemMenu
-            name={current.name}
+            name={current.title}
             editLabel="Rename"
             onSelect={setDialog}
           />
@@ -135,13 +135,13 @@ export function ChatWorkspace({
       {dialog && (
         <ItemDialog
           kind="chat"
-          name={dialog === "new" ? "" : current?.name}
+          name={dialog === "new" ? "" : current?.title}
           deleting={dialog === "delete"}
           close={() => setDialog(undefined)}
-          submit={async (name) => {
+          submit={async (title) => {
             if (dialog === "new") {
-              const { data } = await api.post<Thread>(url, { name })
-              save({ ...data, turns: [] })
+              const { data } = await api.post<Thread>(url, { title })
+              save({ ...data, messages: [] })
             } else if (current) {
               if (dialog === "delete") {
                 await api.delete(url + "/" + current.id)
@@ -150,15 +150,15 @@ export function ChatWorkspace({
                 client.setQueryData(listKey, rest)
                 select(rest[0]?.id)
               } else {
-                await api.patch(url + "/" + current.id, { name })
+                await api.patch(url + "/" + current.id, { title })
                 client.setQueryData<Transcript>(
                   key(current.id),
-                  (old) => old && { ...old, name },
+                  (old) => old && { ...old, title },
                 )
                 client.setQueryData(
                   listKey,
                   threads.map((t) =>
-                    t.id === current.id ? { ...t, name } : t,
+                    t.id === current.id ? { ...t, title } : t,
                   ),
                 )
                 select(current.id)

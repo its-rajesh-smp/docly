@@ -390,23 +390,6 @@ button[aria-pressed="true"],
   background: var(--ink);
   color: white;
 }
-.source {
-  padding: 0;
-  border: 0;
-  margin-top: 18px;
-}
-.source summary {
-  justify-content: flex-start;
-  font-size: 12px;
-  background: var(--sky);
-  padding: 8px 12px;
-  border-radius: 14px;
-  width: fit-content;
-}
-.source p {
-  border-left: 3px solid var(--accent-edge);
-  padding-left: 12px;
-}
 .files .selected {
   background: var(--sky);
   border-color: var(--accent-edge);

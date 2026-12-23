@@ -1,3 +1,4 @@
+import { storeChunks } from './store-chunks.js';
 import {
   ConflictException,
   Injectable,
@@ -10,39 +11,25 @@ import { RagService } from '../rag/rag.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 
-type FileState = { active: boolean; uploadedAt: Date | null };
+// Keep the logical file ID stable across uploads. Only storage actions need a version ID.
+const versionFields = {
+  id: true,
+  fileId: true,
+  folderId: true,
+  version: true,
+  isActive: true,
+  contentType: true,
+  size: true,
+  uploadedAt: true,
+  createdAt: true,
+  updatedAt: true,
+  file: { select: { name: true } },
+} as const;
 
-/**
- * Asserts that the file has not changed since it was last read, throwing a ConflictException if it has.
- * @param before state of the file before the operation
- * @param current state of the file, or null if it has been deleted
- */
-function assertFileUnchanged(
-  before: FileState,
-  current: FileState | null,
-): asserts current is FileState {
-  const changed =
-    !current ||
-    current.active !== before.active ||
-    Boolean(current.uploadedAt) !== Boolean(before.uploadedAt);
-
-  if (changed) {
-    throw new ConflictException('File changed. Refresh before deleting.');
-  }
-}
-
-/**
- * Throws if the file is an old version and cannot be deleted directly.
- * @param file state of the file to check
- */
-function assertNotOldVersion(file: FileState) {
-  const isOldVersion = file.uploadedAt && !file.active;
-
-  if (isOldVersion) {
-    throw new ConflictException(
-      'Delete the current document to remove its versions.',
-    );
-  }
+function present<
+  T extends { id: string; fileId: string; file: { name: string } },
+>({ id: versionId, fileId, file, ...version }: T) {
+  return { ...version, id: fileId, versionId, name: file.name };
 }
 
 @Injectable()
@@ -58,238 +45,206 @@ export class FileService {
   async upload(userId: string, folderId: string, dto: UploadFileDto) {
     await this.folder.assertExists(userId, folderId);
     const id = uuidv4();
-    const signed = await this.s3.upload(this.s3.key(userId, folderId, id), dto);
-
+    const s3Key = this.s3.key(userId, folderId, id);
+    const signed = await this.s3.upload(s3Key, dto);
+    const scope = { userId, folderId };
     const file = await this.db.$transaction(async (tx) => {
-      await this.folder.lock(tx, userId, folderId);
-
-      const target = dto.replaceId
-        ? await tx.file.findFirst({
-            where: {
-              folderId,
-              id: dto.replaceId,
-              active: true,
-              contentType: dto.contentType,
-            },
-          })
-        : null;
-
-      if (dto.replaceId && !target)
-        throw new ConflictException(
-          'Select the current version and a matching file type.',
-        );
-
-      const last = await tx.file.findFirst({
-        where: target
-          ? { folderId, documentId: target.documentId }
-          : { folderId, name: { equals: dto.name, mode: 'insensitive' } },
-        orderBy: { version: 'desc' },
-      });
-
-      return tx.file.create({
-        data: {
-          id,
-          folderId,
-          name: last?.name ?? dto.name,
-          size: dto.size,
-          contentType: dto.contentType,
-          documentId: last?.documentId ?? id,
-          version: (last?.version ?? 0) + 1,
+      const existing = await tx.file.findFirst({
+        where: {
+          ...scope,
+          ...(dto.replaceId
+            ? {
+                id: dto.replaceId,
+                versions: {
+                  some: {
+                    isActive: true,
+                    contentType: dto.contentType,
+                  },
+                },
+              }
+            : { name: { equals: dto.name, mode: 'insensitive' } }),
+        },
+        select: {
+          id: true,
+          versions: {
+            orderBy: { version: 'desc' },
+            take: 1,
+            select: { version: true },
+          },
         },
       });
+      if (dto.replaceId && !existing)
+        throw new ConflictException('Select a file and a matching file type.');
+      const parent =
+        existing ??
+        (await tx.file.create({ data: { ...scope, name: dto.name } }));
+      const version = await tx.fileVersion.create({
+        data: {
+          id,
+          ...scope,
+          fileId: parent.id,
+          version: (existing?.versions[0]?.version ?? 0) + 1,
+          s3Key,
+          size: dto.size,
+          contentType: dto.contentType,
+        },
+        select: versionFields,
+      });
+      return present(version);
     });
-
     return { file, ...signed };
   }
 
-  /** List ready and pending files so incomplete uploads can be removed. */
   async list(userId: string, folderId: string) {
     await this.folder.assertExists(userId, folderId);
-    const rows = await this.db.file.findMany({
-      where: { folderId, folder: { userId } },
-      orderBy: { version: 'desc' },
+    const files = await this.db.file.findMany({
+      where: { userId, folderId },
+      select: {
+        versions: {
+          select: versionFields,
+          // Prefer the active version while a replacement is still pending.
+          orderBy: [{ isActive: 'desc' }, { version: 'desc' }],
+        },
+      },
+      orderBy: { createdAt: 'desc' },
     });
-    const archived = new Map<string, typeof rows>();
-    for (const file of rows) {
-      if (file.active || !file.uploadedAt) continue;
-      const versions = archived.get(file.documentId) ?? [];
-      versions.push(file);
-      archived.set(file.documentId, versions);
-    }
-    return rows
-      .filter((file) => file.active || !file.uploadedAt)
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-      .map((file) => ({
-        ...file,
-        versions: file.active ? (archived.get(file.documentId) ?? []) : [],
-      }));
+    return files.flatMap(({ versions }) => {
+      const [current, ...history] = versions;
+      if (!current) return [];
+      return [{ ...present(current), versions: history.map(present) }];
+    });
   }
 
-  /** Confirm uploads idempotently after S3 accepts the PUT. */
   async complete(userId: string, id: string) {
-    const file = await this.findOrThrow(userId, id);
-    if (file.uploadedAt) return file;
-    const key = this.s3.key(userId, file.folderId, id);
-    await this.s3.confirm(key, file);
+    const { s3Key, ...version } = await this.findVersionOrThrow(userId, id);
+    if (version.uploadedAt) return present(version);
+    await this.s3.confirm(s3Key, version);
     const { rows, summary, tables } = await this.rag.process(
-      key,
-      file.contentType,
+      s3Key,
+      version.contentType,
     );
-    return this.db.$transaction(async (tx) => {
-      await this.folder.lock(tx, userId, file.folderId);
-      const fresh = await tx.file.findUniqueOrThrow({ where: { id } });
-      if (fresh.uploadedAt) return fresh;
-      const previous = await tx.file.findFirst({
-        where: { documentId: file.documentId, active: true },
-      });
-      const activate = !previous || previous.version < file.version;
-      if (activate && previous) {
-        await tx.file.update({
-          where: { id: previous.id },
-          data: { active: false },
+    const { fileId, folderId } = version;
+    return this.db.$transaction(
+      async (tx) => {
+        const previous = await tx.fileVersion.findFirst({
+          where: { fileId, isActive: true },
+          select: { id: true, version: true },
         });
-        await tx.chatTurn.updateMany({
-          where: {
-            thread: { folderId: file.folderId },
-            sourceIds: { has: previous.id },
-          },
-          data: { outdated: true },
-        });
-      }
-      const completed = await tx.file.update({
-        where: { id, folder: { userId } },
-        data: { uploadedAt: new Date(), active: activate },
-      });
-      await tx.$executeRaw`DELETE FROM document_embeddings WHERE "fileId" = ${id}::uuid`;
-      for (let i = 0; i < rows.length; i += 100) {
-        const batch = JSON.stringify(rows.slice(i, i + 100));
-        await tx.$executeRaw`INSERT INTO document_embeddings ("fileId",position,kind,content,metadata,embedding)
-        SELECT ${id}::uuid,position,kind,content,metadata,embedding::vector
-        FROM jsonb_to_recordset(${batch}::jsonb)
-        AS r(position integer,kind text,content text,metadata jsonb,embedding text)`;
-      }
-      for (const { position, data } of tables) {
-        for (let start = 0; start < data.length; start += 500) {
-          await tx.documentTableRow.createMany({
-            data: data.slice(start, start + 500).map((row, index) => ({
-              fileId: id,
-              position,
-              rowNumber: start + index + 1,
-              data: row,
-            })),
+        // Keep the newest completed version active.
+        const isActive = !previous || previous.version < version.version;
+        if (isActive && previous) {
+          await tx.fileVersion.update({
+            where: { id: previous.id },
+            data: { isActive: false },
+          });
+          await tx.chatMessage.updateMany({
+            where: {
+              userId,
+              folderId,
+              role: 'AI',
+              sourceFileIds: { has: fileId },
+            },
+            data: { isOutdated: true },
           });
         }
-      }
-      if (summary) {
-        await tx.documentSummary.upsert({
-          where: { fileId: id },
-          create: { fileId: id, ...summary },
-          update: summary,
-        });
-      } else {
-        await tx.documentSummary.deleteMany({ where: { fileId: id } });
-      }
-      return completed;
-    });
-  }
-
-  /** Issue a short-lived URL only for confirmed files. */
-  async download(userId: string, id: string) {
-    const file = await this.findOrThrow(userId, id);
-    if (!file.uploadedAt) throw new ConflictException('Upload is pending');
-    return this.s3.download(this.s3.key(userId, file.folderId, id), file.name);
-  }
-
-  /** Rename metadata without changing the storage key. */
-  async rename(userId: string, id: string, name: string) {
-    const file = await this.findOrThrow(userId, id);
-
-    return this.db.$transaction(async (tx) => {
-      await this.folder.lock(tx, userId, file.folderId);
-      const conflict = await tx.file.findFirst({
-        where: {
-          folderId: file.folderId,
-          documentId: { not: file.documentId },
-          name: { equals: name, mode: 'insensitive' },
-        },
-      });
-
-      if (conflict)
-        throw new ConflictException('A document with that name already exists');
-
-      await tx.file.updateMany({
-        where: { documentId: file.documentId },
-        data: { name },
-      });
-
-      return tx.file.findUniqueOrThrow({ where: { id } });
-    });
-  }
-
-  /**
-   * Remove a file and all its versions, along with any associated embeddings, tables, and chat turns.
-   * @param userId
-   * @param id
-   */
-  async remove(userId: string, id: string) {
-    const file = await this.findOrThrow(userId, id);
-    const folderId = file.folderId;
-
-    await this.db.$transaction(
-      async (tx) => {
-        await this.folder.lock(tx, userId, folderId);
-
-        const current = await tx.file.findUnique({ where: { id } });
-
-        // Stop if the file was deleted or changed while we waited for the folder lock.
-        assertFileUnchanged(file, current);
-
-        // Stop if it's an old version, which can only be deleted with the current document.
-        assertNotOldVersion(current);
-
-        const versions = current.active
-          ? await tx.file.findMany({
-              where: { folderId, documentId: file.documentId },
-              select: { id: true },
-            })
-          : [current];
-
-        const ids = versions.map((version) => version.id);
-
-        const affected = { sourceIds: { hasSome: ids } };
-
-        await tx.chatThread.updateMany({
-          where: { folderId, turns: { some: affected } },
-          data: { revision: { increment: 1 } },
+        const completed = await tx.fileVersion.update({
+          where: { id, userId },
+          select: versionFields,
+          data: {
+            uploadedAt: new Date(),
+            isActive,
+            summary,
+          },
         });
 
-        await tx.chatTurn.deleteMany({
-          where: { thread: { folderId }, ...affected },
-        });
-
-        for (const version of versions) {
-          const key = this.s3.key(userId, folderId, version.id);
-          await this.rag.remove(key);
-          await this.s3.remove(key);
-        }
-
-        await tx.file.deleteMany({ where: { folderId, id: { in: ids } } });
+        await storeChunks(tx, { id, userId, folderId }, { rows, tables });
+        return present(completed);
       },
       { timeout: 120000 },
     );
   }
 
-  /**
-   * Check that the file exists and belongs to the user, returning the record for further operations.
-   * @param userId
-   * @param id
-   * @returns
-   */
-  private async findOrThrow(userId: string, id: string) {
+  async download(userId: string, id: string) {
+    const version = await this.findVersionOrThrow(userId, id);
+    if (!version.uploadedAt) throw new ConflictException('Upload is pending');
+    return this.s3.download(version.s3Key, version.file.name);
+  }
+
+  async rename(userId: string, fileId: string, name: string) {
     const file = await this.db.file.findUnique({
-      where: { id, folder: { userId } },
+      where: { id: fileId, userId },
+      select: { folderId: true },
     });
     if (!file) throw new NotFoundException('File not found');
-    return file;
+    const conflict = await this.db.file.findFirst({
+      where: {
+        userId,
+        folderId: file.folderId,
+        id: { not: fileId },
+        name: { equals: name, mode: 'insensitive' },
+      },
+      select: { id: true },
+    });
+    if (conflict)
+      throw new ConflictException('A document with that name already exists');
+    return this.db.file.update({
+      where: { id: fileId, userId },
+      data: { name },
+      select: { id: true, folderId: true, name: true },
+    });
+  }
+
+  /**
+   * Remove a file and all its versions, embeddings, extracted rows, and related chat messages.
+   * @param userId
+   * @param fileId
+   */
+  async remove(userId: string, fileId: string) {
+    const file = await this.db.file.findUnique({
+      where: { id: fileId, userId },
+      select: {
+        id: true,
+        folderId: true,
+        versions: { select: { s3Key: true } },
+      },
+    });
+
+    if (!file) throw new NotFoundException('File not found');
+
+    // Remove all versions from S3 and RAG storage.
+    for (const { s3Key } of file.versions) {
+      await this.rag.remove(s3Key);
+      await this.s3.remove(s3Key);
+    }
+
+    await this.db.$transaction(async (tx) => {
+      /**
+       *  Mark all chat messages that reference this file as outdated.
+       * [NOTE] This is a soft delete. The messages remain in the database for auditing purposes, but they are no longer considered valid for AI responses.
+       * [NOTE] We are not updating the `sourceFileIds` array to remove the deleted file ID, because that would require a more complex query and could lead to race conditions. Instead, we rely on the `isOutdated` flag to indicate that the message is no longer valid.
+       */
+      await tx.chatMessage.updateMany({
+        where: {
+          userId,
+          folderId: file.folderId,
+          sourceFileIds: { has: file.id },
+        },
+        data: { isOutdated: true },
+      });
+
+      /**
+       * Delete the file and all its versions. This will also cascade to delete all related embeddings, extracted rows, and other related data due to foreign key constraints in the database schema.
+       */
+      await tx.file.delete({ where: { id: fileId, userId } });
+    });
+  }
+
+  private async findVersionOrThrow(userId: string, id: string) {
+    const version = await this.db.fileVersion.findUnique({
+      where: { id, userId },
+      select: { ...versionFields, s3Key: true },
+    });
+    if (!version) throw new NotFoundException('File not found');
+    return version;
   }
 }

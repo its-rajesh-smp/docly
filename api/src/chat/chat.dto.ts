@@ -9,17 +9,16 @@ export const ChatSchema = QuestionSchema.extend({
   threadId: z.uuid().optional(),
   regenerateId: z.uuid().optional(),
   editId: z.uuid().optional(),
-  revision: z.number().int().nonnegative().optional(),
-}).refine((b) =>
-  b.threadId
-    ? b.revision !== undefined && !(b.editId && b.regenerateId)
-    : !b.editId && !b.regenerateId && b.revision === undefined,
-);
+}).refine(({ threadId, editId, regenerateId }) => {
+  if (editId && regenerateId) return false;
+  if (editId || regenerateId) return Boolean(threadId);
+  return true;
+});
 
 export const FeedbackSchema = z.strictObject({
-  turnId: z.uuid(),
-  positive: z.boolean(),
-  details: z.string().trim().max(2000).default(''),
+  messageId: z.uuid(),
+  isPositive: z.boolean(),
+  feedback: z.string().trim().max(2000).optional(),
 });
 
 export class QuestionDto extends createZodDto(QuestionSchema) {}

@@ -1,5 +1,5 @@
 import { evidenceMetadata } from './table-evidence.js';
-import { CITATION_CHECK_PROMPT } from '../rag.prompts.js';
+import { ANSWER_CHECK_PROMPT } from '../rag.prompts.js';
 import type { Hit, ChatOptions } from '../rag.types.js';
 import { calculateFromEvidence } from './calculator.js';
 import { generate } from '../ingestion/image-caption.js';
@@ -7,16 +7,12 @@ import type { SearchScope } from './search-scope.js';
 import { renderTables, tableCatalog } from '../ingestion/document-tables.js';
 import { runAgent } from '../agents/chat-agent.js';
 import { decisionRerank } from './rerank.js';
-import {
-  Injectable,
-  NotFoundException,
-  ServiceUnavailableException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service.js';
 import { S3Service } from '../../storage/s3.service.js';
 import { embed } from '../ingestion/embeddings.js';
 import { groundedAnswer } from '../answer/grounded-answer.js';
-import { summaryCitations } from '../ingestion/document-summary.js';
+import { z } from 'zod';
 
 @Injectable()
 export class RetrieverService {
@@ -28,7 +24,7 @@ export class RetrieverService {
   async checkFolder(userId: string, folderId: string) {
     const folder = await this.db.folder.findUnique({
       where: { id: folderId, userId },
-      select: { id: true, fileRevision: true },
+      select: { id: true },
     });
     if (!folder) throw new NotFoundException('Folder not found');
     return folder;
@@ -61,22 +57,29 @@ export class RetrieverService {
       {
         verified: true,
         list: async () => {
-          const rows = await this.db.file.findMany({
+          const rows = await this.db.fileVersion.findMany({
             where: {
               folderId,
-              folder: { userId },
-              OR: [{ active: true }, { uploadedAt: null }],
+              userId,
+              OR: [{ isActive: true }, { uploadedAt: null }],
             },
-            distinct: ['documentId'],
-            select: { id: true, name: true, size: true, uploadedAt: true },
-            orderBy: [{ active: 'desc' }, { version: 'desc' }],
+            distinct: ['fileId'],
+            select: {
+              fileId: true,
+              file: { select: { name: true } },
+              size: true,
+              uploadedAt: true,
+            },
+            orderBy: [{ isActive: 'desc' }, { version: 'desc' }],
           });
-          return rows.map(({ id, name, size, uploadedAt }) => ({
-            id,
-            name,
-            size,
-            ready: !!uploadedAt,
-          }));
+          return rows.map(
+            ({ fileId: id, file: { name }, size, uploadedAt }) => ({
+              id,
+              name,
+              size,
+              ready: !!uploadedAt,
+            }),
+          );
         },
         catalog: async (name) =>
           (await tableCatalog(this.db, userId, folderId, name))?.tables ?? [],
@@ -94,26 +97,23 @@ export class RetrieverService {
     folderId: string,
     name: string,
   ) {
-    const file = await this.db.file.findFirst({
+    const file = await this.db.fileVersion.findFirst({
       where: {
         folderId,
-        folder: { userId },
-        name,
-        active: true,
+        userId,
+        file: { name },
+        isActive: true,
         uploadedAt: { not: null },
       },
       select: {
-        id: true,
-        name: true,
-        summary: { select: { answer: true, citations: true } },
+        fileId: true,
+        summary: true,
       },
     });
     if (!file?.summary) return null;
     return {
-      answer: file.summary.answer,
-      citations: summaryCitations
-        .parse(file.summary.citations)
-        .map((source) => ({ ...source, fileId: file.id, fileName: file.name })),
+      answer: file.summary,
+      sourceFileIds: [file.fileId],
     };
   }
 
@@ -253,14 +253,16 @@ export class RetrieverService {
     kind?: Hit['kind'],
   ) {
     const rows = await this.db.$queryRaw<Hit[]>`
-      SELECT e."fileId",f.name,e.position,e.kind,e.content,${evidenceMetadata('')} AS metadata
-      FROM document_embeddings e JOIN files f ON f.id=e."fileId"
-      JOIN folders d ON d.id=f."folderId"
-      WHERE d.id=${folderId}::uuid AND d."userId"=${userId}::uuid
-        AND f.active AND f."uploadedAt" IS NOT NULL
+      SELECT f.id AS "fileId", v.id AS "versionId", f.name, e.chunk_index AS position,
+          lower(e.chunk_type::text) AS kind, e.content, ${evidenceMetadata('')} AS metadata
+      FROM document_embeddings e
+      JOIN file_versions v ON v.id=e.file_version_id
+      JOIN files f ON f.id=v.file_id
+      WHERE e.folder_id=${folderId}::uuid AND e.user_id=${userId}::uuid
+        AND v.is_active AND v.uploaded_at IS NOT NULL
         AND f.id=ANY(string_to_array(${fileIds.join(',')},',')::uuid[])
         AND COALESCE(e.metadata->>'pageNumber',e.metadata->>'firstPage')=${String(page)}
-      ORDER BY e."fileId",e.position LIMIT 201`;
+      ORDER BY e.file_version_id,e.chunk_index LIMIT 201`;
     if (
       rows.length > 200 ||
       rows.some(
@@ -324,14 +326,15 @@ export class RetrieverService {
       .slice(0, 24);
     const candidates = await this.db.$queryRaw<(Hit & { distance: number })[]>`
       WITH eligible AS (
-        SELECT e."fileId", f.name,e.position,e.kind,e.content,${evidenceMetadata(lexical)} AS metadata,
+        SELECT f.id AS "fileId", v.id AS "versionId", f.name, e.chunk_index AS position,
+          lower(e.chunk_type::text) AS kind, e.content, ${evidenceMetadata(lexical)} AS metadata,
           COALESCE(e.metadata->>'pageNumber',e.metadata->>'firstPage') AS page,
           e.embedding <=> ${query.embedding}::vector AS distance
         FROM document_embeddings e
-        JOIN files f ON f.id=e."fileId"
-        JOIN folders d ON d.id=f."folderId"
-        WHERE d.id=${folderId}::uuid AND d."userId"=${userId}::uuid
-          AND f.active AND f."uploadedAt" IS NOT NULL
+        JOIN file_versions v ON v.id=e.file_version_id
+        JOIN files f ON f.id=v.file_id
+        WHERE e.folder_id=${folderId}::uuid AND e.user_id=${userId}::uuid
+          AND v.is_active AND v.uploaded_at IS NOT NULL
           AND (${ids}='' OR f.id=ANY(string_to_array(${ids},',')::uuid[]))
           AND (${scope.pageNumber ?? null}::int IS NULL OR
             COALESCE(e.metadata->>'pageNumber',e.metadata->>'firstPage')=${String(scope.pageNumber)})
@@ -355,7 +358,7 @@ export class RetrieverService {
           rank() OVER(ORDER BY exact DESC) AS exact_rank
         FROM scores
       )
-      SELECT "fileId",name,position,kind,content,metadata,distance,heading FROM ranks
+      SELECT "fileId","versionId",name,position,kind,content,metadata,distance,heading FROM ranks
       ORDER BY 1.0/(60+semantic_rank)
         + CASE WHEN lexical>0 THEN 1.0/(60+word_rank) ELSE 0 END
         + CASE WHEN exact>0 THEN 1.0/(60+exact_rank) ELSE 0 END DESC,
@@ -387,15 +390,16 @@ export class RetrieverService {
   ) {
     if (!hits.length) return null;
     const parts: object[] = [{ text: JSON.stringify({ question }) }];
-    const sources = [];
+    const sources: { id: number; fileId: string }[] = [];
     let remaining = 16_000_000;
     for (const hit of hits) {
-      const { fileId, name, position, kind, metadata } = hit;
+      const { fileId, name, kind, metadata } = hit;
       const id: number = sources.length + 1;
       let evidence: object;
       if (kind === 'image') {
         const key = metadata.imageKey;
-        const prefix = this.s3.key(userId, folderId, fileId) + '/images/';
+        const prefix =
+          this.s3.key(userId, folderId, hit.versionId) + '/images/';
         if (
           !key?.startsWith(prefix) ||
           !/^\d+\.(png|jpeg|webp|heic|heif)$/.test(key.slice(prefix.length))
@@ -423,59 +427,44 @@ export class RetrieverService {
       remaining -= size;
       parts.push(
         {
-          text:
-            'Source [' +
-            id +
-            '] (' +
-            kind +
-            ') ' +
-            JSON.stringify({
-              file: name,
-              page: metadata.pageNumber ?? metadata.firstPage,
-            }),
+          text: JSON.stringify({
+            inputId: id,
+            kind,
+            file: name,
+            page: metadata.pageNumber ?? metadata.firstPage,
+          }),
         },
         evidence,
       );
-      sources.push({
-        id,
-        fileId,
-        fileName: name,
-        position,
-        kind,
-        pageNumber: metadata.pageNumber ?? metadata.firstPage ?? null,
-      });
+      sources.push({ id, fileId });
     }
     if (!sources.length) return null;
     if (calculate) {
       emit?.('status', 'Verifying calculation inputs');
       return calculateFromEvidence(parts, sources, question);
     }
-    const answer = await groundedAnswer(
-      parts,
-      sources.length,
-      question,
-      'question',
-      onPartial,
-    );
+    const answer = await groundedAnswer(parts, question, 'question', onPartial);
     if (!answer) return null;
-    const cited = new Set(
-      Array.from(answer.matchAll(/\[(\d+)\]/g), (m) => Number(m[1])),
-    );
-    const citations = sources.filter((source) => cited.has(source.id));
-    if (!citations.length || citations.length !== cited.size)
-      throw new ServiceUnavailableException(
-        'Answer lacked valid source citations. Please retry.',
-      );
 
-    const evidence = citations.flatMap((c) =>
-      parts.slice(2 * c.id - 1, 2 * c.id + 1),
-    );
+    // Track only contributing files. Unrelated search hits must never
+    // invalidate a reply when a different file is replaced or removed.
     const verdict = await generate(
-      [{ text: JSON.stringify({ question, answer }) }, ...evidence],
-      'Citation verification',
-      CITATION_CHECK_PROMPT,
+      [{ text: JSON.stringify({ question, answer }) }, ...parts.slice(1)],
+      'Answer verification',
+      ANSWER_CHECK_PROMPT,
     );
-    if (!/^yes[.]?$/i.test(verdict.trim())) return null;
-    return { answer, citations };
+    const inputs = z
+      .array(z.number().int().min(1).max(sources.length))
+      .nonempty();
+    let used: number[];
+    try {
+      used = inputs.parse(
+        JSON.parse(verdict.trim().replace(/^`{3}(?:json)?\s*|\s*`{3}$/gi, '')),
+      );
+    } catch {
+      return null;
+    }
+    const fileIds = used.map((id) => sources[id - 1].fileId);
+    return { answer, sourceFileIds: [...new Set(fileIds)] };
   }
 }

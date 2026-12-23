@@ -1,15 +1,15 @@
-import { Layers } from "lucide-react";
+import { Layers } from "lucide-react"
 export function Wordmark() {
   return (
     <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[.3em]">
       <Layers size={22} />
       Docly
     </div>
-  );
+  )
 }
 export function AuthArt() {
-  const scene = Number(new URLSearchParams(location.search).get("scene"));
-  const index = [1, 2].includes(scene) ? scene : 0;
+  const scene = Number(new URLSearchParams(location.search).get("scene"))
+  const index = [1, 2].includes(scene) ? scene : 0
   return (
     <aside
       className="hidden min-h-0 flex-col text-stone-900 lg:flex"
@@ -18,14 +18,13 @@ export function AuthArt() {
       <div className="px-12 pt-[min(7vh,60px)]">
         <Wordmark />
         <h2 className="mt-[5vh] max-w-[480px] text-[22px] font-medium leading-[1.45] tracking-[-0.02em]">
-          Ask a question across a folder of documents and see where the answer
-          came from.
+          Ask questions across a folder of documents.
         </h2>
         <p className="mt-3 text-[15px] text-stone-600">Folder chat in Docly</p>
         <div className="my-[min(4vh,36px)] h-px w-16 bg-stone-900/15" />
         <div className="space-y-4 pb-3 text-[15px] text-stone-600">
           <p>Keep related files together.</p>
-          <p className="pl-6">Follow citations back to the original pages.</p>
+          <p className="pl-6">Compare text, tables and images.</p>
         </div>
       </div>
       <div className="relative min-h-0 flex-1 overflow-hidden">
@@ -41,5 +40,5 @@ export function AuthArt() {
         />
       </div>
     </aside>
-  );
+  )
 }

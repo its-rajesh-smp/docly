@@ -49,9 +49,9 @@ export function useFiles(folderId: string) {
   })
   const action = useMutation({
     mutationFn: async (file: DriveFile) => {
-      if (file.uploadedAt) await download(file.id)
+      if (file.uploadedAt) await download(file.versionId)
       else {
-        await complete(file.id)
+        await complete(file.versionId)
         await refresh()
       }
     },

@@ -125,7 +125,6 @@ export function DocumentsPanel({
       {dialog && (
         <ItemDialog
           kind="file"
-          pendingFile={!dialog.file.uploadedAt}
           name={dialog.file.name}
           deleting={dialog.deleting}
           close={() => setDialog(undefined)}

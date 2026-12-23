@@ -31,13 +31,12 @@ export type TableQuery = z.infer<typeof tableQuery> & {
 const sql = Prisma.sql;
 function numeric(column: string) {
   const value = sql`trim(data->>${column}::text)`;
-  return sql`CASE WHEN ${value} ~ '^[+-]?[$��?]?([0-9]{1,50}|[0-9]{1,3}(,[0-9]{3}){1,15})([.][0-9]{1,30})?$'
- THEN translate(${value}, ',$��?','')::numeric END`;
+  return sql`CASE WHEN ${value} ~ '^[+-]?[$£€₹]?([0-9]{1,50}|[0-9]{1,3}(,[0-9]{3}){1,15})([.][0-9]{1,30})?$'
+ THEN translate(${value}, ',$£€₹','')::numeric END`;
 }
 
 export function buildTableQuery(
-  fileId: string,
-  position: number,
+  embeddingId: string,
   columns: string[],
   q: TableQuery,
 ) {
@@ -60,9 +59,7 @@ export function buildTableQuery(
     )
   )
     return null;
-  const conditions = [
-    sql`"fileId"=${fileId}::uuid AND position=${position}::int`,
-  ];
+  const conditions = [sql`embedding_id=${embeddingId}::uuid`];
   for (const f of filters) {
     if (f.operator === 'eq')
       conditions.push(
@@ -90,7 +87,7 @@ export function buildTableQuery(
       order && column
         ? sql`${numeric(column)} ${direction} NULLS LAST,`
         : Prisma.empty;
-    return sql`SELECT data FROM document_table_rows WHERE ${where} ORDER BY ${sort} "rowNumber" ${page}`;
+    return sql`SELECT data FROM document_table_rows WHERE ${where} ORDER BY ${sort} row_number ${page}`;
   }
   const group = groupBy ? sql`data->>${groupBy}::text` : sql`NULL::text`;
   const value = column ? numeric(column) : sql`NULL::numeric`;

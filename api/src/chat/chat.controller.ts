@@ -27,15 +27,16 @@ export class ChatController {
   @Post('ask')
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
-  ask(
+  async ask(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
     @Body() body: QuestionDto,
   ) {
-    return this.retriever.ask(userId, folderId, body.question);
+    const {answer} = await this.retriever.ask(userId, folderId, body.question);
+    return {answer};
   }
 
-  /** Rates the reply identified by turnId in the request body. */
+  /** Rates the reply identified by messageId in the request body. */
   @Post('chat/feedback')
   @HttpCode(204)
   feedback(

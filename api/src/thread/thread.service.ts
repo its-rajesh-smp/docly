@@ -1,13 +1,12 @@
 import { threadScope } from './thread-scope.js';
-import { publicAnswer } from '../rag/answer/public-answer.js';
+import { messageFields, publicMessage } from './message.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
 import { RetrieverService } from '../rag/retrieval/retriever.service.js';
 
 const summary = {
   id: true,
-  name: true,
-  revision: true,
+  title: true,
   updatedAt: true,
 } as const;
 @Injectable()
@@ -26,10 +25,10 @@ export class ThreadService {
     });
   }
 
-  async create(userId: string, folderId: string, name: string) {
+  async create(userId: string, folderId: string, title: string) {
     await this.retriever.checkFolder(userId, folderId);
     return this.db.chatThread.create({
-      data: { folderId, name },
+      data: { userId, folderId, title },
       select: summary,
     });
   }
@@ -39,34 +38,23 @@ export class ThreadService {
       where: { id, ...threadScope(userId, folderId) },
       select: {
         ...summary,
-        turns: {
-          orderBy: { position: 'asc' },
+        messages: {
+          orderBy: { orderIndex: 'asc' },
           select: {
-            id: true,
-            question: true,
-            answer: true,
-            citations: true,
-            outdated: true,
-            feedback: { select: { positive: true } },
+            ...messageFields,
+            feedback: { select: { isPositive: true } },
           },
         },
       },
     });
     if (!thread) throw new NotFoundException('Chat not found');
-    return {
-      ...thread,
-      turns: thread.turns.map(({ feedback, ...turn }) => ({
-        ...turn,
-        answer: publicAnswer(turn.answer),
-        rating: feedback?.positive,
-      })),
-    };
+    return { ...thread, messages: thread.messages.map(publicMessage) };
   }
 
-  async rename(userId: string, folderId: string, id: string, name: string) {
+  async rename(userId: string, folderId: string, id: string, title: string) {
     const result = await this.db.chatThread.updateMany({
       where: { id, ...threadScope(userId, folderId) },
-      data: { name },
+      data: { title },
     });
     if (!result.count) throw new NotFoundException('Chat not found');
   }

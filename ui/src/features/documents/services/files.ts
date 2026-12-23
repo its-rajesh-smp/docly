@@ -4,8 +4,10 @@ import { store } from "@/stores/session"
 import { uploadSchema } from "../schemas/upload"
 import type { UploadTicket, DriveFile } from "../types/file"
 
-export async function complete(id: string) {
-  await api.post("/files/" + id + "/complete", undefined, { timeout: 300000 })
+export async function complete(versionId: string) {
+  await api.post("/file-versions/" + versionId + "/complete", undefined, {
+    timeout: 300000,
+  })
 }
 export async function upload(
   folderId: string,
@@ -33,21 +35,21 @@ export async function upload(
     })
   } catch {
     throw new Error(
-      "Upload interrupted. Try verifying the pending file. If it did not arrive, remove it and upload again.",
+      "Upload interrupted. Verify the pending upload or try uploading again.",
     )
   }
   if (token !== store.getState().token) return
   try {
-    await complete(data.file.id)
+    await complete(data.file.versionId)
   } catch {
     throw new Error(
       "Upload sent. Use Verify to confirm it without uploading again.",
     )
   }
 }
-export async function download(id: string) {
+export async function download(versionId: string) {
   const { data } = await api.get<{ url: string }>(
-    "/files/" + id + "/download-url",
+    "/file-versions/" + versionId + "/download-url",
   )
   const link = document.createElement("a")
   link.href = data.url

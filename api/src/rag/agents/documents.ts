@@ -2,14 +2,14 @@ import type { Session } from './session.js';
 import { namedFiles, explicitPage } from '../retrieval/search-scope.js';
 import type { TableFilter } from '../ingestion/document-tables.js';
 
-export function documentActions<T>({
+export function documentActions({
   question,
   options,
   documents,
   state,
   files,
   status,
-}: Session<T>) {
+}: Session) {
   async function resolveFile(fileName?: string) {
     const rows = await files();
     state.emptyFolder = rows.length === 0;
@@ -87,7 +87,7 @@ export function documentActions<T>({
     status('Reading summary for ' + file.name);
     state.result = await documents!.summarize(file.name);
     return state.result
-      ? { ...state.result, fileName: file.name }
+      ? { answer: state.result.answer, fileName: file.name }
       : {
           status: 'No saved summary available for this file',
           fileName: file.name,
