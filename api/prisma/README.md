@@ -29,8 +29,8 @@ before removal so the file service can clean up storage.
 
 - A file owns the display name. A file version owns the S3 key, summary and embeddings.
 - Upload and file list responses use `id` for the file and `versionId` for the upload.
-  Use the stable file ID for `replaceId`, rename and deletion. The file list has one entry per file.
-  The active version is shown first, with other uploads available under `versions`.
+  Use the stable file ID for `replaceId`, rename and deletion. The folder list returns only active versions.
+  A pending replacement leaves the current version visible until processing succeeds.
 - Complete uploads with `POST /file-versions/:versionId/complete` and request downloads with
   `GET /file-versions/:versionId/download-url`.
 - Send `DELETE /files/:fileId` to remove the entire file. The service removes storage objects for
