@@ -2,6 +2,7 @@ import type { UpdateThreadDto } from './thread.dto.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FolderService } from '../folder/folder.service.js';
 import { ThreadRepository } from './thread.repository.js';
+import type { Prisma } from '../generated/prisma/client.js';
 
 @Injectable()
 export class ThreadService {
@@ -9,6 +10,40 @@ export class ThreadService {
     private readonly repository: ThreadRepository,
     private readonly folder: FolderService,
   ) {}
+
+  /**
+   * Checks ownership before reading a thread's messages.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the requested thread.
+   * @throws NotFoundException if the thread is missing or inaccessible.
+   */
+  async assertExists(userId: string, folderId: string, threadId: string) {
+    if (!(await this.repository.exists(userId, folderId, threadId))) {
+      throw new NotFoundException('Thread not found');
+    }
+  }
+
+  /**
+   * Records new activity only for a thread in the user's folder.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the requested thread.
+   * @param tx Transaction shared with the new message.
+   * @throws NotFoundException if the thread is missing or inaccessible.
+   */
+  async recordActivity(
+    userId: string,
+    folderId: string,
+    threadId: string,
+    tx: Prisma.TransactionClient,
+  ) {
+    if (
+      !(await this.repository.recordActivity(userId, folderId, threadId, tx))
+    ) {
+      throw new NotFoundException('Thread not found');
+    }
+  }
 
   /**
    * Creates a thread titled "New Thread" after checking folder ownership.

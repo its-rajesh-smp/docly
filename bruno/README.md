@@ -4,11 +4,15 @@ Open this directory in Bruno and select Local. Set email and the secret password
 
 ## Threads
 
-After creating a folder, run request 17 to create a thread titled `New Thread`. It saves `threadId` for request 18, which updates the title. Titles must contain 1–150 characters after trimming. Request 20 deletes the folder and its threads.
+After creating a folder, run request 17 to create a thread titled `New Thread`. It saves `threadId` for request 18, which updates the title. Titles must contain 1–150 characters after trimming. Request 22 deletes the folder and its threads.
+
+## Chat
+
+Request 19 saves a question as a human message in the selected thread. The question must contain 1–2,000 characters after trimming. Request 20 lists messages in conversation order. A new thread returns an empty array. Saving a question does not generate a reply.
 
 ## Chat feedback
 
-Request 19 requires an existing AI reply. Set `folderId`, `threadId` and `messageId` to the matching IDs for that reply. Creating a thread alone leaves it empty. Send a boolean `isPositive` and an optional `feedback` comment. Each PUT replaces the previous rating and clears the comment if omitted, null or blank.
+Request 21 requires an existing AI reply. Set `folderId`, `threadId` and `messageId` to the matching IDs for that reply. Send a boolean `isPositive` and an optional `feedback` comment. Each PUT replaces the previous rating and clears the comment if omitted, null or blank.
 
 ## Files
 

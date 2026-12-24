@@ -10,6 +10,7 @@ import { ZodValidationPipe } from './common/pipes/zod-validation.pipe.js';
 import { FolderModule } from './folder/folder.module.js';
 import { ThreadModule } from './thread/thread.module.js';
 import { ChatFeedbackModule } from './chat-feedback/chat-feedback.module.js';
+import { ChatModule } from './chat/chat.module.js';
 
 @Module({
   controllers: [HealthController],
@@ -19,6 +20,7 @@ import { ChatFeedbackModule } from './chat-feedback/chat-feedback.module.js';
     FolderModule,
     FileModule,
     ThreadModule,
+    ChatModule,
     ChatFeedbackModule,
   ],
   providers: [

@@ -1,0 +1,21 @@
+meta {
+  name: Ask question
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/folders/{{folderId}}/threads/{{threadId}}/chat
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "question": "What are the main points of this document?"
+  }
+}

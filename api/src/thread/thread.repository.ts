@@ -1,10 +1,45 @@
 import type { UpdateThreadDto } from './thread.dto.js';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
+import type { Prisma } from '../generated/prisma/client.js';
 
 @Injectable()
 export class ThreadRepository {
   constructor(private readonly db: PrismaService) {}
+
+  /**
+   * Checks whether the thread belongs to the specified user and folder.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the requested thread.
+   */
+  async exists(userId: string, folderId: string, threadId: string) {
+    const thread = await this.db.chatThread.findUnique({
+      where: { id: threadId, userId, folderId },
+      select: { id: true },
+    });
+    return thread !== null;
+  }
+
+  /**
+   * Updates the thread activity time before assigning the next message position.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the requested thread.
+   * @param tx Transaction that also inserts the message.
+   */
+  async recordActivity(
+    userId: string,
+    folderId: string,
+    threadId: string,
+    tx: Prisma.TransactionClient,
+  ) {
+    const result = await tx.chatThread.updateMany({
+      where: { id: threadId, userId, folderId },
+      data: { updatedAt: new Date() },
+    });
+    return result.count === 1;
+  }
 
   /**
    * Stores a thread in the user's folder.

@@ -1,11 +1,11 @@
 meta {
-  name: Delete folder
+  name: List messages
   type: http
   seq: 20
 }
 
-delete {
-  url: {{baseUrl}}/folders/{{folderId}}
+get {
+  url: {{baseUrl}}/folders/{{folderId}}/threads/{{threadId}}/list
   body: none
   auth: bearer
 }

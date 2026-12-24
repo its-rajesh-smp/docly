@@ -10,5 +10,6 @@ import { ThreadService } from './thread.service.js';
   imports: [AuthModule, DatabaseModule, FolderModule],
   controllers: [ThreadController],
   providers: [ThreadRepository, ThreadService],
+  exports: [ThreadService],
 })
 export class ThreadModule {}

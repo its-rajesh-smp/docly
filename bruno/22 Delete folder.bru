@@ -1,0 +1,15 @@
+meta {
+  name: Delete folder
+  type: http
+  seq: 22
+}
+
+delete {
+  url: {{baseUrl}}/folders/{{folderId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
