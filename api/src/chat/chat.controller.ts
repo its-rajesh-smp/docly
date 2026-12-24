@@ -1,44 +1,27 @@
 import {
   Body,
-  Res,
   Controller,
-  Header,
   HttpCode,
+  HttpStatus,
   Param,
   ParseUUIDPipe,
   Post,
+  Res,
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
+import { ChatDto, FeedbackDto } from './chat.dto.js';
 import { ChatService } from './chat.service.js';
-import { RetrieverService } from '../rag/retrieval/retriever.service.js';
-import { QuestionDto, ChatDto, FeedbackDto } from './chat.dto.js';
 
-@Controller('folders/:folderId')
+@Controller('folders/:folderId/chat')
 @UseGuards(JwtGuard)
 export class ChatController {
-  constructor(
-    private readonly retriever: RetrieverService,
-    private readonly chats: ChatService,
-  ) {}
-
-  /** Returns a single JSON answer without saving a thread. */
-  @Post('ask')
-  @HttpCode(200)
-  @Header('Cache-Control', 'no-store')
-  async ask(
-    @CurrentUserId() userId: string,
-    @Param('folderId', ParseUUIDPipe) folderId: string,
-    @Body() body: QuestionDto,
-  ) {
-    const {answer} = await this.retriever.ask(userId, folderId, body.question);
-    return {answer};
-  }
+  constructor(private readonly chats: ChatService) {}
 
   /** Rates the reply identified by messageId in the request body. */
-  @Post('chat/feedback')
-  @HttpCode(204)
+  @Post('feedback')
+  @HttpCode(HttpStatus.NO_CONTENT)
   feedback(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
@@ -48,7 +31,7 @@ export class ChatController {
   }
 
   /** Streams server-sent events and saves the conversation in a thread. */
-  @Post('chat')
+  @Post()
   async chat(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
