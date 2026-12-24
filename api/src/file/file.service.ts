@@ -115,6 +115,7 @@ export class FileService {
     await this.s3.confirm(s3Key, version);
     const bytes = await this.s3.read(s3Key, version.size);
 
+    // Generating embaddings and file summary
     const { chunks, summary } = await this.rag.prepare(
       bytes,
       version.contentType,

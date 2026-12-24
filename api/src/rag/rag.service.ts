@@ -77,6 +77,7 @@ export class RagService {
   async prepare(bytes: Buffer, contentType: string) {
     const extracted = await this.extraction.extract(bytes, contentType);
 
+    // Generating document embaddings and file summary
     const [{ model, vectors }, summary] = await Promise.all([
       this.llm.embedDocuments(
         extracted.map((chunk) => chunk.image ?? chunk.content),
