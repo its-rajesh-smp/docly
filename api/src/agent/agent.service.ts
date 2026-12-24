@@ -33,6 +33,7 @@ export class AgentService {
     history: ModelMessage[] = [],
   ) {
     const prompt = question.trim();
+
     if (!prompt) throw new BadRequestException('Question is required');
 
     const { tools, sourceFileIds } = this.agentTools.create(scope);
@@ -42,6 +43,7 @@ export class AgentService {
       instructions: SYSTEM_PROMPT,
       tools,
       stopWhen: stepCountIs(MAX_AGENT_STEPS),
+
       // Reserve the final step for the answer.
       prepareStep: ({ stepNumber }) =>
         stepNumber === MAX_AGENT_STEPS - 1 ? { toolChoice: 'none' } : {},
@@ -52,8 +54,11 @@ export class AgentService {
         messages: [...history, { role: 'user', content: prompt }],
         abortSignal: AbortSignal.timeout(45000),
       });
+
       const answer = text.trim();
+
       if (!answer) throw new Error('Empty model response');
+
       return { answer, sourceFileIds: [...sourceFileIds] };
     } catch {
       throw new ServiceUnavailableException('Unable to generate an answer');

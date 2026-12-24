@@ -30,22 +30,30 @@ export class RagService {
    */
   async calculate(scope: FolderScope, request: Calculation) {
     const sources = [];
+
     for (const { fileId, chunkIndex, value } of [request.left, request.right]) {
       const passage = await this.repository.findPassage(
         scope,
         fileId,
         chunkIndex,
       );
+
       if (!passage) return null;
+
+      // Check whole numbers and decimals so a value like 12 cannot match part of 120.
       const numbers =
         passage.content.match(
           /(?:[-+−]?[$£€₹]?)(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g,
         ) ?? [];
+
       const found = numbers.some(
         (number) => number.replace(/[,$£€₹+]/g, '').replace('−', '-') === value,
       );
+
       if (!found) return null;
+
       const { pageNumber, sheet } = passage.metadata as Source;
+
       sources.push({
         fileId,
         chunkIndex,
@@ -56,8 +64,11 @@ export class RagService {
         content: passage.content,
       });
     }
+
     const result = calculate(request);
+
     if (result === null) return null;
+
     return { operation: request.operation, result, sources };
   }
 
@@ -76,12 +87,14 @@ export class RagService {
     tablesOnly = false,
   ) {
     const vector = await this.llm.embedQuery(query);
+
     const hits = await this.repository.search(
       scope,
       vector,
       fileId,
       tablesOnly,
     );
+
     return hits.map(({ fileId, name, chunkIndex, content, metadata }) => ({
       fileId,
       name,
@@ -109,7 +122,9 @@ export class RagService {
       pageNumber,
       PAGE_CHUNK_LIMIT + 1,
     );
+
     if (!chunks.length) return null;
+
     return {
       fileId,
       name: chunks[0].fileVersion.file.name,
@@ -132,7 +147,7 @@ export class RagService {
   async prepare(bytes: Buffer, contentType: string) {
     const extracted = await this.extraction.extract(bytes, contentType);
 
-    // Generating document embaddings and file summary
+    // Both requests use the extracted chunks, so neither needs to wait for the other.
     const [{ model, vectors }, summary] = await Promise.all([
       this.llm.embedDocuments(
         extracted.map((chunk) => chunk.image ?? chunk.content),

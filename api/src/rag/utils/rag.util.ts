@@ -25,11 +25,14 @@ const Decimal = Prisma.Decimal.clone({ precision: 90 });
 export function calculate(request: Calculation) {
   const left = new Decimal(request.left.value);
   const right = new Decimal(request.right.value);
+
   if (
     right.isZero() &&
     ['divide', 'percent', 'growth'].includes(request.operation)
-  )
+  ) {
     return null;
+  }
+
   const operations = {
     add: () => left.plus(right),
     subtract: () => left.minus(right),
@@ -38,6 +41,7 @@ export function calculate(request: Calculation) {
     percent: () => left.times(100).div(right),
     growth: () => left.minus(right).times(100).div(right),
   };
+
   return operations[request.operation]().toFixed(request.precision ?? 2);
 }
 
@@ -48,7 +52,9 @@ export function calculate(request: Calculation) {
  */
 function sampleChunks(chunks: Chunk[], limit: number) {
   if (chunks.length <= limit) return chunks;
+
   const stride = (chunks.length - 1) / (limit - 1);
+
   return Array.from(
     { length: limit },
     (_, index) => chunks[Math.round(index * stride)],
@@ -70,9 +76,13 @@ export function summaryContent(chunks: Chunk[]): UserContent {
       SUMMARY_IMAGE_LIMIT,
     ),
   ]);
+
   const content: UserContent = [];
+
+  // Walk the original document so sampled images stay in order with the surrounding text.
   for (const chunk of chunks) {
     if (!selected.has(chunk)) continue;
+
     if (chunk.image) {
       content.push({
         type: 'file',
@@ -81,12 +91,14 @@ export function summaryContent(chunks: Chunk[]): UserContent {
       });
     } else {
       const sheet = chunk.metadata.sheet;
+
       content.push({
         type: 'text',
         text: sheet ? `Sheet: ${sheet}\n${chunk.content}` : chunk.content,
       });
     }
   }
+
   return content;
 }
 
@@ -101,14 +113,18 @@ export function prepareChunkBatch(
   start: number,
 ): ChunkBatch {
   const batch: ChunkBatch = { embeddings: [], rows: [] };
+
   for (let i = 0; i < chunks.length; i++) {
     const { rows, ...chunk } = chunks[i];
     const id = randomUUID();
+
     batch.embeddings.push({ id, chunkIndex: start + i, ...chunk });
+
     for (const row of rows ?? []) {
       batch.rows.push({ ...row, embeddingId: id });
     }
   }
+
   return batch;
 }
 
@@ -120,15 +136,22 @@ export function prepareChunkBatch(
 export function textChunks(text: string, source: Source = {}): Chunk[] {
   const chunks: Chunk[] = [];
   let window: string[] = [];
+
   for (const char of text.replaceAll('\0', '').trim()) {
     if (window.length === CHUNK_SIZE) {
       chunks.push({ kind: 'TEXT', content: window.join(''), metadata: source });
+
+      // Retain context for sentences that cross the chunk boundary.
       window = window.slice(-OVERLAP);
     }
+
     window.push(char);
   }
-  if (window.length)
+
+  if (window.length) {
     chunks.push({ kind: 'TEXT', content: window.join(''), metadata: source });
+  }
+
   return chunks;
 }
 
@@ -139,45 +162,65 @@ export function textChunks(text: string, source: Source = {}): Chunk[] {
  */
 export function tableChunks(cells: string[][], source: Source): Chunk[] {
   if (!cells.length) return [];
+
   const [header, ...body] = cells.map((row) =>
     row.map((value) => value.replaceAll('\0', '')),
   );
+
   const width = cells.reduce((max, row) => Math.max(max, row.length), 0);
+
+  // Duplicate column names would overwrite earlier cells when rows become JSON objects.
   const used = new Set<string>();
+
   const columns = Array.from({ length: width }, (_, i) => {
     const base = header[i]?.trim() || 'Column ' + (i + 1);
     let key = base;
+
     for (let n = 2; used.has(key); n++) key = base + ' (' + n + ')';
+
     used.add(key);
+
     return key;
   });
+
   const heading = columns.join(' | ');
+
   if (!body.length) return textChunks(header.join(' '), source);
+
   const chunks: Chunk[] = [];
   let rows: TableRow[] = [];
   let content = heading;
+
   for (const [index, row] of body.entries()) {
     const data = Object.fromEntries(
       columns.map((key, i) => [key, row[i] ?? null]),
     );
+
     rows.push({ rowNumber: index + 1, data });
     content += '\n' + row.join(' | ');
+
     const next = body[index + 1];
-    if (next && content.length + next.join(' | ').length + 1 <= CHUNK_SIZE)
+
+    if (next && content.length + next.join(' | ').length + 1 <= CHUNK_SIZE) {
       continue;
+    }
+
     const metadata = {
       ...source,
       columns,
       firstRow: rows[0].rowNumber,
       lastRow: index + 1,
     };
+
     // A wide row can span several vectors. Persist its structured data only once.
     for (const part of textChunks(content, metadata)) {
       chunks.push({ ...part, kind: 'TABLE', rows });
       rows = [];
     }
+
     content = heading;
   }
+
   return chunks;
 }
 
@@ -187,18 +230,26 @@ export function tableChunks(cells: string[][], source: Source): Chunk[] {
  */
 function pageRows(items: StructuredTextItem[]) {
   const lines: StructuredTextItem[][] = [];
+
   for (const item of items
     .filter((i) => i.str.trim())
     .sort((a, b) => b.y - a.y)) {
     const last = lines.at(-1);
-    if (last && Math.abs(last[0].y - item.y) < 2) last.push(item);
-    else lines.push([item]);
+
+    if (last && Math.abs(last[0].y - item.y) < 2) {
+      last.push(item);
+    } else {
+      lines.push([item]);
+    }
   }
+
   return lines.map((line) => {
     const cells: { x: number; right: number; text: string }[] = [];
+
     for (const item of line.sort((a, b) => a.x - b.x)) {
       const prev = cells.at(-1);
       const right = item.x + item.width;
+
       if (!prev || item.x - prev.right > Math.max(8, item.fontSize)) {
         cells.push({ x: item.x, right, text: item.str.trim() });
       } else {
@@ -206,6 +257,7 @@ function pageRows(items: StructuredTextItem[]) {
         prev.right = right;
       }
     }
+
     return cells;
   });
 }
@@ -217,12 +269,16 @@ function pageRows(items: StructuredTextItem[]) {
  */
 export function pdfChunks(items: StructuredTextItem[], pageNumber: number) {
   const rows = pageRows(items);
+
   const chunks: Chunk[] = [];
   let prose: string[] = [];
   let table = 0;
+
   for (let i = 0; i < rows.length;) {
     const first = rows[i];
     let end = i + 1;
+
+    // Numeric columns often align on the right and text columns on the left.
     while (
       first.length > 1 &&
       rows[end]?.length === first.length &&
@@ -231,24 +287,31 @@ export function pdfChunks(items: StructuredTextItem[], pageNumber: number) {
           Math.abs(cell.x - rows[end][k].x) < 6 ||
           Math.abs(cell.right - rows[end][k].right) < 6,
       )
-    )
+    ) {
       end++;
+    }
+
     if (end === i + 1) {
       prose.push(first.map((cell) => cell.text).join(' '));
     } else {
       chunks.push(...textChunks(prose.join('\n'), { pageNumber }));
       prose = [];
+
       const cells = rows
         .slice(i, end)
         .map((row) => row.map((cell) => cell.text));
+
       // Keep numeric first rows as data when a table continues on another page.
       if (cells[0].some((value) => /^[($€£+-]?\d/.test(value))) {
         cells.unshift(first.map((_, index) => 'Column ' + (index + 1)));
       }
+
       chunks.push(...tableChunks(cells, { pageNumber, table: ++table }));
     }
+
     i = end;
   }
+
   return chunks.concat(textChunks(prose.join('\n'), { pageNumber }));
 }
 

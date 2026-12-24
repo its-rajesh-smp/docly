@@ -65,6 +65,7 @@ export class TableRepository {
    */
   private numeric(column: string) {
     const value = Prisma.sql`trim(r.data->>${column}::text)`;
+
     return Prisma.sql`CASE WHEN ${value} ~ '^[+-]?[$£€₹]?([0-9]+|[0-9]{1,3}(,[0-9]{3})+)([.][0-9]+)?$'
       THEN translate(${value}, ',$£€₹', '')::numeric END`;
   }
@@ -84,12 +85,15 @@ export class TableRepository {
       offset = 0,
       limit = 50,
     } = query;
+
     const conditions = [
       Prisma.sql`r.embedding_id IN (SELECT jsonb_array_elements_text(${JSON.stringify(ids)}::jsonb)::uuid)`,
       Prisma.sql`v.is_active AND v.uploaded_at IS NOT NULL`,
     ];
+
     for (const filter of filters) {
       const { column, operator, value } = filter;
+
       conditions.push(
         operator === 'eq'
           ? Prisma.sql`lower(trim(r.data->>${column}::text)) = lower(${value}::text)`
@@ -101,13 +105,18 @@ export class TableRepository {
       JOIN document_embeddings e ON e.id = r.embedding_id
       JOIN file_versions v ON v.id = e.file_version_id
       WHERE ${Prisma.join(conditions, ' AND ')}`;
+
     const value = column ? this.numeric(column) : Prisma.sql`NULL::numeric`;
     const direction = order === 'desc' ? Prisma.sql`DESC` : Prisma.sql`ASC`;
+
+    // Fetch one extra result to detect another page without a separate count query.
     const page = Prisma.sql`LIMIT ${limit + 1} OFFSET ${offset}`;
+
     if (operation === 'rows') {
       const sort = order
         ? Prisma.sql`${value} ${direction} NULLS LAST,`
         : Prisma.empty;
+
       return this.db.$queryRaw<Record<string, unknown>[]>`
         SELECT r.row_number AS "rowNumber", r.data ${from}
         ORDER BY ${sort} r.row_number ${page}`;
@@ -116,6 +125,7 @@ export class TableRepository {
     const group = groupBy
       ? Prisma.sql`r.data->>${groupBy}::text`
       : Prisma.sql`NULL::text`;
+
     const aggregate = {
       count: Prisma.sql`count(*)`,
       sum: Prisma.sql`sum(${value})`,
@@ -123,10 +133,13 @@ export class TableRepository {
       min: Prisma.sql`min(${value})`,
       max: Prisma.sql`max(${value})`,
     }[operation];
+
+    // Numeric aggregates ignore nulls. Report how many matched rows had no usable number.
     const skipped =
       operation === 'count'
         ? Prisma.sql`0`
         : Prisma.sql`(count(*) - count(${value}))::int`;
+
     return this.db.$queryRaw<Record<string, unknown>[]>`
       SELECT ${group} AS "group", ${aggregate}::text AS value,
              count(*)::int AS "matchedRows", ${skipped} AS "skippedRows"

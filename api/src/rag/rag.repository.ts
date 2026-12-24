@@ -33,9 +33,11 @@ export class RagRepository {
     const kinds = tablesOnly
       ? Prisma.sql`'TABLE'`
       : Prisma.sql`'TEXT', 'TABLE'`;
+
     const fileFilter = fileId
       ? Prisma.sql`AND v.file_id = ${fileId}::uuid`
       : Prisma.empty;
+
     return this.db.$queryRaw<SearchResult[]>`
       SELECT v.file_id AS "fileId", f.name, e.chunk_index AS "chunkIndex",
              e.content, e.metadata
@@ -119,6 +121,8 @@ export class RagRepository {
     for (let start = 0; start < chunks.length; start += EMBEDDING_BATCH_SIZE) {
       const batch = chunks.slice(start, start + EMBEDDING_BATCH_SIZE);
       const { embeddings, rows } = prepareChunkBatch(batch, start);
+
+      // Each table row references an embedding, so insert the parent records first.
       await this.insertEmbeddings(scope, embeddings, tx);
       await this.insertTableRows(rows, tx);
     }
@@ -136,6 +140,7 @@ export class RagRepository {
     tx: Prisma.TransactionClient,
   ) {
     const { userId, folderId, versionId } = scope;
+
     const values = embeddings.map(
       (chunk) => Prisma.sql`(
       ${chunk.id}::uuid, ${versionId}::uuid, ${userId}::uuid, ${folderId}::uuid,
