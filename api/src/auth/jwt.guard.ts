@@ -7,27 +7,13 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { z } from 'zod';
-
-interface Request {
-  headers: { authorization?: string };
-  userId: string;
-}
+import { extractBearerToken, getRequest } from './utils/auth.util.js';
 
 const payloadSchema = z.object({ sub: z.uuid() });
 
-const getRequest = (context: ExecutionContext) =>
-  context.switchToHttp().getRequest<Request>();
-
-/** Returns the token from an "Authorization: Bearer <token>" header. */
-function extractBearerToken(header = '') {
-  const [scheme, token, ...rest] = header.split(' ');
-
-  if (scheme.toLowerCase() !== 'bearer' || rest.length > 0) return undefined;
-
-  return token || undefined;
-}
-
-/** Injects the signed-in user's ID. Use only on routes protected by JwtGuard. */
+/**
+ * Injects the signed-in user's ID. Use only on routes protected by JwtGuard.
+ */
 export const CurrentUserId = createParamDecorator(
   (_data: unknown, context: ExecutionContext) => getRequest(context).userId,
 );
@@ -36,6 +22,11 @@ export const CurrentUserId = createParamDecorator(
 export class JwtGuard implements CanActivate {
   constructor(private readonly jwt: JwtService) {}
 
+  /**
+   * Verifies the bearer token and attaches its user ID to the request.
+   * @param context Execution context for the current HTTP request.
+   * @throws UnauthorizedException if the token is missing or invalid.
+   */
   async canActivate(context: ExecutionContext) {
     const request = getRequest(context);
     const token = extractBearerToken(request.headers.authorization);
@@ -46,6 +37,11 @@ export class JwtGuard implements CanActivate {
     return true;
   }
 
+  /**
+   * Returns the verified subject UUID or throws UnauthorizedException.
+   * @param token Bearer token extracted from the request.
+   * @throws UnauthorizedException if the token or its subject is invalid.
+   */
   private async verifyToken(token: string) {
     try {
       const payload = await this.jwt.verifyAsync(token);

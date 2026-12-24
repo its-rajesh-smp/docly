@@ -1,5 +1,10 @@
 import { z } from 'zod';
+import { envSchema } from '../env.js';
 
+/**
+ * Validates the supplied database URL or builds one from PostgreSQL settings.
+ * @param config Environment variables used to configure the application.
+ */
 export function databaseUrl(config: Record<string, unknown> = process.env) {
   if (config.DATABASE_URL) return z.url().parse(config.DATABASE_URL);
   const url = new URL('postgresql://localhost/docly');
@@ -20,3 +25,13 @@ export function databaseUrl(config: Record<string, unknown> = process.env) {
   url.pathname = z.string().default('docly').parse(config.POSTGRES_DB);
   return url.href;
 }
+
+/**
+ * Validates application settings and fills in defaults before startup.
+ * @param config Environment variables used to configure the application.
+ */
+export const validateEnv = (config: Record<string, unknown>) =>
+  envSchema.parse({
+    ...config,
+    DATABASE_URL: config.DATABASE_URL ?? databaseUrl(config),
+  });

@@ -5,27 +5,11 @@ import {
 } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import type { Prisma } from '../generated/prisma/client.js';
-import { FileRepository, type FileVersionWithFile } from './file.repository.js';
+import { FileRepository } from './file.repository.js';
 import { FolderService } from '../folder/folder.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
-
-// Keep the logical file ID stable across uploads. Only storage actions need a version ID.
-function mapFileVersionToResponse(version: FileVersionWithFile) {
-  return {
-    id: version.fileId,
-    versionId: version.id,
-    folderId: version.folderId,
-    name: version.file.name,
-    version: version.version,
-    size: version.size,
-    contentType: version.contentType,
-    isActive: version.isActive,
-    uploadedAt: version.uploadedAt,
-    createdAt: version.createdAt,
-    updatedAt: version.updatedAt,
-  };
-}
+import { mapFileVersionToResponse } from './utils/file.util.js';
 
 @Injectable()
 export class FileService {
@@ -36,11 +20,12 @@ export class FileService {
   ) {}
 
   /**
-   * Upload a file for the specified user and folder, creating a new file version in the database and uploading the file to S3.
-   * @param userId
-   * @param folderId
-   * @param dto
-   * @returns
+   * Reserves a pending version and returns the signed PUT URL and required upload headers.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param dto File metadata and optional replacement ID.
+   * @throws NotFoundException if the user does not own the requested folder.
+   * @throws ConflictException if the replacement target is missing or incompatible.
    */
   async upload(userId: string, folderId: string, dto: UploadFileDto) {
     // Ensure the folder exists before proceeding with the upload.
@@ -79,10 +64,10 @@ export class FileService {
   }
 
   /**
-   * List all files in a folder for the specified user, returning only the active version of each file.
-   * @param userId
-   * @param folderId
-   * @returns
+   * Checks folder ownership and returns the active version of each file.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @throws NotFoundException if the user does not own the requested folder.
    */
   async list(userId: string, folderId: string) {
     await this.folder.assertExists(userId, folderId);
@@ -96,7 +81,14 @@ export class FileService {
   }
 
   /**
-   * Complete the upload process for a file version, confirming the upload with S3.
+   * Verifies the uploaded object and activates the newest completed version. Repeated calls
+   * return the recorded result.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param versionId ID of the specific file version.
+   * @throws NotFoundException if the version does not match the user, folder and file.
+   * @throws ConflictException if the object is missing or its metadata differs.
    */
   async complete(
     userId: string,
@@ -142,7 +134,13 @@ export class FileService {
   }
 
   /**
-   * Create a download URL for a completed file version.
+   * Returns a temporary S3 URL for a completed version.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param versionId ID of the specific file version.
+   * @throws NotFoundException if the version does not match the user, folder and file.
+   * @throws ConflictException if the upload is still pending.
    */
   async download(
     userId: string,
@@ -165,7 +163,13 @@ export class FileService {
   }
 
   /**
-   * Rename a file for the specified user and file ID, ensuring no name conflicts within the same folder.
+   * Renames the file after checking for a case-insensitive name conflict in its folder.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param name Proposed file name.
+   * @throws NotFoundException if the file is missing from the user's folder.
+   * @throws ConflictException if another file already uses the name.
    */
   async rename(userId: string, folderId: string, fileId: string, name: string) {
     const file = await this.repository.findFile(userId, folderId, fileId);
@@ -188,7 +192,11 @@ export class FileService {
   }
 
   /**
-   * Remove a file and all its versions.
+   * Deletes all stored versions from S3 before removing the file from the database.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @throws NotFoundException if the file is missing from the user's folder.
    */
   async remove(userId: string, folderId: string, fileId: string) {
     const file = await this.repository.findFileWithStorageKeys(
@@ -207,7 +215,12 @@ export class FileService {
   }
 
   /**
-   * Find a file version by user ID and version ID, throwing a NotFoundException if it does not exist.
+   * Loads the version within the user's folder and file or throws NotFoundException.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param versionId ID of the specific file version.
+   * @throws NotFoundException if the version does not match the user, folder and file.
    */
   private async findVersionOrThrow(
     userId: string,
@@ -226,12 +239,12 @@ export class FileService {
   }
 
   /**
-   * Resolve the target file for an upload, either by finding an existing file to replace or creating a new file record.
-   * @param tx
-   * @param userId
-   * @param folderId
-   * @param param3
-   * @returns
+   * Resolves a replacement or creates a file and determines the next version number.
+   * @param tx Transaction shared with the pending version insert.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param dto File name, content type and optional replacement ID.
+   * @throws ConflictException if the replacement target is missing or incompatible.
    */
   private async resolveUploadTarget(
     tx: Prisma.TransactionClient,

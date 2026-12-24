@@ -1,7 +1,6 @@
 import { z } from 'zod';
-import { databaseUrl } from './database-url.js';
 
-const envSchema = z.object({
+export const envSchema = z.object({
   // SERVER
   PORT: z.coerce.number().int().min(0).max(65535).default(3000),
 
@@ -19,9 +18,3 @@ const envSchema = z.object({
 });
 
 export type Env = z.infer<typeof envSchema>;
-
-export const validateEnv = (config: Record<string, unknown>) =>
-  envSchema.parse({
-    ...config,
-    DATABASE_URL: config.DATABASE_URL ?? databaseUrl(config),
-  });

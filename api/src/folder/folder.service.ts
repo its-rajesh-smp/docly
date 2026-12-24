@@ -8,38 +8,38 @@ export class FolderService {
   constructor(private readonly repository: FolderRepository) {}
 
   /**
-   * Creates a new folder for the specified user with the provided data.
-   * @param userId
-   * @param data
-   * @returns
+   * Creates a folder for the signed-in user.
+   * @param userId ID of the signed-in user.
+   * @param data Folder name and optional description.
    */
   create(userId: string, data: CreateFolderDto) {
     return this.repository.create(userId, data);
   }
 
   /**
-   * Get all folders belonging to the specified user, ordered by creation date and ID.
-   * @param userId
-   * @returns
+   * Returns the user's folders in reverse creation order.
+   * @param userId ID of the signed-in user.
    */
   getAll(userId: string) {
     return this.repository.getAll(userId);
   }
 
   /**
-   * Get a single folder by its ID and the user's ID, throwing an error if not found.
-   * @param userId
-   * @param id
-   * @returns
+   * Returns the user's folder or raises an error if it is missing.
+   * @param userId ID of the signed-in user.
+   * @param id ID of the requested folder.
+   * @param tx Optional transaction shared with the caller.
    */
   get(userId: string, id: string, tx?: Prisma.TransactionClient) {
     return this.repository.get(userId, id, tx);
   }
 
   /**
-   * Ensures that a folder exists for the specified user and folder ID, throwing a NotFoundException if it does not.
-   * @param userId
-   * @param id
+   * Checks that the user owns the requested folder.
+   * @param userId ID of the signed-in user.
+   * @param id ID of the requested folder.
+   * @param tx Optional transaction shared with the caller.
+   * @throws NotFoundException if the folder is missing or belongs to another user.
    */
   async assertExists(
     userId: string,
@@ -52,20 +52,19 @@ export class FolderService {
   }
 
   /**
-   * Updates a folder's details for the specified user and folder ID with the provided data.
-   * @param userId
-   * @param id
-   * @param data
-   * @returns
+   * Updates the supplied fields of a folder owned by the user.
+   * @param userId ID of the signed-in user.
+   * @param id ID of the requested folder.
+   * @param data Folder fields to change.
    */
   update(userId: string, id: string, data: UpdateFolderDto) {
     return this.repository.update(userId, id, data);
   }
 
   /**
-   * Deletes a folder for the specified user and folder ID.
-   * @param userId
-   * @param id
+   * Removes an empty folder owned by the user.
+   * @param userId ID of the signed-in user.
+   * @param id ID of the requested folder.
    */
   async remove(userId: string, id: string) {
     return this.repository.remove(userId, id);

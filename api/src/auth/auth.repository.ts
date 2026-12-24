@@ -14,6 +14,10 @@ const publicFields = {
 export class AuthRepository {
   constructor(private readonly db: PrismaService) {}
 
+  /**
+   * Checks whether an account already uses the email address.
+   * @param email Email address associated with the account.
+   */
   async emailExists(email: string) {
     const user = await this.db.user.findUnique({
       where: { email },
@@ -22,6 +26,12 @@ export class AuthRepository {
     return user !== null;
   }
 
+  /**
+   * Stores the password hash and returns only public profile fields.
+   * @param email Email address associated with the account.
+   * @param passwordHash Password hash to store for the account.
+   * @param name Optional display name.
+   */
   createUser(email: string, passwordHash: string, name?: string) {
     return this.db.user.create({
       data: { name, email, password: passwordHash },
@@ -29,6 +39,10 @@ export class AuthRepository {
     });
   }
 
+  /**
+   * Finds the account ID and password hash needed for sign-in, or returns null.
+   * @param email Email address associated with the account.
+   */
   findCredentials(email: string) {
     return this.db.user.findUnique({
       where: { email },
@@ -36,6 +50,10 @@ export class AuthRepository {
     });
   }
 
+  /**
+   * Returns public profile fields for the given user ID, or null if missing.
+   * @param id ID of the account to look up.
+   */
   findProfile(id: string) {
     return this.db.user.findUnique({
       where: { id },

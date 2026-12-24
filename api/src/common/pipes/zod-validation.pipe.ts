@@ -8,6 +8,12 @@ import { z } from 'zod';
 
 @Injectable()
 export class ZodValidationPipe implements PipeTransform {
+  /**
+   * Validates input against the DTO's Zod schema when available.
+   * @param value Incoming value to validate.
+   * @param metadata Argument metadata that identifies the DTO schema.
+   * @throws BadRequestException if the input fails schema validation.
+   */
   transform(value: unknown, { metatype }: ArgumentMetadata) {
     if (
       !metatype ||

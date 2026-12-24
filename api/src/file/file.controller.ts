@@ -20,7 +20,12 @@ import { FileService } from './file.service.js';
 export class FileController {
   constructor(private readonly files: FileService) {}
 
-  /** Request an S3 PUT URL for a new file. */
+  /**
+   * Request an S3 PUT URL for a new file.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param dto File metadata and optional replacement ID.
+   */
   @Post('upload-url')
   @Header('Cache-Control', 'no-store')
   upload(
@@ -31,7 +36,11 @@ export class FileController {
     return this.files.upload(userId, folderId, dto);
   }
 
-  /** List folder contents without exposing signed URLs. */
+  /**
+   * List folder contents without exposing signed URLs.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   */
   @Get()
   list(
     @CurrentUserId() userId: string,
@@ -40,7 +49,13 @@ export class FileController {
     return this.files.list(userId, folderId);
   }
 
-  /** Validate a completed upload against S3. */
+  /**
+   * Validate a completed upload against S3.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param versionId ID of the specific file version.
+   */
   @Post(':fileId/versions/:versionId/complete')
   @HttpCode(200)
   complete(
@@ -52,7 +67,13 @@ export class FileController {
     return this.files.complete(userId, folderId, fileId, versionId);
   }
 
-  /** Request an S3 GET URL. */
+  /**
+   * Request an S3 GET URL.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param versionId ID of the specific file version.
+   */
   @Get(':fileId/versions/:versionId/download-url')
   @Header('Cache-Control', 'no-store')
   download(
@@ -64,7 +85,13 @@ export class FileController {
     return this.files.download(userId, folderId, fileId, versionId);
   }
 
-  /** Change a file's display name. */
+  /**
+   * Change a file's display name.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param dto New display name for the file.
+   */
   @Patch(':fileId')
   rename(
     @CurrentUserId() userId: string,
@@ -75,7 +102,12 @@ export class FileController {
     return this.files.rename(userId, folderId, fileId, dto.name);
   }
 
-  /** Remove a file and its metadata. */
+  /**
+   * Remove a file and its metadata.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   */
   @Delete(':fileId')
   @HttpCode(204)
   remove(

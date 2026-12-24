@@ -45,10 +45,19 @@ type NewVersion = {
 export class FileRepository {
   constructor(private readonly db: PrismaService) {}
 
+  /**
+   * Runs the callback in a single transaction and rolls back if it throws.
+   * @param work Callback that receives the shared transaction client.
+   */
   transaction<T>(work: (tx: Prisma.TransactionClient) => Promise<T>) {
     return this.db.$transaction(work);
   }
 
+  /**
+   * Lists active versions in the user's folder, newest first.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   */
   listActiveVersions(userId: string, folderId: string) {
     return this.db.fileVersion.findMany({
       where: { userId, folderId, isActive: true },
@@ -57,6 +66,13 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Loads a version and its S3 key only when the owner, folder and file all match.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param versionId ID of the specific file version.
+   */
   findVersion(
     userId: string,
     folderId: string,
@@ -69,6 +85,12 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Returns the file ID if it belongs to the user's folder, otherwise null.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   */
   findFile(userId: string, folderId: string, fileId: string) {
     return this.db.file.findUnique({
       where: { id: fileId, userId, folderId },
@@ -76,6 +98,13 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Finds another file with the proposed name in the same folder, ignoring case.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param name Proposed file name.
+   */
   findNameConflict(
     userId: string,
     folderId: string,
@@ -93,6 +122,13 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Updates the file's display name without changing its version keys.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   * @param name Proposed file name.
+   */
   rename(userId: string, folderId: string, fileId: string, name: string) {
     return this.db.file.update({
       where: { id: fileId, userId, folderId },
@@ -101,6 +137,12 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Loads every version's S3 key so the caller can remove stored objects.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   */
   findFileWithStorageKeys(userId: string, folderId: string, fileId: string) {
     return this.db.file.findUnique({
       where: { id: fileId, userId, folderId },
@@ -108,10 +150,24 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Deletes the file record and its dependent versions from the database.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID shared by all versions of the file.
+   */
   async remove(userId: string, folderId: string, fileId: string) {
     await this.db.file.delete({ where: { id: fileId, userId, folderId } });
   }
 
+  /**
+   * Finds a replacement target whose active version matches the requested content type.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param id ID of the file to replace.
+   * @param contentType Required MIME type of the active version.
+   * @param tx Optional transaction shared with the caller.
+   */
   findReplacement(
     userId: string,
     folderId: string,
@@ -130,6 +186,13 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Looks up a file by case-insensitive name and includes its latest version number.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param name File name within the folder.
+   * @param tx Optional transaction shared with the caller.
+   */
   findByName(
     userId: string,
     folderId: string,
@@ -142,6 +205,13 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Creates the logical file that subsequent versions will share.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param name File name within the folder.
+   * @param tx Optional transaction shared with the caller.
+   */
   createFile(
     userId: string,
     folderId: string,
@@ -154,10 +224,21 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Stores a pending upload and returns its version details with the file name.
+   * @param data Pending version details, including the S3 key.
+   * @param tx Optional transaction shared with the caller.
+   */
   createVersion(data: NewVersion, tx: Prisma.TransactionClient = this.db) {
     return tx.fileVersion.create({ data, select: versionFields });
   }
 
+  /**
+   * Returns the active version's ID and sequence number, or null if none is active.
+   * @param userId ID of the signed-in user.
+   * @param fileId ID shared by all versions of the file.
+   * @param tx Optional transaction shared with the caller.
+   */
   findActiveVersion(
     userId: string,
     fileId: string,
@@ -169,6 +250,12 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Clears the active flag while preserving the version in the file history.
+   * @param userId ID of the signed-in user.
+   * @param id ID of the version to update.
+   * @param tx Optional transaction shared with the caller.
+   */
   deactivateVersion(
     userId: string,
     id: string,
@@ -180,6 +267,13 @@ export class FileRepository {
     });
   }
 
+  /**
+   * Records the upload time and applies the caller's decision about activation.
+   * @param userId ID of the signed-in user.
+   * @param id ID of the version to update.
+   * @param isActive Whether the completed version becomes active.
+   * @param tx Optional transaction shared with the caller.
+   */
   completeVersion(
     userId: string,
     id: string,

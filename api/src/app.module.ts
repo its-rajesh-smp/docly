@@ -1,5 +1,5 @@
 import { ConfigModule } from '@nestjs/config';
-import { validateEnv } from './config/env.js';
+import { validateEnv } from './config/utils/config.util.js';
 import { HealthController } from './health/health.controller.js';
 import { FileModule } from './file/file.module.js';
 import { AuthModule } from './auth/auth.module.js';

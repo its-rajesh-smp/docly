@@ -4,6 +4,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { S3Repository, type FileMetadata } from './s3.repository.js';
+import { buildStorageKey } from './utils/storage.util.js';
 
 const S3_TIMEOUT = 300; // seconds
 
@@ -12,9 +13,10 @@ export class S3Service {
   constructor(private readonly repository: S3Repository) {}
 
   /**
-   * Run an S3 operation and handle errors, throwing appropriate exceptions.
-   * @param operation
-   * @returns
+   * Checks storage configuration and maps S3 failures to HTTP exceptions.
+   * @param operation Storage operation to execute.
+   * @throws ConflictException if S3 reports a missing upload.
+   * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
   private async run<T>(operation: () => Promise<T>): Promise<T> {
     if (!this.repository.isConfigured())
@@ -28,22 +30,13 @@ export class S3Service {
     }
   }
 
-  /**
-   * Generate the S3 key for a file version.
-   * @param userId
-   * @param folderId
-   * @param versionId
-   * @returns
-   */
-  key(userId: string, folderId: string, versionId: string) {
-    return ['users', userId, 'folders', folderId, 'files', versionId].join('/');
-  }
+  readonly key = buildStorageKey;
 
   /**
-   * Generate a signed URL for uploading a file to S3.
-   * @param key
-   * @param file
-   * @returns
+   * Returns a signed PUT URL, its lifetime in seconds and the required request headers.
+   * @param key S3 object key for the file version.
+   * @param file Expected file size in bytes and MIME type.
+   * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
   async upload(key: string, file: FileMetadata) {
     const expiresIn = S3_TIMEOUT;
@@ -58,10 +51,11 @@ export class S3Service {
   }
 
   /**
-   * Confirm that an object exists in S3 with the expected metadata.
-   * @param key
-   * @param file
-   * @returns
+   * Checks the stored size and content type against the pending upload.
+   * @param key S3 object key for the file version.
+   * @param file Expected file size in bytes and MIME type.
+   * @throws ConflictException if the object is missing or its metadata differs.
+   * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
   async confirm(key: string, file: FileMetadata) {
     const result = await this.run(() => this.repository.metadata(key));
@@ -71,10 +65,10 @@ export class S3Service {
   }
 
   /**
-   * Generate a signed URL for downloading a file from S3.
-   * @param key
-   * @param name
-   * @returns
+   * Returns a signed attachment URL and its lifetime in seconds.
+   * @param key S3 object key for the file version.
+   * @param name Filename suggested to the browser.
+   * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
   async download(key: string, name: string) {
     const expiresIn = S3_TIMEOUT;
@@ -85,8 +79,9 @@ export class S3Service {
   }
 
   /**
-   * Permanently delete one object in the unversioned bucket.
-   * @param key
+   * Removes one stored object by its version-specific key.
+   * @param key S3 object key for the file version.
+   * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
   async remove(key: string) {
     await this.run(() => this.repository.remove(key));

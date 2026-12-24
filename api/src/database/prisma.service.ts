@@ -16,9 +16,17 @@ export class PrismaService
       }),
     });
   }
+
+  /**
+   * Opens the database connection during module initialization.
+   */
   async onModuleInit() {
     await this.$connect();
   }
+
+  /**
+   * Closes the database connection during module shutdown.
+   */
   async onModuleDestroy() {
     await this.$disconnect();
   }

@@ -26,10 +26,19 @@ export class S3Repository {
     });
   }
 
+  /**
+   * Checks whether both a bucket name and a region were supplied.
+   */
   isConfigured() {
     return Boolean(this.bucket && this.region);
   }
 
+  /**
+   * Signs a PUT with the expected size, content type and a condition preventing overwrites.
+   * @param key S3 object key for the file version.
+   * @param file Expected file size in bytes and MIME type.
+   * @param expiresIn URL lifetime in seconds.
+   */
   signUpload(key: string, file: FileMetadata, expiresIn: number) {
     const command = new PutObjectCommand({
       Bucket: this.bucket,
@@ -48,6 +57,10 @@ export class S3Repository {
     });
   }
 
+  /**
+   * Reads the stored size and content type with a HEAD request.
+   * @param key S3 object key for the file version.
+   */
   async metadata(key: string) {
     const result = await this.client.send(
       new HeadObjectCommand({ Bucket: this.bucket, Key: key }),
@@ -55,6 +68,12 @@ export class S3Repository {
     return { size: result.ContentLength, contentType: result.ContentType };
   }
 
+  /**
+   * Signs a GET that serves the object as an attachment with the supplied filename.
+   * @param key S3 object key for the file version.
+   * @param name Filename suggested to the browser.
+   * @param expiresIn URL lifetime in seconds.
+   */
   signDownload(key: string, name: string, expiresIn: number) {
     const encoded = encodeURIComponent(name).replace(/'/g, '%27');
     const command = new GetObjectCommand({
@@ -65,6 +84,10 @@ export class S3Repository {
     return getSignedUrl(this.client, command, { expiresIn });
   }
 
+  /**
+   * Deletes the object identified by its key from the configured bucket.
+   * @param key S3 object key for the file version.
+   */
   async remove(key: string) {
     await this.client.send(
       new DeleteObjectCommand({ Bucket: this.bucket, Key: key }),

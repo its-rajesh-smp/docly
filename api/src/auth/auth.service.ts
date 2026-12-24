@@ -19,9 +19,9 @@ export class AuthService {
   ) {}
 
   /**
-   * Signs up a new user and returns the public profile fields.
-   * @param signUpDto
-   * @returns
+   * Rejects duplicate emails, hashes the password and returns the new public profile.
+   * @param dto Email, password and optional display name.
+   * @throws ConflictException if the email address is already registered.
    */
   async signUp({ name, email, password }: SignUpDto) {
     if (await this.repository.emailExists(email)) {
@@ -34,9 +34,9 @@ export class AuthService {
   }
 
   /**
-   * Signs in a user and returns an access token and expiration time.
-   * @param signInDto
-   * @returns
+   * Verifies credentials and returns a bearer token with its lifetime in seconds.
+   * @param dto Email and password supplied for sign-in.
+   * @throws UnauthorizedException if the credentials are invalid.
    */
   async signIn({ email, password }: SignInDto) {
     const user = await this.repository.findCredentials(email);
@@ -58,9 +58,9 @@ export class AuthService {
   }
 
   /**
-   * Returns the public profile fields for the user with the given ID.
-   * @param id
-   * @returns
+   * Returns the signed-in user's public profile or rejects a missing account.
+   * @param id ID of the account to look up.
+   * @throws UnauthorizedException if the account no longer exists.
    */
   async profile(id: string) {
     const user = await this.repository.findProfile(id);
