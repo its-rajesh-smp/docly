@@ -20,7 +20,10 @@ The initial migration includes the vector and structured row tables used by docu
 Set `GEMINI_API_KEY` in the root `.env` for Docker Compose or in the API environment
 when running directly. Rebuild the API container after installing the parser dependencies.
 Upload completion sends extracted text, table contents and supported images to Google's
-Gemini Embedding 2 API. Only use documents you are authorized to process there.
+Gemini Embedding 2 API. In parallel, Gemini generates a plain-text summary from
+up to 64 text or table chunks and four images sampled across the document.
+The summary can omit details in long documents. Only use documents you are
+authorized to process there.
 
 Completion runs synchronously. It verifies the upload, reads the S3 object and prepares
 768-dimensional embeddings before opening the write transaction. Text chunks contain
@@ -29,8 +32,8 @@ tables use the first nonempty row as headers. DOCX and PDF tables are extracted
 where possible. PDF table detection uses column alignment and can miss complex layouts.
 Visual chunks use the original image or a page rendering, without OCR or captions.
 
-The transaction stores vectors, source locations and structured rows together with
-version completion. On failure the version stays pending and the prior active version
+The transaction stores vectors, source locations, structured rows and the version's
+`summary` together. If indexing or summarization fails, the version stays pending and the prior active version
 remains available. Retry the same completion request after resolving the failure.
 Already completed versions are returned unchanged, including uploads from before
 indexing was enabled. Older versions keep their own indexes until the file is deleted.

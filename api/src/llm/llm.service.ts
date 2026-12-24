@@ -1,7 +1,13 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { embed, embedMany, type LanguageModel } from 'ai';
+import {
+  embed,
+  embedMany,
+  generateText,
+  type LanguageModel,
+  type UserContent,
+} from 'ai';
 import type { Env } from '../config/env.js';
 import { documentBatches, type DocumentInput } from './utils/llm.util.js';
 
@@ -31,6 +37,29 @@ export class LlmService {
   chatModel(): LanguageModel {
     const google = this.googleProvider();
     return google(CHAT_MODEL);
+  }
+
+  /**
+   * Generates a document summary without chat history or tools.
+   * @param instructions System prompt defining what the summary should cover.
+   * @param content Selected text, tables and images from the document.
+   * @throws ServiceUnavailableException if the model fails or returns an empty summary.
+   */
+  async summarizeDocument(instructions: string, content: UserContent) {
+    const model = this.chatModel();
+    try {
+      const { text } = await generateText({
+        model,
+        system: instructions,
+        messages: [{ role: 'user', content }],
+        abortSignal: AbortSignal.timeout(45000),
+      });
+      const summary = text.trim();
+      if (!summary) throw new Error('Empty summary');
+      return summary;
+    } catch {
+      throw new ServiceUnavailableException('Document summarization failed');
+    }
   }
 
   /**

@@ -92,7 +92,7 @@ export class FileService {
    * @throws NotFoundException if the version does not match the user, folder and file.
    * @throws ConflictException if the object is missing or its metadata differs.
    * @throws UnprocessableEntityException if the file cannot be indexed.
-   * @throws ServiceUnavailableException if storage or embeddings are unavailable.
+   * @throws ServiceUnavailableException if storage, embedding or summarization fails.
    */
   async complete(
     userId: string,
@@ -115,8 +115,10 @@ export class FileService {
     await this.s3.confirm(s3Key, version);
     const bytes = await this.s3.read(s3Key, version.size);
 
-    // Prepare the file for retrieval by extracting and embedding its content, which may involve processing text, tables, PDFs, or images depending on the file type.
-    const chunks = await this.rag.prepare(bytes, version.contentType);
+    const { chunks, summary } = await this.rag.prepare(
+      bytes,
+      version.contentType,
+    );
 
     return this.repository.transaction(async (tx) => {
       // Store the extracted chunks in the RAG repository, associating them with the specific file version and user context.
@@ -138,6 +140,7 @@ export class FileService {
         userId,
         versionId,
         isActive,
+        summary,
         tx,
       );
       return mapFileVersionToResponse(completed);

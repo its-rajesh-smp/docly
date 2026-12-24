@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import type { UserContent } from 'ai';
 import type { StructuredTextItem } from 'unpdf';
 import type {
   Chunk,
@@ -10,6 +11,57 @@ import type {
 
 const CHUNK_SIZE = 1500;
 const OVERLAP = 150;
+const SUMMARY_TEXT_LIMIT = 64;
+const SUMMARY_IMAGE_LIMIT = 4;
+
+/**
+ * Samples evenly across a document, including its first and last sections.
+ * @param chunks Ordered chunks of the same input type.
+ * @param limit Maximum number of sections to include.
+ */
+function sampleChunks(chunks: Chunk[], limit: number) {
+  if (chunks.length <= limit) return chunks;
+  const stride = (chunks.length - 1) / (limit - 1);
+  return Array.from(
+    { length: limit },
+    (_, index) => chunks[Math.round(index * stride)],
+  );
+}
+
+/**
+ * Builds a bounded summary request while preserving the original reading order.
+ * @param chunks Extracted text, tables and images from one file version.
+ */
+export function summaryContent(chunks: Chunk[]): UserContent {
+  const selected = new Set([
+    ...sampleChunks(
+      chunks.filter((chunk) => !chunk.image),
+      SUMMARY_TEXT_LIMIT,
+    ),
+    ...sampleChunks(
+      chunks.filter((chunk) => chunk.image),
+      SUMMARY_IMAGE_LIMIT,
+    ),
+  ]);
+  const content: UserContent = [];
+  for (const chunk of chunks) {
+    if (!selected.has(chunk)) continue;
+    if (chunk.image) {
+      content.push({
+        type: 'file',
+        data: chunk.image.data,
+        mediaType: chunk.image.mimeType,
+      });
+    } else {
+      const sheet = chunk.metadata.sheet;
+      content.push({
+        type: 'text',
+        text: sheet ? `Sheet: ${sheet}\n${chunk.content}` : chunk.content,
+      });
+    }
+  }
+  return content;
+}
 
 /**
  * Assigns each chunk a document-wide index and links its rows before insertion.

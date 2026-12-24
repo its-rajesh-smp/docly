@@ -3,6 +3,8 @@ import { LlmService } from '../llm/llm.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { ExtractionService } from './extraction.service.js';
 import { RagRepository } from './rag.repository.js';
+import { DOCUMENT_SUMMARY_PROMPT } from './rag.prompts.js';
+import { summaryContent } from './utils/rag.util.js';
 import type { FolderScope, IndexedChunk, VersionScope } from './rag.types.js';
 
 const PAGE_CHUNK_LIMIT = 12;
@@ -65,26 +67,36 @@ export class RagService {
   }
 
   /**
-   * Parses and embeds the document before the file completion transaction begins.
+   * Extracts the document once and prepares its index and summary before the transaction.
    * @param bytes Verified S3 object bytes.
    * @param contentType MIME type recorded for the upload.
-   * @returns Ordered chunks with their embedding vectors.
+   * @returns Ordered chunks with their vectors and a summary of this version.
    * @throws UnprocessableEntityException if the document cannot be parsed.
-   * @throws ServiceUnavailableException if embedding fails.
+   * @throws ServiceUnavailableException if embedding or summarization fails.
    */
-  async prepare(bytes: Buffer, contentType: string): Promise<IndexedChunk[]> {
-    const chunks = await this.extraction.extract(bytes, contentType);
-    const { model, vectors } = await this.llm.embedDocuments(
-      chunks.map((chunk) => chunk.image ?? chunk.content),
-    );
+  async prepare(bytes: Buffer, contentType: string) {
+    const extracted = await this.extraction.extract(bytes, contentType);
 
-    return chunks.map(({ kind, content, metadata, rows }, index) => ({
-      kind,
-      content,
-      metadata: { ...metadata, model },
-      rows,
-      embedding: vectors[index],
-    }));
+    const [{ model, vectors }, summary] = await Promise.all([
+      this.llm.embedDocuments(
+        extracted.map((chunk) => chunk.image ?? chunk.content),
+      ),
+      this.llm.summarizeDocument(
+        DOCUMENT_SUMMARY_PROMPT,
+        summaryContent(extracted),
+      ),
+    ]);
+
+    const chunks: IndexedChunk[] = extracted.map(
+      ({ kind, content, metadata, rows }, index) => ({
+        kind,
+        content,
+        metadata: { ...metadata, model },
+        rows,
+        embedding: vectors[index],
+      }),
+    );
+    return { chunks, summary };
   }
 
   /**
