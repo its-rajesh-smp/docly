@@ -19,3 +19,9 @@ body:json {
     "question": "What are the main points of this document?"
   }
 }
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("messageId", res.body.messages[1].id);
+  }
+}

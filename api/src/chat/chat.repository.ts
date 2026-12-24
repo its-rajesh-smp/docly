@@ -7,7 +7,7 @@ export class ChatRepository {
   constructor(private readonly db: PrismaService) {}
 
   /**
-   * Commits the message and its thread activity together.
+   * Commits both messages and the thread activity together.
    * @param work Operations sharing the message transaction.
    */
   transaction<T>(work: (tx: Prisma.TransactionClient) => Promise<T>) {
@@ -25,6 +25,22 @@ export class ChatRepository {
       where: { userId, folderId, threadId },
       orderBy: { orderIndex: 'asc' },
     });
+  }
+
+  /**
+   * Loads the last 12 messages in chronological order for the agent.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the requested thread.
+   */
+  async recentMessages(userId: string, folderId: string, threadId: string) {
+    const messages = await this.db.chatMessage.findMany({
+      where: { userId, folderId, threadId },
+      orderBy: { orderIndex: 'desc' },
+      take: 12,
+      select: { role: true, body: true },
+    });
+    return messages.reverse();
   }
 
   /**

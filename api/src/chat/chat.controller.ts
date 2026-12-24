@@ -32,7 +32,7 @@ export class ChatController {
   }
 
   /**
-   * Saves a question and returns the stored message.
+   * Returns the saved question and the agent's reply.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
    * @param threadId ID of the receiving thread.

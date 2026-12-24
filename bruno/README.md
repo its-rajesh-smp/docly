@@ -8,7 +8,7 @@ After creating a folder, run request 17 to create a thread titled `New Thread`. 
 
 ## Chat
 
-Request 19 saves a question as a human message in the selected thread. The question must contain 1–2,000 characters after trimming. Request 20 lists messages in conversation order. A new thread returns an empty array. Saving a question does not generate a reply.
+Request 19 sends the last 12 messages in the selected thread and the current question to Gemini. Set `GEMINI_API_KEY` on the API. The question must contain 1–2,000 characters after trimming. A successful response contains `threadId` and `messages` with the saved question followed by the reply. Bruno saves the reply ID for feedback. Request 20 lists the full thread in conversation order.
 
 ## Chat feedback
 
