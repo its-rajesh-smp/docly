@@ -57,17 +57,22 @@ export class FileRepository {
     });
   }
 
-  findVersion(userId: string, id: string) {
+  findVersion(
+    userId: string,
+    folderId: string,
+    fileId: string,
+    versionId: string,
+  ) {
     return this.db.fileVersion.findUnique({
-      where: { id, userId },
+      where: { id: versionId, userId, folderId, fileId },
       select: { ...versionFields, s3Key: true },
     });
   }
 
-  findFile(userId: string, fileId: string) {
+  findFile(userId: string, folderId: string, fileId: string) {
     return this.db.file.findUnique({
-      where: { id: fileId, userId },
-      select: { folderId: true },
+      where: { id: fileId, userId, folderId },
+      select: { id: true },
     });
   }
 
@@ -88,23 +93,23 @@ export class FileRepository {
     });
   }
 
-  rename(userId: string, fileId: string, name: string) {
+  rename(userId: string, folderId: string, fileId: string, name: string) {
     return this.db.file.update({
-      where: { id: fileId, userId },
+      where: { id: fileId, userId, folderId },
       data: { name },
       select: { id: true, folderId: true, name: true },
     });
   }
 
-  findFileWithStorageKeys(userId: string, fileId: string) {
+  findFileWithStorageKeys(userId: string, folderId: string, fileId: string) {
     return this.db.file.findUnique({
-      where: { id: fileId, userId },
+      where: { id: fileId, userId, folderId },
       select: { versions: { select: { s3Key: true } } },
     });
   }
 
-  async remove(userId: string, fileId: string) {
-    await this.db.file.delete({ where: { id: fileId, userId } });
+  async remove(userId: string, folderId: string, fileId: string) {
+    await this.db.file.delete({ where: { id: fileId, userId, folderId } });
   }
 
   findReplacement(

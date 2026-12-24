@@ -31,9 +31,9 @@ Use a private, unversioned S3 bucket. Docly assigns a separate object key to eve
 - Upload and file list responses use `id` for the file and `versionId` for the upload.
   Use the stable file ID for `replaceId`, rename and deletion. The folder list returns only active versions.
   A pending replacement leaves the current version visible until the new upload is confirmed.
-- Complete uploads with `POST /file-versions/:versionId/complete` and request downloads with
-  `GET /file-versions/:versionId/download-url`.
-- Send `DELETE /files/:fileId` to remove the entire file. The service removes storage objects for
+- Complete uploads with `POST /folders/:folderId/files/:fileId/versions/:versionId/complete` and request downloads with
+  `GET /folders/:folderId/files/:fileId/versions/:versionId/download-url`.
+- Send `DELETE /folders/:folderId/files/:fileId` to remove the entire file. The service removes storage objects for
   all uploads, including pending ones. PostgreSQL cascades deletion to versions, embeddings and rows.
 - The baseline enforces case-insensitive file names within a folder and at most one active version per file.
   Keep these SQL indexes when changing the schema.

@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '../generated/prisma/client.js';
 import { FolderRepository } from './folder.repository.js';
 import type { CreateFolderDto, UpdateFolderDto } from './folder.dto.js';
 
@@ -31,8 +32,8 @@ export class FolderService {
    * @param id
    * @returns
    */
-  get(userId: string, id: string) {
-    return this.repository.get(userId, id);
+  get(userId: string, id: string, tx?: Prisma.TransactionClient) {
+    return this.repository.get(userId, id, tx);
   }
 
   /**
@@ -40,8 +41,12 @@ export class FolderService {
    * @param userId
    * @param id
    */
-  async assertExists(userId: string, id: string) {
-    if (!(await this.repository.exists(userId, id))) {
+  async assertExists(
+    userId: string,
+    id: string,
+    tx?: Prisma.TransactionClient,
+  ) {
+    if (!(await this.repository.exists(userId, id, tx))) {
       throw new NotFoundException('Folder not found');
     }
   }

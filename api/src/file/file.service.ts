@@ -97,12 +97,19 @@ export class FileService {
 
   /**
    * Complete the upload process for a file version, confirming the upload with S3.
-   * @param userId
-   * @param id
-   * @returns
    */
-  async complete(userId: string, id: string) {
-    const { s3Key, ...version } = await this.findVersionOrThrow(userId, id);
+  async complete(
+    userId: string,
+    folderId: string,
+    fileId: string,
+    versionId: string,
+  ) {
+    const { s3Key, ...version } = await this.findVersionOrThrow(
+      userId,
+      folderId,
+      fileId,
+      versionId,
+    );
 
     // If the file version has already been marked as uploaded, we can return it directly without reprocessing.
     if (version.uploadedAt) {
@@ -126,7 +133,7 @@ export class FileService {
 
       const completed = await this.repository.completeVersion(
         userId,
-        id,
+        versionId,
         isActive,
         tx,
       );
@@ -136,11 +143,19 @@ export class FileService {
 
   /**
    * Create a download URL for a completed file version.
-   * @param userId The owner of the file.
-   * @param versionId The version to download.
    */
-  async download(userId: string, versionId: string) {
-    const version = await this.findVersionOrThrow(userId, versionId);
+  async download(
+    userId: string,
+    folderId: string,
+    fileId: string,
+    versionId: string,
+  ) {
+    const version = await this.findVersionOrThrow(
+      userId,
+      folderId,
+      fileId,
+      versionId,
+    );
 
     if (!version.uploadedAt) {
       throw new ConflictException('Upload is pending');
@@ -151,13 +166,9 @@ export class FileService {
 
   /**
    * Rename a file for the specified user and file ID, ensuring no name conflicts within the same folder.
-   * @param userId
-   * @param fileId
-   * @param name
-   * @returns
    */
-  async rename(userId: string, fileId: string, name: string) {
-    const file = await this.repository.findFile(userId, fileId);
+  async rename(userId: string, folderId: string, fileId: string, name: string) {
+    const file = await this.repository.findFile(userId, folderId, fileId);
 
     if (!file) throw new NotFoundException('File not found');
 
@@ -165,7 +176,7 @@ export class FileService {
     // For now, we check for conflicts manually.
     const conflict = await this.repository.findNameConflict(
       userId,
-      file.folderId,
+      folderId,
       fileId,
       name,
     );
@@ -173,16 +184,18 @@ export class FileService {
     if (conflict)
       throw new ConflictException('A document with that name already exists.');
 
-    return this.repository.rename(userId, fileId, name);
+    return this.repository.rename(userId, folderId, fileId, name);
   }
 
   /**
    * Remove a file and all its versions.
-   * @param userId
-   * @param fileId
    */
-  async remove(userId: string, fileId: string) {
-    const file = await this.repository.findFileWithStorageKeys(userId, fileId);
+  async remove(userId: string, folderId: string, fileId: string) {
+    const file = await this.repository.findFileWithStorageKeys(
+      userId,
+      folderId,
+      fileId,
+    );
 
     if (!file) throw new NotFoundException('File not found');
 
@@ -190,17 +203,24 @@ export class FileService {
       await this.s3.remove(s3Key);
     }
 
-    await this.repository.remove(userId, fileId);
+    await this.repository.remove(userId, folderId, fileId);
   }
 
   /**
    * Find a file version by user ID and version ID, throwing a NotFoundException if it does not exist.
-   * @param userId
-   * @param id
-   * @returns
    */
-  private async findVersionOrThrow(userId: string, id: string) {
-    const version = await this.repository.findVersion(userId, id);
+  private async findVersionOrThrow(
+    userId: string,
+    folderId: string,
+    fileId: string,
+    versionId: string,
+  ) {
+    const version = await this.repository.findVersion(
+      userId,
+      folderId,
+      fileId,
+      versionId,
+    );
     if (!version) throw new NotFoundException('File not found');
     return version;
   }

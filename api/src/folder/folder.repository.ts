@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import type { CreateFolderDto, UpdateFolderDto } from './folder.dto.js';
 
 @Injectable()
@@ -19,12 +20,16 @@ export class FolderRepository {
     });
   }
 
-  get(userId: string, id: string) {
-    return this.db.folder.findUniqueOrThrow({ where: { id, userId } });
+  get(userId: string, id: string, tx: Prisma.TransactionClient = this.db) {
+    return tx.folder.findUniqueOrThrow({ where: { id, userId } });
   }
 
-  async exists(userId: string, id: string) {
-    const folder = await this.db.folder.findUnique({
+  async exists(
+    userId: string,
+    id: string,
+    tx: Prisma.TransactionClient = this.db,
+  ) {
+    const folder = await tx.folder.findUnique({
       where: { id, userId },
       select: { id: true },
     });
