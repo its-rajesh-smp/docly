@@ -34,6 +34,22 @@ export class S3Repository {
   }
 
   /**
+   * Reads the object bytes for ingestion, checking the expected upload size.
+   * @param key Storage key of the verified version.
+   * @param size Expected number of bytes.
+   */
+  async read(key: string, size: number) {
+    const result = await this.client.send(
+      new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+    );
+    if (!result.Body || result.ContentLength !== size) {
+      if (result.Body && 'destroy' in result.Body) result.Body.destroy();
+      throw new Error('Unexpected object size');
+    }
+    return Buffer.from(await result.Body.transformToByteArray());
+  }
+
+  /**
    * Signs a PUT with the expected size, content type and a condition preventing overwrites.
    * @param key S3 object key for the file version.
    * @param file Expected file size in bytes and MIME type.

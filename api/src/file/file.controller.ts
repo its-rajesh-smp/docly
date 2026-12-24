@@ -50,7 +50,7 @@ export class FileController {
   }
 
   /**
-   * Validate a completed upload against S3.
+   * Verifies the upload and indexes its contents before completing the version.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
    * @param fileId ID shared by all versions of the file.

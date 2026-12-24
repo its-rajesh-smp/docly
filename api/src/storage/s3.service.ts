@@ -33,6 +33,16 @@ export class S3Service {
   readonly key = buildStorageKey;
 
   /**
+   * Reads a confirmed upload for server-side processing.
+   * @param key Storage key of the verified version.
+   * @param size Expected number of bytes.
+   * @throws ServiceUnavailableException if the object cannot be read.
+   */
+  read(key: string, size: number) {
+    return this.run(() => this.repository.read(key, size));
+  }
+
+  /**
    * Returns a signed PUT URL, its lifetime in seconds and the required request headers.
    * @param key S3 object key for the file version.
    * @param file Expected file size in bytes and MIME type.

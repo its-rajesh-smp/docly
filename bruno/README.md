@@ -14,6 +14,8 @@ Request 19 requires an existing AI reply. Set `folderId`, `threadId` and `messag
 
 Requests 9 through 16 use your configured S3 bucket. The sample uploads the five ASCII bytes `hello` without a newline. For another file, change the metadata and send the raw bytes as a binary body. Use the exact size in bytes, Content-Type and If-None-Match headers. Do not send a Docly bearer token to S3.
 
+Set `GEMINI_API_KEY` on the API before completing uploads. Completion sends document content to Gemini for embedding and waits for indexing to finish.
+
 1. Request an upload URL. It expires in five minutes. Each request creates a pending version. Same-name uploads reuse the file ID.
 2. PUT the bytes directly to S3, then call Complete upload. A null uploadedAt means the file is pending.
 3. Request a download URL and GET it within one minute. Treat signed URLs as private and do not save them in the collection.

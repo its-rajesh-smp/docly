@@ -50,7 +50,7 @@ export class FileRepository {
    * @param work Callback that receives the shared transaction client.
    */
   transaction<T>(work: (tx: Prisma.TransactionClient) => Promise<T>) {
-    return this.db.$transaction(work);
+    return this.db.$transaction(work, { timeout: 30000 });
   }
 
   /**

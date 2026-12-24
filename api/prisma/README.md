@@ -13,8 +13,28 @@ pnpm exec prisma generate
 pnpm exec prisma migrate deploy
 ```
 
-The schema retains the conversation and document indexing tables for later development.
-The current API handles authentication, folders and versioned files.
+The initial migration includes the vector and structured row tables used by document ingestion.
+
+## Document ingestion
+
+Set `GEMINI_API_KEY` in the root `.env` for Docker Compose or in the API environment
+when running directly. Rebuild the API container after installing the parser dependencies.
+Upload completion sends extracted text, table contents and supported images to Google's
+Gemini Embedding 2 API. Only use documents you are authorized to process there.
+
+Completion runs synchronously. It verifies the upload, reads the S3 object and prepares
+768-dimensional embeddings before opening the write transaction. Text chunks contain
+up to 1,500 Unicode characters with 150 characters of overlap. CSV and worksheet
+tables use the first nonempty row as headers. DOCX and PDF tables are extracted
+where possible. PDF table detection uses column alignment and can miss complex layouts.
+Visual chunks use the original image or a page rendering, without OCR or captions.
+
+The transaction stores vectors, source locations and structured rows together with
+version completion. On failure the version stays pending and the prior active version
+remains available. Retry the same completion request after resolving the failure.
+Already completed versions are returned unchanged, including uploads from before
+indexing was enabled. Older versions keep their own indexes until the file is deleted.
+Future retrieval must filter by owner, folder and active version.
 
 ## Ownership
 

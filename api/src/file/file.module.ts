@@ -6,9 +6,10 @@ import { FileController } from './file.controller.js';
 import { FileService } from './file.service.js';
 import { FolderModule } from '../folder/folder.module.js';
 import { FileRepository } from './file.repository.js';
+import { RagModule } from '../rag/rag.module.js';
 
 @Module({
-  imports: [AuthModule, DatabaseModule, FolderModule, StorageModule],
+  imports: [AuthModule, DatabaseModule, FolderModule, StorageModule, RagModule],
   controllers: [FileController],
   providers: [FileRepository, FileService],
   exports: [],
