@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 
-export const RenameFileSchema = z.strictObject({
+const FileNameSchema = z.strictObject({
   name: z
     .string()
     .trim()
@@ -16,7 +16,9 @@ export const RenameFileSchema = z.strictObject({
     ),
 });
 
-export const UploadFileSchema = RenameFileSchema.extend({
+export const UpdateFileSchema = FileNameSchema;
+
+export const UploadFileSchema = FileNameSchema.extend({
   replaceId: z.uuid().optional(),
   contentType: z.enum([
     'application/pdf',
@@ -28,5 +30,5 @@ export const UploadFileSchema = RenameFileSchema.extend({
   size: z.number().int().positive().max(MAX_FILE_SIZE),
 });
 
-export class RenameFileDto extends createZodDto(RenameFileSchema) {}
+export class UpdateFileDto extends createZodDto(UpdateFileSchema) {}
 export class UploadFileDto extends createZodDto(UploadFileSchema) {}

@@ -12,7 +12,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
-import { RenameFileDto, UploadFileDto } from './file.dto.js';
+import { UpdateFileDto, UploadFileDto } from './file.dto.js';
 import { FileService } from './file.service.js';
 
 @Controller('folders/:folderId/files')
@@ -97,7 +97,7 @@ export class FileController {
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
     @Param('fileId', ParseUUIDPipe) fileId: string,
-    @Body() dto: RenameFileDto,
+    @Body() dto: UpdateFileDto,
   ) {
     return this.files.rename(userId, folderId, fileId, dto.name);
   }

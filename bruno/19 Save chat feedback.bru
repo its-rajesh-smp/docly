@@ -1,0 +1,22 @@
+meta {
+  name: Save chat feedback
+  type: http
+  seq: 19
+}
+
+put {
+  url: {{baseUrl}}/folders/{{folderId}}/threads/{{threadId}}/messages/{{messageId}}/feedback
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "isPositive": true,
+    "feedback": "The answer covered the key points."
+  }
+}

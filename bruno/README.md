@@ -2,6 +2,14 @@
 
 Open this directory in Bruno and select Local. Set email and the secret password variable. Sign up once, sign in, then create a folder. The requests store the access token and resource IDs in runtime variables.
 
+## Threads
+
+After creating a folder, run request 17 to create a thread titled `New Thread`. It saves `threadId` for request 18, which updates the title. Titles must contain 1–150 characters after trimming. Request 20 deletes the folder and its threads.
+
+## Chat feedback
+
+Request 19 requires an existing AI reply. Set `folderId`, `threadId` and `messageId` to the matching IDs for that reply. Creating a thread alone leaves it empty. Send a boolean `isPositive` and an optional `feedback` comment. Each PUT replaces the previous rating and clears the comment if omitted, null or blank.
+
 ## Files
 
 Requests 9 through 16 use your configured S3 bucket. The sample uploads the five ASCII bytes `hello` without a newline. For another file, change the metadata and send the raw bytes as a binary body. Use the exact size in bytes, Content-Type and If-None-Match headers. Do not send a Docly bearer token to S3.

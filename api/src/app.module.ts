@@ -8,6 +8,8 @@ import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { RequestTimingInterceptor } from './common/interceptors/request-timing.interceptor.js';
 import { ZodValidationPipe } from './common/pipes/zod-validation.pipe.js';
 import { FolderModule } from './folder/folder.module.js';
+import { ThreadModule } from './thread/thread.module.js';
+import { ChatFeedbackModule } from './chat-feedback/chat-feedback.module.js';
 
 @Module({
   controllers: [HealthController],
@@ -16,6 +18,8 @@ import { FolderModule } from './folder/folder.module.js';
     AuthModule,
     FolderModule,
     FileModule,
+    ThreadModule,
+    ChatFeedbackModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },

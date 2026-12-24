@@ -1,0 +1,21 @@
+meta {
+  name: Update thread title
+  type: http
+  seq: 18
+}
+
+patch {
+  url: {{baseUrl}}/folders/{{folderId}}/threads/{{threadId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "title": "Research notes"
+  }
+}

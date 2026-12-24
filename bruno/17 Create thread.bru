@@ -1,0 +1,21 @@
+meta {
+  name: Create thread
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/folders/{{folderId}}/threads
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("threadId", res.body.id);
+  }
+}
