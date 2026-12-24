@@ -33,8 +33,19 @@ export type ChunkBatch = {
   rows: (TableRow & { embeddingId: string })[];
 };
 
-export type VersionScope = {
+export type FolderScope = {
   userId: string;
   folderId: string;
+};
+
+export type VersionScope = FolderScope & {
   versionId: string;
+};
+
+export type SearchResult = {
+  fileId: string;
+  name: string;
+  chunkIndex: number;
+  content: string;
+  metadata: Chunk['metadata'];
 };

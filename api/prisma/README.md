@@ -34,7 +34,15 @@ version completion. On failure the version stays pending and the prior active ve
 remains available. Retry the same completion request after resolving the failure.
 Already completed versions are returned unchanged, including uploads from before
 indexing was enabled. Older versions keep their own indexes until the file is deleted.
-Future retrieval must filter by owner, folder and active version.
+
+## Chat retrieval
+
+The agent can list active files, search for the eight nearest text or table chunks
+by cosine distance, and read up to 12 chunks from a specific PDF page. Page results
+indicate when more content exists. Queries use the signed-in user's thread folder
+and only completed, active versions. Image-only pages have no searchable text.
+AI messages store the distinct file IDs returned by search and page reads in
+`sourceFileIds`. This includes retrieved files even if the final answer omits them.
 
 ## Ownership
 

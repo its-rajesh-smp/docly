@@ -1,7 +1,7 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { embedMany, type LanguageModel } from 'ai';
+import { embed, embedMany, type LanguageModel } from 'ai';
 import type { Env } from '../config/env.js';
 import { documentBatches, type DocumentInput } from './utils/llm.util.js';
 
@@ -31,6 +31,32 @@ export class LlmService {
   chatModel(): LanguageModel {
     const google = this.googleProvider();
     return google(CHAT_MODEL);
+  }
+
+  /**
+   * Embeds a question in the same vector space as the indexed documents.
+   * @param query Standalone question for document retrieval.
+   * @throws ServiceUnavailableException if the provider cannot return a valid vector.
+   */
+  async embedQuery(query: string): Promise<number[]> {
+    const google = this.googleProvider();
+    try {
+      const { embedding } = await embed({
+        model: google.embedding(EMBEDDING_MODEL),
+        value: 'task: question answering | query: ' + query,
+        dimensions: DIMENSIONS,
+        abortSignal: AbortSignal.timeout(15000),
+      });
+      if (
+        embedding.length !== DIMENSIONS ||
+        !embedding.every(Number.isFinite)
+      ) {
+        throw new Error('Invalid query embedding');
+      }
+      return embedding;
+    } catch {
+      throw new ServiceUnavailableException('Unable to embed the question');
+    }
   }
 
   /**

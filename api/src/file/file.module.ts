@@ -12,6 +12,6 @@ import { RagModule } from '../rag/rag.module.js';
   imports: [AuthModule, DatabaseModule, FolderModule, StorageModule, RagModule],
   controllers: [FileController],
   providers: [FileRepository, FileService],
-  exports: [],
+  exports: [FileService],
 })
 export class FileModule {}

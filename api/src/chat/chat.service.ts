@@ -54,7 +54,11 @@ export class ChatService {
     const formattedChatHistory = toModelMessages(history);
 
     // Generating agent reply
-    const answer = await this.agent.runAgent(question, formattedChatHistory);
+    const { answer, sourceFileIds } = await this.agent.runAgent(
+      { userId, folderId },
+      question,
+      formattedChatHistory,
+    );
 
     return this.repository.transaction(async (tx) => {
       // Updating thread updatedAt time
@@ -70,7 +74,13 @@ export class ChatService {
       );
 
       const reply = await this.repository.create(
-        { ...scope, orderIndex: orderIndex + 1, role: 'AI', body: answer },
+        {
+          ...scope,
+          orderIndex: orderIndex + 1,
+          role: 'AI',
+          body: answer,
+          sourceFileIds,
+        },
         tx,
       );
 

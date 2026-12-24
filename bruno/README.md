@@ -10,6 +10,11 @@ After creating a folder, run request 17 to create a thread titled `New Thread`. 
 
 Request 19 sends the last 12 messages in the selected thread and the current question to Gemini. Set `GEMINI_API_KEY` on the API. The question must contain 1–2,000 characters after trimming. A successful response contains `threadId` and `messages` with the saved question followed by the reply. Bruno saves the reply ID for feedback. Request 20 lists the full thread in conversation order.
 
+For a document question, complete an upload in the same folder first. The agent
+can list files, search text and tables, and read PDF pages. Retrieved excerpts
+and file names can be sent to Gemini. The reply includes `sourceFileIds` for the
+documents retrieved during that request.
+
 ## Chat feedback
 
 Request 21 requires an existing AI reply. Set `folderId`, `threadId` and `messageId` to the matching IDs for that reply. Send a boolean `isPositive` and an optional `feedback` comment. Each PUT replaces the previous rating and clears the comment if omitted, null or blank.

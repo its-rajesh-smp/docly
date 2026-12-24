@@ -1,6 +1,13 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../database/prisma.service.js';
 import { Prisma } from '../generated/prisma/client.js';
-import type { ChunkBatch, IndexedChunk, VersionScope } from './rag.types.js';
+import type {
+  ChunkBatch,
+  FolderScope,
+  IndexedChunk,
+  SearchResult,
+  VersionScope,
+} from './rag.types.js';
 import { prepareChunkBatch } from './utils/rag.util.js';
 
 const EMBEDDING_BATCH_SIZE = 100;
@@ -8,6 +15,64 @@ const TABLE_ROW_BATCH_SIZE = 500;
 
 @Injectable()
 export class RagRepository {
+  constructor(private readonly db: PrismaService) {}
+
+  /**
+   * Ranks text and table chunks by cosine distance within active uploads.
+   * @param scope Authenticated owner and folder from the thread.
+   * @param vector Query embedding produced by the document embedding model.
+   * @param fileId Optional file to search within the folder.
+   */
+  search(scope: FolderScope, vector: number[], fileId?: string) {
+    const fileFilter = fileId
+      ? Prisma.sql`AND v.file_id = ${fileId}::uuid`
+      : Prisma.empty;
+    return this.db.$queryRaw<SearchResult[]>`
+      SELECT v.file_id AS "fileId", f.name, e.chunk_index AS "chunkIndex",
+             e.content, e.metadata
+      FROM document_embeddings e
+      JOIN file_versions v ON v.id = e.file_version_id
+      JOIN files f ON f.id = v.file_id
+      WHERE e.user_id = ${scope.userId}::uuid
+        AND e.folder_id = ${scope.folderId}::uuid
+        AND v.is_active AND v.uploaded_at IS NOT NULL
+        AND e.chunk_type IN ('TEXT', 'TABLE')
+        ${fileFilter}
+      ORDER BY e.embedding <=> ${JSON.stringify(vector)}::vector, v.file_id, e.chunk_index
+      LIMIT 8
+    `;
+  }
+
+  /**
+   * Reads a bounded section of a page in source order without semantic ranking.
+   * @param scope Authenticated owner and folder from the thread.
+   * @param fileId File whose active version contains the page.
+   * @param pageNumber One-based PDF page number.
+   * @param limit Maximum number of chunks to retrieve.
+   */
+  readPage(
+    scope: FolderScope,
+    fileId: string,
+    pageNumber: number,
+    limit: number,
+  ) {
+    return this.db.documentEmbedding.findMany({
+      where: {
+        ...scope,
+        fileVersion: { fileId, isActive: true, uploadedAt: { not: null } },
+        chunkType: { in: ['TEXT', 'TABLE'] },
+        metadata: { path: ['pageNumber'], equals: pageNumber },
+      },
+      select: {
+        content: true,
+        chunkIndex: true,
+        fileVersion: { select: { file: { select: { name: true } } } },
+      },
+      orderBy: { chunkIndex: 'asc' },
+      take: limit,
+    });
+  }
+
   /**
    * Writes pgvector batches and links structured rows to their table embeddings.
    * @param scope Owner, folder and file version for every chunk.
