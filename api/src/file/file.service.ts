@@ -7,10 +7,8 @@ import { v4 as uuidv4 } from 'uuid';
 import { PrismaService } from '../database/prisma.service.js';
 import { FolderService } from '../folder/folder.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
-import { RagService } from '../rag/rag.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
-import { storeChunks } from './store-chunks.js';
 
 // Keep the logical file ID stable across uploads. Only storage actions need a version ID.
 const versionFields = {
@@ -52,7 +50,6 @@ export class FileService {
   constructor(
     private readonly db: PrismaService,
     private readonly s3: S3Service,
-    private readonly rag: RagService,
     private readonly folder: FolderService,
   ) {}
 
@@ -122,7 +119,7 @@ export class FileService {
   }
 
   /**
-   * Complete the upload process for a file version, confirming the upload with S3 and processing the file with RAG to extract rows, tables, and a summary.
+   * Complete the upload process for a file version, confirming the upload with S3.
    * @param userId
    * @param id
    * @returns
@@ -137,63 +134,29 @@ export class FileService {
 
     await this.s3.confirm(s3Key, version);
 
-    // Process the file with RAG to extract rows, tables, and a summary.
-    // [NOTE]: This is a synchronous operation that may take some time, depending on the size and complexity of the file.
-    // [NOTE]: We should consider moving this to a background job queue in the future.
-    const { rows, summary, tables } = await this.rag.process(
-      s3Key,
-      version.contentType,
-    );
-    const { fileId, folderId } = version;
+    return this.db.$transaction(async (tx) => {
+      const previous = await tx.fileVersion.findFirst({
+        where: { fileId: version.fileId, isActive: true },
+        select: { id: true, version: true },
+      });
 
-    return this.db.$transaction(
-      async (tx) => {
-        const previous = await tx.fileVersion.findFirst({
-          where: { fileId, isActive: true },
-          select: { id: true, version: true },
+      // Keep the newest completed version active.
+      const isActive = !previous || previous.version < version.version;
+      if (isActive && previous) {
+        await tx.fileVersion.update({
+          where: { id: previous.id },
+          data: { isActive: false },
         });
+      }
 
-        // Keep the newest completed version active.
-        const isActive = !previous || previous.version < version.version;
+      const completed = await tx.fileVersion.update({
+        where: { id, userId },
+        select: versionFields,
+        data: { uploadedAt: new Date(), isActive },
+      });
 
-        // If there is a previous active version, we mark it as inactive and mark any chat messages that reference it as outdated.
-        if (isActive && previous) {
-          await tx.fileVersion.update({
-            where: { id: previous.id },
-            data: { isActive: false },
-          });
-
-          await tx.chatMessage.updateMany({
-            where: {
-              userId,
-              folderId,
-              role: 'AI',
-              sourceFileIds: { has: fileId },
-            },
-            data: { isOutdated: true },
-          });
-        }
-
-        // Update the file version record to mark it as uploaded, set its active status, and store the extracted summary.
-        const completed = await tx.fileVersion.update({
-          where: { id, userId },
-          select: versionFields,
-          data: {
-            uploadedAt: new Date(),
-            isActive,
-            summary,
-          },
-        });
-
-        // Store the extracted rows and tables in the database, linking them to the file version.
-        // [NOTE]: This works synchronously with the transaction to ensure that the extracted data is only stored if the file version is successfully marked as uploaded.
-        // [NOTE]: We need to move this piece out to a background processing.
-        await storeChunks(tx, { id, userId, folderId }, { rows, tables });
-
-        return mapFileVersionToResponse(completed);
-      },
-      { timeout: 120000 },
-    );
+      return mapFileVersionToResponse(completed);
+    });
   }
 
   /**
@@ -249,48 +212,23 @@ export class FileService {
   }
 
   /**
-   * Remove a file and all its versions, embeddings, extracted rows, and related chat messages.
+   * Remove a file and all its versions.
    * @param userId
    * @param fileId
    */
   async remove(userId: string, fileId: string) {
     const file = await this.db.file.findUnique({
       where: { id: fileId, userId },
-      select: {
-        id: true,
-        folderId: true,
-        versions: { select: { s3Key: true } },
-      },
+      select: { versions: { select: { s3Key: true } } },
     });
 
     if (!file) throw new NotFoundException('File not found');
 
-    // Remove all versions from S3 and RAG storage.
     for (const { s3Key } of file.versions) {
-      await this.rag.remove(s3Key);
       await this.s3.remove(s3Key);
     }
 
-    await this.db.$transaction(async (tx) => {
-      /**
-       *  Mark all chat messages that reference this file as outdated.
-       * [NOTE] This is a soft delete. The messages remain in the database for auditing purposes, but they are no longer considered valid for AI responses.
-       * [NOTE] We are not updating the `sourceFileIds` array to remove the deleted file ID, because that would require a more complex query and could lead to race conditions. Instead, we rely on the `isOutdated` flag to indicate that the message is no longer valid.
-       */
-      await tx.chatMessage.updateMany({
-        where: {
-          userId,
-          folderId: file.folderId,
-          sourceFileIds: { has: file.id },
-        },
-        data: { isOutdated: true },
-      });
-
-      /**
-       * Delete the file and all its versions. This will also cascade to delete all related embeddings, extracted rows, and other related data due to foreign key constraints in the database schema.
-       */
-      await tx.file.delete({ where: { id: fileId, userId } });
-    });
+    await this.db.file.delete({ where: { id: fileId, userId } });
   }
 
   /**

@@ -13,4 +13,4 @@ Requests 9 through 16 use your configured S3 bucket. The sample uploads the five
 
 Allowed types are PDF, DOCX, XLSX, TXT and CSV up to 50 MiB. Content type is declared metadata. The API does not inspect file contents.
 
-Configure AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_REGION and AWS_BUCKET_NAME in the root .env. Use a private bucket that has never had S3 Versioning enabled. Allow s3:ListBucket on the bucket for the users/ prefix and s3:GetObject, s3:PutObject and s3:DeleteObject on users/* objects. Unexpired signed URLs can remain usable until expiry.
+Configure AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_REGION and AWS_BUCKET_NAME in the root .env. Use a private bucket that has never had S3 Versioning enabled. Allow s3:GetObject, s3:PutObject and s3:DeleteObject on users/* objects. Unexpired signed URLs can remain usable until expiry.

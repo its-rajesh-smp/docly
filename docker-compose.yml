@@ -27,7 +27,6 @@ services:
       <<: *database
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY:-}
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_KEY:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       AWS_REGION: ${AWS_REGION:-}
       AWS_BUCKET_NAME: ${AWS_BUCKET_NAME:-}
       POSTGRES_HOST: db
@@ -40,7 +39,6 @@ services:
         condition: service_healthy
     volumes:
       - ./api/src:/app/src
-      - ./rag:/app/rag
       - /app/src/generated
     ports:
       - "127.0.0.1:${API_PORT:-8080}:3000" # HOST_PORT : CONTAINER_PORT

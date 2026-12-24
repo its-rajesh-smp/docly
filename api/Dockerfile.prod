@@ -8,7 +8,6 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # Building Stage
 FROM base AS build
 RUN pnpm install --frozen-lockfile
-RUN node --input-type=module -e "import 'unpdf'; import '@napi-rs/canvas'"
 COPY . .
 # Compile TypeScript
 RUN pnpm exec prisma generate && pnpm run build

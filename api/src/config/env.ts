@@ -12,7 +12,6 @@ const envSchema = z.object({
 
   // DATBASE
   DATABASE_URL: z.url(),
-  GEMINI_API_KEY: z.string().optional(),
 
   // AWS
   AWS_BUCKET_NAME: z.string().optional(),
@@ -26,7 +25,3 @@ export const validateEnv = (config: Record<string, unknown>) =>
     ...config,
     DATABASE_URL: config.DATABASE_URL ?? databaseUrl(config),
   });
-
-// Standalone RAG functions run outside Nest's dependency injection.
-export const geminiApiKey = () =>
-  envSchema.shape.GEMINI_API_KEY.parse(process.env.GEMINI_API_KEY);

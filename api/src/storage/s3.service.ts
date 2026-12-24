@@ -1,9 +1,7 @@
 import {
   DeleteObjectCommand,
-  DeleteObjectsCommand,
   GetObjectCommand,
   HeadObjectCommand,
-  paginateListObjectsV2,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -92,70 +90,6 @@ export class S3Service {
       expiresIn,
       headers: { 'Content-Type': file.contentType, 'If-None-Match': '*' },
     };
-  }
-
-  /**
-   * Read an object from S3 into memory.
-   * @param key
-   * @returns
-   */
-  async read(key: string) {
-    return this.run(async () => {
-      const { Body } = await this.client.send(
-        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
-      );
-      if (!Body) throw new Error('Missing S3 body');
-      return Buffer.from(await Body.transformToByteArray());
-    });
-  }
-
-  /**
-   * Delete all extracted images for a file in S3.
-   * @param key
-   */
-  async removeImages(key: string) {
-    await this.run(async () => {
-      const pages = paginateListObjectsV2(
-        { client: this.client, pageSize: 1000 },
-        { Bucket: this.bucket, Prefix: key + '/images/' },
-      );
-
-      for await (const page of pages) {
-        if (!page.Contents?.length) continue;
-
-        const objects = page.Contents.map(({ Key }) => ({ Key }));
-        const result = await this.client.send(
-          new DeleteObjectsCommand({
-            Bucket: this.bucket,
-            Delete: { Objects: objects, Quiet: true },
-          }),
-        );
-
-        // S3 can report individual failures even when the request succeeds.
-        if (result.Errors?.length) {
-          throw new Error('Some extracted images could not be deleted');
-        }
-      }
-    });
-  }
-
-  /**
-   * Write an object to S3, overwriting any existing object with the same key.
-   * @param key
-   * @param body
-   * @param contentType
-   */
-  async write(key: string, body: Buffer | string, contentType: string) {
-    await this.run(() =>
-      this.client.send(
-        new PutObjectCommand({
-          Bucket: this.bucket,
-          Key: key,
-          Body: body,
-          ContentType: contentType,
-        }),
-      ),
-    );
   }
 
   /**
