@@ -4,31 +4,13 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
-import { PrismaService } from '../database/prisma.service.js';
-import { FolderService } from '../folder/folder.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
+import { FileRepository, type FileVersionWithFile } from './file.repository.js';
+import { FolderService } from '../folder/folder.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 
 // Keep the logical file ID stable across uploads. Only storage actions need a version ID.
-const versionFields = {
-  id: true,
-  fileId: true,
-  folderId: true,
-  version: true,
-  isActive: true,
-  contentType: true,
-  size: true,
-  uploadedAt: true,
-  createdAt: true,
-  updatedAt: true,
-  file: { select: { name: true } },
-} as const;
-
-type FileVersionWithFile = Prisma.FileVersionGetPayload<{
-  select: typeof versionFields;
-}>;
-
 function mapFileVersionToResponse(version: FileVersionWithFile) {
   return {
     id: version.fileId,
@@ -48,7 +30,7 @@ function mapFileVersionToResponse(version: FileVersionWithFile) {
 @Injectable()
 export class FileService {
   constructor(
-    private readonly db: PrismaService,
+    private readonly repository: FileRepository,
     private readonly s3: S3Service,
     private readonly folder: FolderService,
   ) {}
@@ -68,7 +50,7 @@ export class FileService {
     const s3Key = this.s3.key(userId, folderId, versionId);
     const signed = await this.s3.upload(s3Key, dto);
 
-    const version = await this.db.$transaction(async (tx) => {
+    const version = await this.repository.transaction(async (tx) => {
       // Resolve the target file for the upload, either by finding an existing file to replace or creating a new file record.
       const { fileId, nextVersion } = await this.resolveUploadTarget(
         tx,
@@ -78,8 +60,8 @@ export class FileService {
       );
 
       // Create a new file version record in the database, linking it to the resolved file ID and the generated S3 key.
-      return tx.fileVersion.create({
-        data: {
+      return this.repository.createVersion(
+        {
           id: versionId,
           userId,
           folderId,
@@ -89,8 +71,8 @@ export class FileService {
           size: dto.size,
           contentType: dto.contentType,
         },
-        select: versionFields,
-      });
+        tx,
+      );
     });
 
     return { file: mapFileVersionToResponse(version), ...signed };
@@ -105,15 +87,10 @@ export class FileService {
   async list(userId: string, folderId: string) {
     await this.folder.assertExists(userId, folderId);
 
-    const activeVersions = await this.db.fileVersion.findMany({
-      where: {
-        userId,
-        folderId,
-        isActive: true,
-      },
-      select: versionFields,
-      orderBy: { createdAt: 'desc' },
-    });
+    const activeVersions = await this.repository.listActiveVersions(
+      userId,
+      folderId,
+    );
 
     return activeVersions.map(mapFileVersionToResponse);
   }
@@ -134,27 +111,25 @@ export class FileService {
 
     await this.s3.confirm(s3Key, version);
 
-    return this.db.$transaction(async (tx) => {
-      const previous = await tx.fileVersion.findFirst({
-        where: { fileId: version.fileId, isActive: true },
-        select: { id: true, version: true },
-      });
+    return this.repository.transaction(async (tx) => {
+      const previous = await this.repository.findActiveVersion(
+        userId,
+        version.fileId,
+        tx,
+      );
 
       // Keep the newest completed version active.
       const isActive = !previous || previous.version < version.version;
       if (isActive && previous) {
-        await tx.fileVersion.update({
-          where: { id: previous.id },
-          data: { isActive: false },
-        });
+        await this.repository.deactivateVersion(userId, previous.id, tx);
       }
 
-      const completed = await tx.fileVersion.update({
-        where: { id, userId },
-        select: versionFields,
-        data: { uploadedAt: new Date(), isActive },
-      });
-
+      const completed = await this.repository.completeVersion(
+        userId,
+        id,
+        isActive,
+        tx,
+      );
       return mapFileVersionToResponse(completed);
     });
   }
@@ -182,33 +157,23 @@ export class FileService {
    * @returns
    */
   async rename(userId: string, fileId: string, name: string) {
-    const file = await this.db.file.findUnique({
-      where: { id: fileId, userId },
-      select: { folderId: true },
-    });
+    const file = await this.repository.findFile(userId, fileId);
 
     if (!file) throw new NotFoundException('File not found');
 
     // [NOTE]: We should implement a slug based naming system to avoid conflicts and ensure unique names within a folder.
     // For now, we check for conflicts manually.
-    const conflict = await this.db.file.findFirst({
-      where: {
-        userId,
-        folderId: file.folderId,
-        id: { not: fileId },
-        name: { equals: name, mode: 'insensitive' },
-      },
-      select: { id: true },
-    });
+    const conflict = await this.repository.findNameConflict(
+      userId,
+      file.folderId,
+      fileId,
+      name,
+    );
 
     if (conflict)
       throw new ConflictException('A document with that name already exists.');
 
-    return this.db.file.update({
-      where: { id: fileId, userId },
-      data: { name },
-      select: { id: true, folderId: true, name: true },
-    });
+    return this.repository.rename(userId, fileId, name);
   }
 
   /**
@@ -217,10 +182,7 @@ export class FileService {
    * @param fileId
    */
   async remove(userId: string, fileId: string) {
-    const file = await this.db.file.findUnique({
-      where: { id: fileId, userId },
-      select: { versions: { select: { s3Key: true } } },
-    });
+    const file = await this.repository.findFileWithStorageKeys(userId, fileId);
 
     if (!file) throw new NotFoundException('File not found');
 
@@ -228,7 +190,7 @@ export class FileService {
       await this.s3.remove(s3Key);
     }
 
-    await this.db.file.delete({ where: { id: fileId, userId } });
+    await this.repository.remove(userId, fileId);
   }
 
   /**
@@ -238,10 +200,7 @@ export class FileService {
    * @returns
    */
   private async findVersionOrThrow(userId: string, id: string) {
-    const version = await this.db.fileVersion.findUnique({
-      where: { id, userId },
-      select: { ...versionFields, s3Key: true },
-    });
+    const version = await this.repository.findVersion(userId, id);
     if (!version) throw new NotFoundException('File not found');
     return version;
   }
@@ -260,29 +219,17 @@ export class FileService {
     folderId: string,
     { replaceId, name, contentType }: UploadFileDto,
   ) {
-    const where: Prisma.FileWhereInput = { userId, folderId };
-
     // If a replaceId is provided, we look for an existing file with that ID and an active version of the same content type.
     // Otherwise, we look for a file with the same name (case-insensitive) in the same folder.
-    if (replaceId) {
-      where.id = replaceId;
-      where.versions = { some: { isActive: true, contentType } };
-    } else {
-      where.name = { equals: name, mode: 'insensitive' };
-    }
-
-    const existing = await tx.file.findFirst({
-      where,
-      select: {
-        id: true,
-        // Pending uploads also reserve a version number.
-        versions: {
-          orderBy: { version: 'desc' },
-          take: 1,
-          select: { version: true },
-        },
-      },
-    });
+    const existing = replaceId
+      ? await this.repository.findReplacement(
+          userId,
+          folderId,
+          replaceId,
+          contentType,
+          tx,
+        )
+      : await this.repository.findByName(userId, folderId, name, tx);
 
     // If an existing file is found, we return its ID and the next version number.
     if (existing) {
@@ -297,10 +244,7 @@ export class FileService {
 
     // If no existing file is found, we create a new file record and return its ID with version 1.
     // So that we can create the first version of the file in the same transaction.
-    const file = await tx.file.create({
-      data: { userId, folderId, name },
-      select: { id: true },
-    });
+    const file = await this.repository.createFile(userId, folderId, name, tx);
 
     return { fileId: file.id, nextVersion: 1 };
   }

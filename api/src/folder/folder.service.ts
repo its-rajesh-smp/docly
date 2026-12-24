@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../database/prisma.service.js';
+import { FolderRepository } from './folder.repository.js';
 import type { CreateFolderDto, UpdateFolderDto } from './folder.dto.js';
 
 @Injectable()
 export class FolderService {
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly repository: FolderRepository) {}
 
   /**
    * Creates a new folder for the specified user with the provided data.
@@ -13,9 +13,7 @@ export class FolderService {
    * @returns
    */
   create(userId: string, data: CreateFolderDto) {
-    return this.db.folder.create({
-      data: { name: data.name, description: data.description, userId },
-    });
+    return this.repository.create(userId, data);
   }
 
   /**
@@ -24,10 +22,7 @@ export class FolderService {
    * @returns
    */
   getAll(userId: string) {
-    return this.db.folder.findMany({
-      where: { userId },
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    });
+    return this.repository.getAll(userId);
   }
 
   /**
@@ -37,7 +32,7 @@ export class FolderService {
    * @returns
    */
   get(userId: string, id: string) {
-    return this.db.folder.findUniqueOrThrow({ where: { id, userId } });
+    return this.repository.get(userId, id);
   }
 
   /**
@@ -46,11 +41,9 @@ export class FolderService {
    * @param id
    */
   async assertExists(userId: string, id: string) {
-    const folder = await this.db.folder.findUnique({
-      where: { id, userId },
-      select: { id: true },
-    });
-    if (!folder) throw new NotFoundException('Folder not found');
+    if (!(await this.repository.exists(userId, id))) {
+      throw new NotFoundException('Folder not found');
+    }
   }
 
   /**
@@ -61,7 +54,7 @@ export class FolderService {
    * @returns
    */
   update(userId: string, id: string, data: UpdateFolderDto) {
-    return this.db.folder.update({ where: { id, userId }, data });
+    return this.repository.update(userId, id, data);
   }
 
   /**
@@ -70,6 +63,6 @@ export class FolderService {
    * @param id
    */
   async remove(userId: string, id: string) {
-    await this.db.folder.delete({ where: { id, userId } });
+    return this.repository.remove(userId, id);
   }
 }

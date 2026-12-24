@@ -4,12 +4,13 @@ import { DatabaseModule } from '../database/database.module.js';
 import { StorageModule } from '../storage/storage.module.js';
 import { FileController } from './file.controller.js';
 import { FileService } from './file.service.js';
-import { FolderService } from '../folder/folder.service.js';
+import { FolderModule } from '../folder/folder.module.js';
+import { FileRepository } from './file.repository.js';
 
 @Module({
-  imports: [AuthModule, DatabaseModule, StorageModule],
+  imports: [AuthModule, DatabaseModule, FolderModule, StorageModule],
   controllers: [FileController],
-  providers: [FileService, FolderService],
+  providers: [FileRepository, FileService],
   exports: [],
 })
 export class FileModule {}
