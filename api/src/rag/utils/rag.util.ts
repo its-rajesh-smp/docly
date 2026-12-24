@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { Prisma } from '../../generated/prisma/client.js';
+import type { Calculation } from '../calculation.schema.js';
 import type { UserContent } from 'ai';
 import type { StructuredTextItem } from 'unpdf';
 import type {
@@ -13,6 +15,31 @@ const CHUNK_SIZE = 1500;
 const OVERLAP = 150;
 const SUMMARY_TEXT_LIMIT = 64;
 const SUMMARY_IMAGE_LIMIT = 4;
+const Decimal = Prisma.Decimal.clone({ precision: 90 });
+
+/**
+ * Computes a two-value result with decimal arithmetic and rounds at the end.
+ * @param request Verified operands, operation and requested decimal places.
+ * @returns Formatted decimal result or null for division by zero.
+ */
+export function calculate(request: Calculation) {
+  const left = new Decimal(request.left.value);
+  const right = new Decimal(request.right.value);
+  if (
+    right.isZero() &&
+    ['divide', 'percent', 'growth'].includes(request.operation)
+  )
+    return null;
+  const operations = {
+    add: () => left.plus(right),
+    subtract: () => left.minus(right),
+    multiply: () => left.times(right),
+    divide: () => left.div(right),
+    percent: () => left.times(100).div(right),
+    growth: () => left.minus(right).times(100).div(right),
+  };
+  return operations[request.operation]().toFixed(request.precision ?? 2);
+}
 
 /**
  * Samples evenly across a document, including its first and last sections.

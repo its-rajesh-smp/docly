@@ -44,8 +44,18 @@ The agent can list active files, search for the eight nearest text or table chun
 by cosine distance, and read up to 12 chunks from a specific PDF page. Page results
 indicate when more content exists. Queries use the signed-in user's thread folder
 and only completed, active versions. Image-only pages have no searchable text.
-AI messages store the distinct file IDs returned by search and page reads in
+AI messages store the distinct file IDs returned by evidence tools in
 `sourceFileIds`. This includes retrieved files even if the final answer omits them.
+
+The agent can read a stored summary and gather evidence for up to four questions.
+Table discovery groups chunks by sheet, PDF page and local table number. A table
+that crosses PDF pages may appear as separate tables. Row reads return up to 100
+rows at a time. Counts, sums, averages, minima and maxima cover all matching rows
+of the selected table before pagination. Numeric aggregates report skipped cells.
+
+For arithmetic on two values, the agent supplies the source file and chunk for
+each number. The server checks that the values occur in the active passages and
+calculates with decimal arithmetic. The agent must still check labels and units.
 
 ## Ownership
 

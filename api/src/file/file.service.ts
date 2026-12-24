@@ -22,6 +22,18 @@ export class FileService {
   ) {}
 
   /**
+   * Returns the current file summary when one was generated during ingestion.
+   * @param userId ID of the file owner.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID of the requested file.
+   */
+  async summary(userId: string, folderId: string, fileId: string) {
+    const version = await this.repository.findSummary(userId, folderId, fileId);
+    if (!version?.summary) return null;
+    return { fileId, name: version.file.name, summary: version.summary };
+  }
+
+  /**
    * Reserves a pending version and returns the signed PUT URL and required upload headers.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.

@@ -22,8 +22,17 @@ export class RagRepository {
    * @param scope Authenticated owner and folder from the thread.
    * @param vector Query embedding produced by the document embedding model.
    * @param fileId Optional file to search within the folder.
+   * @param tablesOnly Restrict the search to extracted table content.
    */
-  search(scope: FolderScope, vector: number[], fileId?: string) {
+  search(
+    scope: FolderScope,
+    vector: number[],
+    fileId?: string,
+    tablesOnly = false,
+  ) {
+    const kinds = tablesOnly
+      ? Prisma.sql`'TABLE'`
+      : Prisma.sql`'TEXT', 'TABLE'`;
     const fileFilter = fileId
       ? Prisma.sql`AND v.file_id = ${fileId}::uuid`
       : Prisma.empty;
@@ -36,11 +45,34 @@ export class RagRepository {
       WHERE e.user_id = ${scope.userId}::uuid
         AND e.folder_id = ${scope.folderId}::uuid
         AND v.is_active AND v.uploaded_at IS NOT NULL
-        AND e.chunk_type IN ('TEXT', 'TABLE')
+        AND e.chunk_type IN (${kinds})
         ${fileFilter}
       ORDER BY e.embedding <=> ${JSON.stringify(vector)}::vector, v.file_id, e.chunk_index
       LIMIT 8
     `;
+  }
+
+  /**
+   * Looks up the active document passage cited by a calculation.
+   * @param scope Verified thread owner and folder.
+   * @param fileId Source document ID.
+   * @param chunkIndex Position returned by a search or page read.
+   */
+  findPassage(scope: FolderScope, fileId: string, chunkIndex: number) {
+    return this.db.documentEmbedding.findFirst({
+      where: {
+        userId: scope.userId,
+        folderId: scope.folderId,
+        chunkIndex,
+        fileVersion: { fileId, isActive: true, uploadedAt: { not: null } },
+        chunkType: { in: ['TEXT', 'TABLE'] },
+      },
+      select: {
+        content: true,
+        metadata: true,
+        fileVersion: { select: { file: { select: { name: true } } } },
+      },
+    });
   }
 
   /**

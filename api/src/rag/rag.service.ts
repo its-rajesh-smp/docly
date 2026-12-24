@@ -1,11 +1,17 @@
 import { Injectable } from '@nestjs/common';
+import type { Calculation } from './calculation.schema.js';
 import { LlmService } from '../llm/llm.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { ExtractionService } from './extraction.service.js';
 import { RagRepository } from './rag.repository.js';
 import { DOCUMENT_SUMMARY_PROMPT } from './rag.prompts.js';
-import { summaryContent } from './utils/rag.util.js';
-import type { FolderScope, IndexedChunk, VersionScope } from './rag.types.js';
+import { calculate, summaryContent } from './utils/rag.util.js';
+import type {
+  FolderScope,
+  IndexedChunk,
+  Source,
+  VersionScope,
+} from './rag.types.js';
 
 const PAGE_CHUNK_LIMIT = 12;
 
@@ -18,15 +24,64 @@ export class RagService {
   ) {}
 
   /**
+   * Checks each supplied operand against its active source before doing arithmetic.
+   * @param scope Verified thread owner and folder.
+   * @param request Operation and two cited values from document searches.
+   */
+  async calculate(scope: FolderScope, request: Calculation) {
+    const sources = [];
+    for (const { fileId, chunkIndex, value } of [request.left, request.right]) {
+      const passage = await this.repository.findPassage(
+        scope,
+        fileId,
+        chunkIndex,
+      );
+      if (!passage) return null;
+      const numbers =
+        passage.content.match(
+          /(?:[-+−]?[$£€₹]?)(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g,
+        ) ?? [];
+      const found = numbers.some(
+        (number) => number.replace(/[,$£€₹+]/g, '').replace('−', '-') === value,
+      );
+      if (!found) return null;
+      const { pageNumber, sheet } = passage.metadata as Source;
+      sources.push({
+        fileId,
+        chunkIndex,
+        pageNumber,
+        sheet,
+        value,
+        name: passage.fileVersion.file.name,
+        content: passage.content,
+      });
+    }
+    const result = calculate(request);
+    if (result === null) return null;
+    return { operation: request.operation, result, sources };
+  }
+
+  /**
    * Finds passages and table rows relevant to a question.
    * @param scope Authenticated owner and folder from the thread.
    * @param query Question with any follow-up references resolved.
    * @param fileId Optional file to search within the folder.
+   * @param tablesOnly Restrict results to table chunks.
    * @throws ServiceUnavailableException if query embedding fails.
    */
-  async search(scope: FolderScope, query: string, fileId?: string) {
+  async search(
+    scope: FolderScope,
+    query: string,
+    fileId?: string,
+    tablesOnly = false,
+  ) {
     const vector = await this.llm.embedQuery(query);
-    const hits = await this.repository.search(scope, vector, fileId);
+    const hits = await this.repository.search(
+      scope,
+      vector,
+      fileId,
+      tablesOnly,
+    );
     return hits.map(({ fileId, name, chunkIndex, content, metadata }) => ({
       fileId,
       name,
@@ -97,6 +152,7 @@ export class RagService {
         embedding: vectors[index],
       }),
     );
+
     return { chunks, summary };
   }
 

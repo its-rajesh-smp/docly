@@ -46,6 +46,25 @@ export class FileRepository {
   constructor(private readonly db: PrismaService) {}
 
   /**
+   * Reads the stored summary of a completed active version.
+   * @param userId ID of the file owner.
+   * @param folderId ID of the containing folder.
+   * @param fileId ID of the requested file.
+   */
+  findSummary(userId: string, folderId: string, fileId: string) {
+    return this.db.fileVersion.findFirst({
+      where: {
+        userId,
+        folderId,
+        fileId,
+        isActive: true,
+        uploadedAt: { not: null },
+      },
+      select: { summary: true, file: { select: { name: true } } },
+    });
+  }
+
+  /**
    * Runs the callback in a single transaction and rolls back if it throws.
    * @param work Callback that receives the shared transaction client.
    */
