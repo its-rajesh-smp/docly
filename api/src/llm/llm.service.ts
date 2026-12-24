@@ -1,16 +1,37 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { embedMany } from 'ai';
+import { embedMany, type LanguageModel } from 'ai';
 import type { Env } from '../config/env.js';
 import { documentBatches, type DocumentInput } from './utils/llm.util.js';
 
-const MODEL = 'gemini-embedding-2';
+const CHAT_MODEL = 'gemini-3.5-flash-lite';
+const EMBEDDING_MODEL = 'gemini-embedding-2';
 const DIMENSIONS = 768;
 
 @Injectable()
 export class LlmService {
   constructor(private readonly config: ConfigService<Env, true>) {}
+
+  /**
+   * Creates the Google provider on demand so startup can proceed without a key.
+   * @throws ServiceUnavailableException if Gemini is not configured.
+   */
+  private googleProvider() {
+    const apiKey = this.config.get('GEMINI_API_KEY', { infer: true });
+    if (!apiKey)
+      throw new ServiceUnavailableException('GEMINI_API_KEY is required');
+    return createGoogleGenerativeAI({ apiKey });
+  }
+
+  /**
+   * Returns the configured language model for chat responses.
+   * @throws ServiceUnavailableException if Gemini is not configured.
+   */
+  chatModel(): LanguageModel {
+    const google = this.googleProvider();
+    return google(CHAT_MODEL);
+  }
 
   /**
    * Embeds document text and images in order, sending large images individually.
@@ -19,15 +40,8 @@ export class LlmService {
    * @throws ServiceUnavailableException if Gemini is unavailable or returns invalid vectors.
    */
   async embedDocuments(inputs: DocumentInput[]) {
-    const apiKey = this.config.get('GEMINI_API_KEY', { infer: true });
-    if (!apiKey) {
-      throw new ServiceUnavailableException(
-        'GEMINI_API_KEY is required for ingestion',
-      );
-    }
-
-    const google = createGoogleGenerativeAI({ apiKey });
-    const model = google.embedding(MODEL);
+    const google = this.googleProvider();
+    const model = google.embedding(EMBEDDING_MODEL);
     const vectors: number[][] = [];
 
     for (const { values, image } of documentBatches(inputs)) {
@@ -55,6 +69,6 @@ export class LlmService {
         throw new ServiceUnavailableException('Document embedding failed');
       }
     }
-    return { model: 'models/' + MODEL, vectors };
+    return { model: 'models/' + EMBEDDING_MODEL, vectors };
   }
 }

@@ -11,12 +11,14 @@ import { FolderModule } from './folder/folder.module.js';
 import { ThreadModule } from './thread/thread.module.js';
 import { ChatFeedbackModule } from './chat-feedback/chat-feedback.module.js';
 import { ChatModule } from './chat/chat.module.js';
+import { AgentModule } from './agent/agent.module.js';
 
 @Module({
   controllers: [HealthController],
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     AuthModule,
+    AgentModule,
     FolderModule,
     FileModule,
     ThreadModule,
