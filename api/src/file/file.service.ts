@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
+import { DebugService } from '../debug/debug.service.js';
 import { FolderService } from '../folder/folder.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { RagService } from '../rag/rag.service.js';
@@ -19,6 +20,7 @@ export class FileService {
     private readonly s3: S3Service,
     private readonly folder: FolderService,
     private readonly rag: RagService,
+    private readonly debug: DebugService,
   ) {}
 
   /**
@@ -212,7 +214,7 @@ export class FileService {
   }
 
   /**
-   * Deletes all stored versions from S3 before removing the file from the database.
+   * Deletes all versions and their Markdown reports before removing the file record.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
    * @param fileId ID shared by all versions of the file.
@@ -228,6 +230,7 @@ export class FileService {
     if (!file) throw new NotFoundException('File not found');
 
     for (const { s3Key } of file.versions) {
+      await this.debug.removeExtraction(s3Key);
       await this.s3.remove(s3Key);
     }
 

@@ -39,4 +39,13 @@ export class DebugService {
       );
     }
   }
+
+  /**
+   * Removes the Markdown report when its source version is deleted.
+   * @param versionKey S3 key of the original upload.
+   * @throws ServiceUnavailableException if S3 deletion fails.
+   */
+  removeExtraction(versionKey: string) {
+    return this.s3.remove(`${versionKey}/extraction.md`);
+  }
 }
