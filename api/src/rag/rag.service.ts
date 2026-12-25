@@ -1,24 +1,28 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { DebugService } from '../debug/debug.service.js';
 import {
   type ExtractedImage,
   ExtractionService,
 } from '../extraction/extraction.service.js';
 import type { FileVersion } from '../generated/prisma/client.js';
+import { LlmService } from '../llm/llm.service.js';
 import { S3Service } from '../storage/s3.service.js';
 
 type SourceVersion = Pick<FileVersion, 's3Key' | 'size' | 'contentType'>;
 
 @Injectable()
 export class RagService {
+  private readonly logger = new Logger(RagService.name);
+
   constructor(
     private readonly extraction: ExtractionService,
     private readonly s3: S3Service,
     private readonly debug: DebugService,
+    private readonly llm: LlmService,
   ) {}
 
   /**
-   * Extracts a verified upload and stores images and a debug report in S3.
+   * Extracts a verified upload, describes its images and saves the originals and report in S3.
    * @param version Source version whose S3 metadata has been confirmed.
    * @returns In-memory content with S3 keys in place of image bytes.
    * @throws If extraction or an S3 operation fails.
@@ -40,11 +44,11 @@ export class RagService {
   }
 
   /**
-   * Uploads embedded images and rendered drawings sequentially to limit concurrent S3 requests.
+   * Processes images sequentially so large documents cannot flood Gemini with requests.
    * @param versionKey S3 key of the original upload.
    * @param contentIndex Position of the extracted content in the source.
    * @param images Images in extraction order.
-   * @returns Ordered image references with their MIME types and bounds.
+   * @returns Ordered references with a null description when captioning failed.
    * @throws If an S3 write fails.
    */
   private async uploadImages(
@@ -60,8 +64,20 @@ export class RagService {
 
       await this.s3.write(s3Key, image.bytes, image.mimeType);
 
+      let description: string | null = null;
+
+      try {
+        description = await this.llm.describeImage(image.bytes, image.mimeType);
+      } catch {
+        // The original is already stored. A missing caption should not reject the file.
+        this.logger.warn(
+          `Image description unavailable for content ${contentIndex}, image ${imageIndex}`,
+        );
+      }
+
       references.push({
         s3Key,
+        description,
         mimeType: image.mimeType,
         source: image.source,
         bounds: image.bounds,

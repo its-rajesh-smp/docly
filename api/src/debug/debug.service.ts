@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { ExtractedContent } from '../extraction/extraction.types.js';
 import { S3Service } from '../storage/s3.service.js';
-import { renderExtraction } from './utils/debug.util.js';
+import { renderExtraction, type DebugImage } from './utils/debug.util.js';
 
 @Injectable()
 export class DebugService {
@@ -13,19 +13,18 @@ export class DebugService {
    * Saves the Markdown report without blocking upload completion on failure.
    * @param versionKey S3 key of the original upload.
    * @param contents Original extraction with embedded image bytes.
-   * @param records Uploaded image references in extraction order.
+   * @param records Uploaded image references and Gemini descriptions in extraction order.
    */
   async saveExtraction(
     versionKey: string,
     contents: ExtractedContent[],
-    records: { images: { s3Key: string }[] }[],
+    records: { images: DebugImage[] }[],
   ) {
     try {
-      const keys = records.map(({ images }) =>
-        images.map(({ s3Key }) => s3Key),
+      const markdown = renderExtraction(
+        contents,
+        records.map(({ images }) => images),
       );
-
-      const markdown = renderExtraction(contents, keys);
 
       await this.s3.write(
         `${versionKey}/extraction.md`,

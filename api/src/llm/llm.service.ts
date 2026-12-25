@@ -9,6 +9,7 @@ import {
   type UserContent,
 } from 'ai';
 import type { Env } from '../config/env.js';
+import { IMAGE_DESCRIPTION_PROMPT } from './llm.prompts.js';
 import { documentBatches, type DocumentInput } from './utils/llm.util.js';
 
 const CHAT_MODEL = 'gemini-3.5-flash-lite';
@@ -37,6 +38,46 @@ export class LlmService {
   chatModel(): LanguageModel {
     const google = this.googleProvider();
     return google(CHAT_MODEL);
+  }
+
+  /**
+   * Reads a single image so text and measurements stay tied to their source.
+   * @param bytes Validated image bytes, without a public S3 URL.
+   * @param mimeType Media type reported by the document parser.
+   * @returns A transcription or visual description suitable for text search.
+   * @throws ServiceUnavailableException if Gemini cannot describe the image.
+   */
+  async describeImage(bytes: Buffer, mimeType: string): Promise<string> {
+    const model = this.chatModel();
+
+    try {
+      const { text, finishReason } = await generateText({
+        model,
+        system: IMAGE_DESCRIPTION_PROMPT,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: 'Describe the attached image.' },
+              { type: 'file', data: bytes, mediaType: mimeType },
+            ],
+          },
+        ],
+        // Upload confirmation waits for this call. Do not retry each figure on outages.
+        maxRetries: 0,
+        abortSignal: AbortSignal.timeout(45000),
+      });
+
+      const description = text.trim();
+
+      if (finishReason !== 'stop' || !description) {
+        throw new Error('Incomplete image description');
+      }
+
+      return description;
+    } catch {
+      throw new ServiceUnavailableException('Image description failed');
+    }
   }
 
   /**

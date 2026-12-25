@@ -3,6 +3,11 @@ import type {
   ExtractedTable,
 } from '../../extraction/extraction.types.js';
 
+export interface DebugImage {
+  s3Key: string;
+  description: string | null;
+}
+
 /**
  * Keeps extracted cell values from changing the Markdown table layout.
  * @param value Original cell text or sheet name.
@@ -42,11 +47,11 @@ function renderTable({ columns, rows }: ExtractedTable) {
 /**
  * Builds the S3 extraction report with embedded image previews.
  * @param contents Original extraction in source order.
- * @param imageKeys Uploaded image keys in the same order as the extraction.
+ * @param references Uploaded image keys and descriptions in extraction order.
  */
 export function renderExtraction(
   contents: ExtractedContent[],
-  imageKeys: string[][],
+  references: DebugImage[][],
 ) {
   const sections = ['# Document extraction'];
   const definitions = [];
@@ -131,13 +136,23 @@ export function renderExtraction(
       const i = block.imageIndex;
       const image = images[i];
       const id = `image-${index + 1}-${i + 1}`;
-      const key = imageKeys[index][i];
+      const { s3Key, description } = references[index][i];
 
       sections.push(
         `### Image ${i + 1} (${image.source})`,
-        `\`${key}\``,
+        `\`${s3Key}\``,
         `![Image ${i + 1}][${id}]`,
       );
+
+      // Indent untrusted transcriptions so image text cannot inject Markdown links or HTML.
+      if (description) {
+        sections.push(
+          '**Gemini description**',
+          description.replace(/^/gm, '    '),
+        );
+      } else {
+        sections.push('_Image description unavailable._');
+      }
 
       // Put the binary payloads after all readable content.
       if (!embedded.has(i)) {
