@@ -12,6 +12,18 @@ export class ThreadService {
   ) {}
 
   /**
+   * Lists threads after checking folder ownership.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @throws NotFoundException if the folder is missing or inaccessible.
+   */
+  async list(userId: string, folderId: string) {
+    await this.folder.assertExists(userId, folderId);
+
+    return this.repository.list(userId, folderId);
+  }
+
+  /**
    * Checks ownership before reading a thread's messages.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.

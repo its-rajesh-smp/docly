@@ -8,6 +8,20 @@ export class ThreadRepository {
   constructor(private readonly db: PrismaService) {}
 
   /**
+   * Lists thread summaries with the most recently active threads first.
+   * @param userId ID of the folder owner.
+   * @param folderId ID of the containing folder.
+   * @returns Thread IDs and titles without messages.
+   */
+  list(userId: string, folderId: string) {
+    return this.db.chatThread.findMany({
+      where: { userId, folderId },
+      select: { id: true, title: true },
+      orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+    });
+  }
+
+  /**
    * Checks whether the thread belongs to the specified user and folder.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.

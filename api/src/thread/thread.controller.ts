@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -15,6 +16,19 @@ import { ThreadService } from './thread.service.js';
 @UseGuards(JwtGuard)
 export class ThreadController {
   constructor(private readonly threads: ThreadService) {}
+
+  /**
+   * Lists thread IDs and titles for a folder.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   */
+  @Get()
+  list(
+    @CurrentUserId() userId: string,
+    @Param('folderId', ParseUUIDPipe) folderId: string,
+  ) {
+    return this.threads.list(userId, folderId);
+  }
 
   /**
    * Creates a thread with the default title.
