@@ -1,0 +1,16 @@
+import { parse } from 'csv-parse/sync';
+import type { ExtractedContent } from '../extraction.types.js';
+
+/**
+ * Reads CSV cells as strings to preserve identifiers and leading zeros.
+ * @param bytes Original CSV bytes.
+ */
+export function parseCsv(bytes: Buffer): ExtractedContent[] {
+  const rows = parse(bytes, {
+    bom: true,
+    skip_empty_lines: true,
+    relax_column_count: true,
+  }) as string[][];
+
+  return [{ metadata: {}, text: '', tables: [{ rows }], images: [] }];
+}

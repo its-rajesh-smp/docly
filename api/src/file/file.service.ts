@@ -4,11 +4,11 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
-import type { Prisma } from '../generated/prisma/client.js';
-import { FileRepository } from './file.repository.js';
 import { FolderService } from '../folder/folder.service.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
+import { FileRepository } from './file.repository.js';
 import { mapFileVersionToResponse } from './utils/file.util.js';
 
 @Injectable()
@@ -121,6 +121,7 @@ export class FileService {
       return mapFileVersionToResponse(version);
     }
 
+    // Confirm first that the file exists
     await this.s3.confirm(s3Key, version);
 
     return this.repository.transaction(async (tx) => {
