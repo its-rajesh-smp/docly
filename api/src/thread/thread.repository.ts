@@ -85,4 +85,19 @@ export class ThreadRepository {
     });
     return thread;
   }
+
+  /**
+   * Deletes the matching thread. PostgreSQL cascades to messages and feedback.
+   * @param userId ID of the folder owner.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the thread to delete.
+   * @returns Whether the thread was deleted.
+   */
+  async remove(userId: string, folderId: string, threadId: string) {
+    const result = await this.db.chatThread.deleteMany({
+      where: { id: threadId, userId, folderId },
+    });
+
+    return result.count === 1;
+  }
 }

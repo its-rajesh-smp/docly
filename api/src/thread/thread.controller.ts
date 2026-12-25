@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -58,5 +60,21 @@ export class ThreadController {
     @Body() dto: UpdateThreadDto,
   ) {
     return this.threads.update(userId, folderId, threadId, dto);
+  }
+
+  /**
+   * Deletes a chat and its messages and feedback.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the thread to delete.
+   */
+  @Delete(':threadId')
+  @HttpCode(204)
+  remove(
+    @CurrentUserId() userId: string,
+    @Param('folderId', ParseUUIDPipe) folderId: string,
+    @Param('threadId', ParseUUIDPipe) threadId: string,
+  ) {
+    return this.threads.remove(userId, folderId, threadId);
   }
 }

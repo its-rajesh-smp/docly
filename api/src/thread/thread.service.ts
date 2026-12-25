@@ -91,4 +91,19 @@ export class ThreadService {
     if (!thread) throw new NotFoundException('Thread not found');
     return thread;
   }
+
+  /**
+   * Removes a thread owned by the user in the requested folder.
+   * @param userId ID of the signed-in user.
+   * @param folderId ID of the containing folder.
+   * @param threadId ID of the thread to delete.
+   * @throws NotFoundException if the thread is missing or inaccessible.
+   */
+  async remove(userId: string, folderId: string, threadId: string) {
+    const removed = await this.repository.remove(userId, folderId, threadId);
+
+    if (!removed) {
+      throw new NotFoundException('Thread not found');
+    }
+  }
 }
