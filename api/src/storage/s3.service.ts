@@ -43,6 +43,17 @@ export class S3Service {
   }
 
   /**
+   * Stores an extracted image in the configured bucket.
+   * @param key Object key under the source version.
+   * @param bytes Extracted image bytes.
+   * @param contentType Image MIME type.
+   * @throws ServiceUnavailableException if storage fails.
+   */
+  write(key: string, bytes: Buffer, contentType: string) {
+    return this.run(() => this.repository.write(key, bytes, contentType));
+  }
+
+  /**
    * Returns a signed PUT URL, its lifetime in seconds and the required request headers.
    * @param key S3 object key for the file version.
    * @param file Expected file size in bytes and MIME type.

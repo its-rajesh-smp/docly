@@ -50,6 +50,23 @@ export class S3Repository {
   }
 
   /**
+   * Writes a derived object directly from the API.
+   * @param key Object key under the source version.
+   * @param bytes Extracted image bytes.
+   * @param contentType Image MIME type.
+   */
+  async write(key: string, bytes: Buffer, contentType: string) {
+    await this.client.send(
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: key,
+        Body: bytes,
+        ContentType: contentType,
+      }),
+    );
+  }
+
+  /**
    * Signs a PUT with the expected size, content type and a condition preventing overwrites.
    * @param key S3 object key for the file version.
    * @param file Expected file size in bytes and MIME type.

@@ -6,6 +6,7 @@ import {
 import { v4 as uuidv4 } from 'uuid';
 import { FolderService } from '../folder/folder.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
+import { RagService } from '../rag/rag.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 import { FileRepository } from './file.repository.js';
@@ -17,6 +18,7 @@ export class FileService {
     private readonly repository: FileRepository,
     private readonly s3: S3Service,
     private readonly folder: FolderService,
+    private readonly rag: RagService,
   ) {}
 
   /**
@@ -93,15 +95,16 @@ export class FileService {
   }
 
   /**
-   * Verifies the uploaded object and activates the newest completed version. Repeated calls
-   * return the recorded result.
+   * Verifies and extracts the upload before activating the newest completed version.
+   * Repeated calls return the recorded result.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
    * @param fileId ID shared by all versions of the file.
    * @param versionId ID of the specific file version.
    * @throws NotFoundException if the version does not match the user, folder and file.
    * @throws ConflictException if the object is missing or its metadata differs.
-   * @throws ServiceUnavailableException if storage verification fails.
+   * @throws UnprocessableEntityException if extraction fails.
+   * @throws ServiceUnavailableException if storage fails.
    */
   async complete(
     userId: string,
@@ -121,8 +124,10 @@ export class FileService {
       return mapFileVersionToResponse(version);
     }
 
-    // Confirm first that the file exists
     await this.s3.confirm(s3Key, version);
+
+    // Keep parsing and S3 writes outside the activation transaction.
+    await this.rag.process({ ...version, s3Key });
 
     return this.repository.transaction(async (tx) => {
       const previous = await this.repository.findActiveVersion(
