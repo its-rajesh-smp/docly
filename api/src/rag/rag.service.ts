@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { DebugService } from '../debug/debug.service.js';
 import {
   type ExtractedImage,
   ExtractionService,
@@ -13,10 +14,11 @@ export class RagService {
   constructor(
     private readonly extraction: ExtractionService,
     private readonly s3: S3Service,
+    private readonly debug: DebugService,
   ) {}
 
   /**
-   * Extracts a verified upload and stores its embedded images in S3.
+   * Extracts a verified upload and stores images and a debug report in S3.
    * @param version Source version whose S3 metadata has been confirmed.
    * @returns In-memory content with S3 keys in place of image bytes.
    * @throws If extraction or an S3 operation fails.
@@ -31,6 +33,8 @@ export class RagService {
       const references = await this.uploadImages(version.s3Key, index, images);
       records.push({ ...content, images: references });
     }
+
+    await this.debug.saveExtraction(version.s3Key, contents, records);
 
     return records;
   }

@@ -52,8 +52,8 @@ export class S3Repository {
   /**
    * Writes a derived object directly from the API.
    * @param key Object key under the source version.
-   * @param bytes Extracted image bytes.
-   * @param contentType Image MIME type.
+   * @param bytes Object contents.
+   * @param contentType Object MIME type.
    */
   async write(key: string, bytes: Buffer, contentType: string) {
     await this.client.send(

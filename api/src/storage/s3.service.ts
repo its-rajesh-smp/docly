@@ -43,10 +43,10 @@ export class S3Service {
   }
 
   /**
-   * Stores an extracted image in the configured bucket.
+   * Stores an extracted image or Markdown report in the configured bucket.
    * @param key Object key under the source version.
-   * @param bytes Extracted image bytes.
-   * @param contentType Image MIME type.
+   * @param bytes Object contents.
+   * @param contentType Object MIME type.
    * @throws ServiceUnavailableException if storage fails.
    */
   write(key: string, bytes: Buffer, contentType: string) {
