@@ -2,5 +2,3 @@ allowBuilds:
   '@prisma/engines': true
   prisma: true
   bcrypt: true
-  # LlamaIndex's code splitter is unused. Markdown splitting needs no native build.
-  tree-sitter: false

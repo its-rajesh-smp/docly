@@ -40,11 +40,11 @@ export class RagService {
   }
 
   /**
-   * Uploads embedded images sequentially to limit concurrent S3 requests.
+   * Uploads embedded images and rendered drawings sequentially to limit concurrent S3 requests.
    * @param versionKey S3 key of the original upload.
    * @param contentIndex Position of the extracted content in the source.
    * @param images Images in extraction order.
-   * @returns Ordered image references with their MIME types.
+   * @returns Ordered image references with their MIME types and bounds.
    * @throws If an S3 write fails.
    */
   private async uploadImages(
@@ -63,6 +63,8 @@ export class RagService {
       references.push({
         s3Key,
         mimeType: image.mimeType,
+        source: image.source,
+        bounds: image.bounds,
       });
     }
 
