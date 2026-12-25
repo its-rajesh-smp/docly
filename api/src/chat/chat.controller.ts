@@ -2,11 +2,15 @@ import {
   Body,
   Controller,
   Get,
+  HttpCode,
+  type MessageEvent,
   Param,
   ParseUUIDPipe,
-  Post,
+  RequestMethod,
+  Sse,
   UseGuards,
 } from '@nestjs/common';
+import { Observable } from 'rxjs';
 import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
 import { CreateMessageDto } from './chat.dto.js';
 import { ChatService } from './chat.service.js';
@@ -32,19 +36,39 @@ export class ChatController {
   }
 
   /**
-   * Returns the saved question and the agent's reply.
+   * Streams progress and confirms the reply after both messages commit.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
    * @param threadId ID of the receiving thread.
    * @param dto Validated question.
+   * @returns Chat events until the reply finishes or the client disconnects.
    */
-  @Post('chat')
+  @Sse('chat', { method: RequestMethod.POST })
+  @HttpCode(200)
   create(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
     @Param('threadId', ParseUUIDPipe) threadId: string,
     @Body() dto: CreateMessageDto,
-  ) {
-    return this.chat.create(userId, folderId, threadId, dto.question);
+  ): Observable<MessageEvent> {
+    return new Observable((subscriber) => {
+      const controller = new AbortController();
+
+      const reply = this.chat.create(userId, folderId, threadId, dto.question, {
+        signal: controller.signal,
+        emit: (type, data) => subscriber.next({ type, data }),
+      });
+
+      void reply.then(
+        (data) => {
+          subscriber.next({ type: 'done', data });
+          subscriber.complete();
+        },
+        (error: unknown) => subscriber.error(error),
+      );
+
+      // Nest unsubscribes when the client closes the SSE connection.
+      return () => controller.abort();
+    });
   }
 }

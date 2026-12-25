@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { AgentService } from '../agent/agent.service.js';
+import { AgentService, type AgentStream } from '../agent/agent.service.js';
 import { ThreadService } from '../thread/thread.service.js';
 import { ChatRepository } from './chat.repository.js';
 import { toModelMessages } from './utils/chat.util.js';
@@ -30,6 +30,7 @@ export class ChatService {
    * @param folderId ID of the containing folder.
    * @param threadId ID of the receiving thread.
    * @param question Trimmed question text.
+   * @param stream Progress listener and client cancellation signal.
    * @returns The thread ID and the two newly saved messages in order.
    * @throws NotFoundException if the thread is missing or inaccessible.
    * @throws ServiceUnavailableException if the agent cannot generate a reply.
@@ -39,29 +40,30 @@ export class ChatService {
     folderId: string,
     threadId: string,
     question: string,
+    stream: AgentStream,
   ) {
-    // Verify thread exists
     await this.threads.assertExists(userId, folderId, threadId);
 
-    // Getting last 12 messages
+    stream.emit('status', 'Thinking');
+
     const history = await this.repository.recentMessages(
       userId,
       folderId,
       threadId,
     );
 
-    // Formatting the history to pass inside model
     const formattedChatHistory = toModelMessages(history);
 
-    // Generating agent reply
+    stream.emit('status', 'Generating response');
+
     const { answer, sourceFileIds } = await this.agent.runAgent(
       { userId, folderId },
       question,
       formattedChatHistory,
+      stream,
     );
 
     return this.repository.transaction(async (tx) => {
-      // Updating thread updatedAt time
       await this.threads.recordActivity(userId, folderId, threadId, tx);
 
       const orderIndex = await this.repository.nextOrderIndex(threadId, tx);
@@ -83,6 +85,9 @@ export class ChatService {
         },
         tx,
       );
+
+      // Throw inside the transaction so a disconnect during the writes rolls both back.
+      stream.signal.throwIfAborted();
 
       return { threadId, messages: [human, reply] };
     });

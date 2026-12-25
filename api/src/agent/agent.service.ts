@@ -8,8 +8,14 @@ import { LlmService } from '../llm/llm.service.js';
 import type { FolderScope } from '../rag/rag.types.js';
 import { AgentToolService } from './agent-tool.service.js';
 import { SYSTEM_PROMPT } from './agent.prompts.js';
+import { forwardAgentEvents } from './utils/agent.util.js';
 
 const MAX_AGENT_STEPS = 5;
+
+export interface AgentStream {
+  signal: AbortSignal;
+  emit: (event: 'status' | 'delta', value: string) => void;
+}
 
 @Injectable()
 export class AgentService {
@@ -23,6 +29,7 @@ export class AgentService {
    * @param scope Authenticated owner and folder of the verified thread.
    * @param question Current user message.
    * @param history Previous messages in chronological order.
+   * @param stream Progress listener and client cancellation signal.
    * @returns The answer and the file IDs retrieved for this question.
    * @throws BadRequestException if the question is blank.
    * @throws ServiceUnavailableException if the model cannot provide an answer.
@@ -30,7 +37,8 @@ export class AgentService {
   async runAgent(
     scope: FolderScope,
     question: string,
-    history: ModelMessage[] = [],
+    history: ModelMessage[],
+    stream: AgentStream,
   ) {
     const prompt = question.trim();
 
@@ -50,14 +58,29 @@ export class AgentService {
     });
 
     try {
-      const { text } = await agent.generate({
-        messages: [...history, { role: 'user', content: prompt }],
-        abortSignal: AbortSignal.timeout(45000),
-      });
+      const messages: ModelMessage[] = [
+        ...history,
+        { role: 'user', content: prompt },
+      ];
 
-      const answer = text.trim();
+      const abortSignal = AbortSignal.any([
+        stream.signal,
+        AbortSignal.timeout(45_000),
+      ]);
 
-      if (!answer) throw new Error('Empty model response');
+      const result = await agent.stream({ messages, abortSignal });
+
+      await forwardAgentEvents(result.fullStream, stream);
+
+      // The SDK returns only the final step's text, excluding tool preambles.
+      const finishReason = await result.finishReason;
+      const answer = (await result.text).trim();
+
+      abortSignal.throwIfAborted();
+
+      if (finishReason !== 'stop' || !answer) {
+        throw new Error('Incomplete model response');
+      }
 
       return { answer, sourceFileIds: [...sourceFileIds] };
     } catch {
