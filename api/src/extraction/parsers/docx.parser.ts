@@ -1,4 +1,5 @@
 import type {
+  ExtractedBlock,
   ExtractedImage,
   ExtractedContent,
   ExtractedTable,
@@ -13,42 +14,115 @@ export async function parseDocx(bytes: Buffer): Promise<ExtractedContent[]> {
   const { load } = await import('cheerio');
   const images: ExtractedImage[] = [];
   const tables: ExtractedTable[] = [];
+  const blocks: ExtractedBlock[] = [];
 
   const html = await mammoth.convertToHtml(
     { buffer: bytes },
     {
       convertImage: mammoth.images.imgElement(async (image) => {
+        const bytes = await image.read();
+        const imageIndex = images.length;
+
         images.push({
-          bytes: await image.read(),
+          bytes,
           mimeType: image.contentType,
         });
 
-        return { src: '' };
+        return { src: String(imageIndex) };
       }),
     },
   );
 
   const $ = load(html.value);
 
-  $('table').each((_, element) => {
-    const rows = $(element)
-      .find('tr')
-      .toArray()
-      .map((row) =>
-        $(row)
-          .children('td,th')
-          .toArray()
-          .map((cell) => $(cell).text()),
-      );
+  const body = $('body').contents();
+  type Node = (typeof body)[number];
 
-    tables.push({ rows });
-    $(element).remove();
-  });
+  /**
+   * Emits text on either side of inline images separately, preserving DOM order.
+   * @param node Current node from Mammoth's HTML.
+   */
+  function visit(node: Node) {
+    if (node.type === 'tag' && node.name === 'img') {
+      blocks.push({ type: 'image', imageIndex: Number($(node).attr('src')) });
+      return;
+    }
 
-  const text = $('p,h1,h2,h3,h4,h5,h6,li')
-    .toArray()
-    .map((element) => $(element).text())
-    .join('\n');
+    if (node.type === 'tag' && node.name === 'table') {
+      const rows = $(node)
+        .find('tr')
+        .toArray()
+        .map((row) =>
+          $(row)
+            .children('td,th')
+            .toArray()
+            .map((cell) => $(cell).text()),
+        );
 
-  return [{ metadata: {}, text, tables, images }];
+      blocks.push({ type: 'table', tableIndex: tables.length });
+      tables.push({ rows });
+
+      // Cell text is already in the table. Keep embedded images alongside it.
+      $(node).find('img').toArray().forEach(visit);
+      return;
+    }
+
+    if (node.type !== 'tag') {
+      return;
+    }
+
+    const element = $(node);
+    let text = '';
+
+    /**
+     * Keeps inline formatting runs together within the enclosing paragraph.
+     */
+    function flush() {
+      if (text.trim()) {
+        if (element.is('h1,h2,h3,h4,h5,h6')) {
+          blocks.push({
+            type: 'heading',
+            text,
+            level: Number(element.prop('tagName')?.slice(1)),
+          });
+        } else if (element.is('li')) {
+          blocks.push({
+            type: 'list_item',
+            text,
+            level: element.parents('ul,ol').length,
+          });
+        } else {
+          blocks.push({ type: 'paragraph', text });
+        }
+      }
+
+      text = '';
+    }
+
+    /**
+     * Splits only at embedded images and nested structural elements.
+     * @param child Inline content or nested block.
+     */
+    function read(child: Node) {
+      if (child.type === 'text') {
+        text += child.data;
+      } else if (child.type === 'tag') {
+        if (child.name === 'br') {
+          text += '\n';
+        } else if ($(child).is('img,table,p,ul,ol,li,h1,h2,h3,h4,h5,h6')) {
+          flush();
+          visit(child);
+        } else {
+          child.children.forEach(read);
+        }
+      }
+    }
+
+    node.children.forEach(read);
+    flush();
+  }
+
+  body.toArray().forEach(visit);
+
+  return [{ metadata: {}, blocks, tables, images }];
 }

@@ -54,7 +54,7 @@ export function renderExtraction(
   const definitions = [];
 
   for (const [index, content] of contents.entries()) {
-    const { metadata, text, tables, images, vectorGraphics } = content;
+    const { metadata, blocks, tables, images, vectorGraphics } = content;
     let title = `Content ${index + 1}`;
 
     if (metadata.pageNumber !== undefined) {
@@ -65,16 +65,45 @@ export function renderExtraction(
 
     sections.push(`## ${title}`);
 
-    if (text) {
-      // Preserve spacing and keep document markup literal.
-      sections.push(text.replace(/^/gm, '    '));
-    }
+    const embedded = new Set<number>();
 
-    for (const [i, table] of tables.entries()) {
-      sections.push(`### Table ${i + 1}`, renderTable(table));
-    }
+    for (const block of blocks) {
+      if (block.type === 'table') {
+        const i = block.tableIndex;
 
-    for (const [i, image] of images.entries()) {
+        sections.push(`### Table ${i + 1}`, renderTable(tables[i]));
+        continue;
+      }
+
+      if (block.type === 'rule') {
+        sections.push('---');
+        continue;
+      }
+
+      if (block.type === 'heading') {
+        const depth = Math.min(6, 2 + Math.max(1, block.level ?? 1));
+
+        sections.push(`${'#'.repeat(depth)} ${escapeMarkdown(block.text)}`);
+        continue;
+      }
+
+      if (block.type === 'list_item') {
+        const indent = '  '.repeat(Math.max(0, (block.level ?? 1) - 1));
+
+        sections.push(
+          `${indent}${block.marker ?? '-'} ${escapeMarkdown(block.text)}`,
+        );
+        continue;
+      }
+
+      if ('text' in block) {
+        // Keep code, fallback grids and literal document text intact.
+        sections.push(block.text.replace(/^/gm, '    '));
+        continue;
+      }
+
+      const i = block.imageIndex;
+      const image = images[i];
       const id = `image-${index + 1}-${i + 1}`;
       const key = imageKeys[index][i];
 
@@ -85,9 +114,12 @@ export function renderExtraction(
       );
 
       // Put the binary payloads after all readable content.
-      definitions.push(
-        `[${id}]: data:${image.mimeType};base64,${image.bytes.toString('base64')}`,
-      );
+      if (!embedded.has(i)) {
+        embedded.add(i);
+        definitions.push(
+          `[${id}]: data:${image.mimeType};base64,${image.bytes.toString('base64')}`,
+        );
+      }
     }
 
     if (vectorGraphics) {

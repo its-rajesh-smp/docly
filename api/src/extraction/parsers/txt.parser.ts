@@ -6,6 +6,11 @@ import type { ExtractedContent } from '../extraction.types.js';
  */
 export function parseTxt(bytes: Buffer): ExtractedContent[] {
   return [
-    { metadata: {}, text: bytes.toString('utf8'), tables: [], images: [] },
+    {
+      metadata: {},
+      blocks: [{ type: 'paragraph', text: bytes.toString('utf8') }],
+      tables: [],
+      images: [],
+    },
   ];
 }

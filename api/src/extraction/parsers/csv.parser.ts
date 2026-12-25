@@ -12,5 +12,12 @@ export function parseCsv(bytes: Buffer): ExtractedContent[] {
     relax_column_count: true,
   }) as string[][];
 
-  return [{ metadata: {}, text: '', tables: [{ rows }], images: [] }];
+  return [
+    {
+      metadata: {},
+      blocks: [{ type: 'table', tableIndex: 0 }],
+      tables: [{ rows }],
+      images: [],
+    },
+  ];
 }

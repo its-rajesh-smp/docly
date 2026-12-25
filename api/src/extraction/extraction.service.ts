@@ -11,6 +11,7 @@ import { parseTxt } from './parsers/txt.parser.js';
 import { parseXlsx } from './parsers/xlsx.parser.js';
 
 export type {
+  ExtractedBlock,
   ExtractedImage,
   ExtractedContent,
   ExtractedTable,
@@ -63,7 +64,7 @@ export class ExtractionService {
 
     const hasContent = contents.some(
       (content) =>
-        content.text.trim() ||
+        content.blocks.some((block) => 'text' in block && block.text.trim()) ||
         content.images.length ||
         content.tables.some((table) => table.rows.length) ||
         content.vectorGraphics?.shapes.length ||
