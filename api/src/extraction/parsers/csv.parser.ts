@@ -15,7 +15,7 @@ export function parseCsv(bytes: Buffer): ParsedContent[] {
 
   return [
     {
-      metadata: {},
+      metadata: { pageNumber: 1 },
       blocks: [{ type: 'table', tableIndex: 0 }],
       tables: [normalizeTable(rows)],
       images: [],

@@ -1,98 +1,29 @@
-import { inferHeaderRows } from './infer-header-rows.js';
-import type {
-  ExtractedTable,
-  TableCell,
-  TableRow,
-} from '../extraction.types.js';
+﻿import type { ExtractedTable } from '../extraction.types.js';
 import { columnNames } from './column-names.js';
 
 /**
- * Aligns merged and uneven rows while keeping source values as strings.
- * @param source Cells in reading order, with optional merge dimensions.
- * @param options Header count, table bounds and whether covered cells are omitted.
- * @returns Unique columns, rectangular data rows and source merge positions.
+ * Uses the first row as labels for Word, Excel and CSV. PDF tables can
+ * explicitly keep that row as data when the layout has no heading.
+ * @param source Rows in source order, with original strings intact.
+ * @param headerRows Number of leading rows that supply column names.
+ * @returns Rectangular data with unique labels and explicit missing positions.
  */
 export function normalizeTable(
-  source: (string | TableCell)[][],
-  options: {
-    headerRows?: number;
-    bounds?: ExtractedTable['bounds'];
-    compact?: boolean;
-  } = {},
+  source: string[][],
+  headerRows = 1,
 ): ExtractedTable {
-  const merges: ExtractedTable['merges'] = [];
-  const occupiedUntil: number[] = [];
-  const grid: TableRow[] = [];
-  let width = 0;
-
-  for (const [rowIndex, cells] of source.entries()) {
-    const row: TableRow = [];
-    let column = 0;
-
-    for (const cell of cells) {
-      // Compact grids omit covered cells. Regular PDF tables include placeholders.
-      if (options.compact) {
-        while (occupiedUntil[column] > rowIndex) {
-          column++;
-        }
-      }
-
-      const value = typeof cell === 'string' ? { text: cell } : cell;
-      const rowspan = Math.max(1, value.rowspan || 1);
-      const colspan = Math.max(1, value.colspan || 1);
-
-      row[column] = value.text.trim() ? value.text : null;
-
-      if (rowspan > 1 || colspan > 1) {
-        merges.push({ row: rowIndex, column, rowspan, colspan });
-
-        for (let i = column; i < column + colspan; i++) {
-          occupiedUntil[i] = rowIndex + rowspan;
-        }
-      }
-
-      width = Math.max(width, column + colspan);
-      column += options.compact ? colspan : 1;
-    }
-
-    grid.push(row);
-  }
-
-  const headerRows = options.headerRows
-    ? Math.min(options.headerRows, grid.length)
-    : inferHeaderRows(grid);
-
-  // Expand parent headings only. Repeating a merged amount would inflate totals.
-  for (const { row, column, colspan } of merges) {
-    if (row < headerRows) {
-      const label = grid[row][column];
-
-      for (let i = column + 1; i < column + colspan; i++) {
-        grid[row][i] = label;
-      }
-    }
-  }
-
-  const headers = grid.slice(0, headerRows);
+  const width = source.reduce((max, row) => Math.max(max, row.length), 0);
+  const count = Math.min(headerRows, source.length);
+  const headers = source.slice(0, count);
   const columns = columnNames(headers, width);
-  // A literal header such as "Column 1" must survive context recovery.
+
+  // A literal "Column 1" is a real label. Only fill positions that were blank.
   const missingColumns = columns.flatMap((_, i) =>
     headers.some((row) => row[i]?.trim()) ? [] : [i],
   );
-  const rows = grid.slice(headerRows);
+  const rows = source
+    .slice(count)
+    .map((row) => columns.map((_, i) => row[i] ?? null));
 
-  for (const row of rows) {
-    for (let i = 0; i < width; i++) {
-      row[i] ??= null;
-    }
-  }
-
-  return {
-    columns,
-    rows,
-    headerRows,
-    missingColumns,
-    merges,
-    bounds: options.bounds,
-  };
+  return { columns, rows, headerRows: count, missingColumns };
 }

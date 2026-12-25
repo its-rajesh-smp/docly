@@ -4,9 +4,6 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/* && npm install -g pnpm@12.29.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
-# Keep LiteParse OCR independent of runtime model downloads.
-RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*
-ENV TESSDATA_PREFIX=/usr/share/tesseract-ocr/5/tessdata
 COPY . .
 EXPOSE 3000
 CMD ["sh", "-c", "pnpm exec prisma generate && pnpm exec prisma migrate deploy && exec pnpm run start:dev"]

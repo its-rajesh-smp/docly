@@ -20,9 +20,6 @@ RUN pnpm install --prod --frozen-lockfile
 FROM node:24-trixie-slim
 WORKDIR /app
 ENV NODE_ENV=production
-# Keep LiteParse OCR independent of runtime model downloads.
-RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*
-ENV TESSDATA_PREFIX=/usr/share/tesseract-ocr/5/tessdata
 # Copy only the files needed at runtime
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist

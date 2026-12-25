@@ -1,76 +1,71 @@
-﻿import type { ParsedPage, Rect } from '@llamaindex/liteparse';
+﻿import { OPS, Util, type PDFPageProxy } from 'unpdf/pdfjs';
+import type { Rect } from '../extraction.types.js';
+import type { Drawing } from '../pdf.types.js';
 import { groupDrawing } from './group-drawing.js';
+import { pageBounds } from './page-bounds.js';
 
 /**
- * Excludes page backgrounds, isolated rules and table borders because
- * they otherwise produce a second image of the extracted text or table.
- * @param page Original layout before table fragments are merged.
- * @returns Candidate figure rectangles in top-left PDF coordinates.
+ * Finds visible paths that embedded-image extraction cannot see. PDF forms
+ * save and restore their own coordinate systems, so replay the transforms
+ * before deciding which strokes belong together.
+ * @param page PDF.js page with its original drawing instructions.
+ * @returns Renderable groups and the individual bounds used by the debug report.
  */
-export function drawingRegions(page: ParsedPage) {
-  const regions: Rect[] = [];
-  const graphics = page.vectorGraphics;
+export async function drawingRegions(page: PDFPageProxy) {
+  const { fnArray, argsArray } = await page.getOperatorList();
+  const viewport = page.getViewport({ scale: 1 });
+  const stack: number[][] = [];
+  let matrix = viewport.transform;
 
-  if (!graphics) {
-    return regions;
-  }
+  const regions: Drawing[] = [];
+  const shapes: Rect[] = [];
+  const lines: Rect[] = [];
 
-  const pageArea = page.width * page.height;
-  const tables = page.blocks?.filter((block) => block.rows) ?? [];
+  for (const [index, op] of fnArray.entries()) {
+    const args = argsArray[index];
 
-  for (const shape of graphics.shapes) {
-    const box = shape.bbox;
+    if (op === OPS.save || op === OPS.paintFormXObjectBegin) {
+      stack.push(matrix);
 
-    if (
-      (shape.fill || shape.stroke) &&
-      box.width * box.height < pageArea * 0.95
-    ) {
-      groupDrawing(regions, box);
+      if (op === OPS.paintFormXObjectBegin && args[0]) {
+        matrix = Util.transform(matrix, args[0]);
+      }
+    } else if (op === OPS.restore || op === OPS.paintFormXObjectEnd) {
+      matrix = stack.pop() ?? viewport.transform;
+    } else if (op === OPS.transform) {
+      matrix = Util.transform(matrix, args);
     }
-  }
 
-  for (const line of graphics.lines) {
-    // Filled rectangles are already represented in shapes.
-    if (!line.stroke) {
+    if (op !== OPS.constructPath || args[0] === OPS.endPath || !args[2]) {
       continue;
     }
 
-    groupDrawing(regions, {
-      x: Math.min(line.x1, line.x2),
-      y: Math.min(line.y1, line.y2),
-      width: Math.abs(line.x2 - line.x1),
-      height: Math.abs(line.y2 - line.y1),
-    });
+    const box = pageBounds(args[2], matrix);
+    const { x, y, width, height } = box;
+    const outside =
+      x + width < 0 ||
+      y + height < 0 ||
+      x > viewport.width ||
+      y > viewport.height;
+
+    // Page backgrounds would join every unrelated figure into one large image.
+    if (outside || width * height > viewport.width * viewport.height * 0.95) {
+      continue;
+    }
+
+    if (width === 0 || height === 0) {
+      lines.push(box);
+    } else {
+      shapes.push(box);
+    }
+
+    groupDrawing(regions, { ...box, indices: [index] });
   }
 
-  return regions.filter(({ x, y, width, height }) => {
-    if (width < 6 || height < 4 || width * height >= pageArea * 0.95) {
-      return false;
-    }
+  // Filter after grouping because individually thin strokes can form a large drawing.
+  const drawings = regions.filter(
+    (region) => region.width >= 6 && region.height >= 4,
+  );
 
-    if (
-      x >= page.width ||
-      y >= page.height ||
-      x + width <= 0 ||
-      y + height <= 0
-    ) {
-      return false;
-    }
-
-    return !tables.some(({ bbox }) => {
-      if (!bbox) {
-        return false;
-      }
-
-      const centerX = x + width / 2;
-      const centerY = y + height / 2;
-
-      return (
-        centerX >= bbox.x &&
-        centerX <= bbox.x + bbox.width &&
-        centerY >= bbox.y &&
-        centerY <= bbox.y + bbox.height
-      );
-    });
-  });
+  return { drawings, shapes, lines };
 }

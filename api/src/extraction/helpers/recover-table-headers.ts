@@ -1,5 +1,6 @@
 import type { ParsedContent } from '../extraction.types.js';
 import { columnNames } from '../utils/column-names.js';
+import { numericCell } from '../utils/pdf-header.js';
 import { tableContext } from '../utils/table-context.js';
 
 /**
@@ -77,14 +78,10 @@ export function recoverTableHeaders(content: ParsedContent) {
       !labels[0] &&
       missing.has(0) &&
       columns.length > 1 &&
-      rows.length > 1 &&
       nearby.some((text) => /\bdepartments?\b/i.test(text)) &&
-      rows.every(
-        ([name, ...values]) =>
-          name &&
-          /^\p{L}/u.test(name) &&
-          values.every((value) => value && /^[$£€+-]?\d/.test(value)),
-      )
+      rows[0]?.[0] &&
+      !numericCell.test(rows[0][0]) &&
+      rows[0].slice(1).every((value) => value && numericCell.test(value))
     ) {
       labels[0] = 'Department';
     }

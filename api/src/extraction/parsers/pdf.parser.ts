@@ -1,58 +1,72 @@
-import {
-  LiteParse,
-  type ExtractedImage as PdfImage,
-} from '@llamaindex/liteparse';
+﻿import { extractImages, extractTextItems, getDocumentProxy } from 'unpdf';
 import type { ParsedContent } from '../extraction.types.js';
+import type { OpenTable } from '../pdf.types.js';
 import { mapPdfPage } from '../helpers/map-pdf-page.js';
-import { mergePdfTables } from '../helpers/merge-pdf-tables.js';
 import { renderDrawings } from '../helpers/render-drawings.js';
-
-const parser = new LiteParse({
-  extractBlocks: true,
-  extractImages: true,
-  extractVectorGraphics: true,
-  ocrEnabled: true,
-  ocrLanguage: 'eng',
-  quiet: true,
-});
+import { pageBounds } from '../utils/page-bounds.js';
+import { pdfRows } from '../utils/pdf-rows.js';
 
 /**
- * Reads PDF layout and associates embedded images with their source pages.
- * @param bytes Original PDF bytes.
- * @returns One ordered content record per page, with continued tables joined.
- * @throws If a page cannot be read or rendered.
+ * Reads positioned text and original-resolution images independently.
+ * Scanned pages remain images because this extractor has no OCR stage.
+ * @param bytes Original PDF from the upload.
+ * @returns Ordered pages with logical tables on their starting pages.
+ * @throws If the PDF cannot be opened or a page cannot be extracted.
  */
 export async function parsePdf(bytes: Buffer): Promise<ParsedContent[]> {
-  const result = await parser.parse(bytes);
+  const document = await getDocumentProxy({
+    data: new Uint8Array(bytes),
+    disableFontFace: true,
+  });
 
-  // Missing pages would leave gaps in the document that later searches cannot detect.
-  if (result.pages.length !== result.totalPages || result.pageErrors.length) {
-    throw new Error('Incomplete PDF extraction');
+  try {
+    const { items } = await extractTextItems(document);
+    const contents: ParsedContent[] = [];
+    let previous: OpenTable | undefined;
+
+    for (let number = 1; number <= document.numPages; number++) {
+      const rows = pdfRows(items[number - 1]);
+      const { page: content, open } = mapPdfPage(rows, number, previous);
+      previous = open;
+
+      const page = await document.getPage(number);
+      const viewport = page.getViewport({ scale: 1 });
+      const originals = await extractImages(document, number, {
+        format: 'png',
+      });
+
+      for (const image of originals) {
+        const { x, y, width, height } = image.bounds;
+        const bounds = pageBounds(
+          [x, y, x + width, y + height],
+          viewport.transform,
+        );
+
+        content.images.push({
+          source: 'embedded',
+          mimeType: 'image/png',
+          bytes: Buffer.from(image.data),
+          bounds,
+        });
+      }
+
+      await renderDrawings(page, content);
+
+      // Preserve the recovery order without guessing which text line owns a figure.
+      for (const [imageIndex, image] of content.images.entries()) {
+        content.blocks.push({
+          type: 'image',
+          imageIndex,
+          bounds: image.bounds,
+        });
+      }
+
+      contents.push(content);
+      page.cleanup();
+    }
+
+    return contents;
+  } finally {
+    await document.loadingTask.destroy();
   }
-
-  // LiteParse returns one image list for the whole PDF. Group it once to avoid
-  // scanning every image again for each page.
-  const pageImages = new Map<number, PdfImage[]>();
-
-  for (const image of result.images) {
-    const images = pageImages.get(image.page) ?? [];
-
-    images.push(image);
-    pageImages.set(image.page, images);
-  }
-
-  const contents: ParsedContent[] = [];
-
-  for (const page of result.pages) {
-    const originals = pageImages.get(page.pageNum) ?? [];
-    const content = mapPdfPage(page, originals);
-
-    // Place drawings first so we never merge across an intervening figure.
-    await renderDrawings(parser, bytes, page, content);
-    contents.push(content);
-  }
-
-  mergePdfTables(contents, result.pages);
-
-  return contents;
 }

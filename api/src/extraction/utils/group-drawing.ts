@@ -1,4 +1,4 @@
-﻿import type { Rect } from '@llamaindex/liteparse';
+﻿import type { Drawing } from '../pdf.types.js';
 
 /**
  * Groups nearby strokes so a drawing is uploaded once instead of as
@@ -6,7 +6,7 @@
  * @param regions Accumulated drawing bounds in PDF points.
  * @param box Next visible path or stroke.
  */
-export function groupDrawing(regions: Rect[], box: Rect) {
+export function groupDrawing(regions: Drawing[], box: Drawing) {
   let { x, y } = box;
   let right = x + box.width;
   let bottom = y + box.height;
@@ -25,8 +25,18 @@ export function groupDrawing(regions: Rect[], box: Rect) {
     y = Math.min(y, other.y);
     right = Math.max(right, other.x + other.width);
     bottom = Math.max(bottom, other.y + other.height);
+    for (const index of other.indices) {
+      box.indices.push(index);
+    }
+
     regions.splice(i, 1);
   }
 
-  regions.push({ x, y, width: right - x, height: bottom - y });
+  regions.push({
+    indices: box.indices,
+    x,
+    y,
+    width: right - x,
+    height: bottom - y,
+  });
 }

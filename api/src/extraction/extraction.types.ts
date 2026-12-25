@@ -1,9 +1,8 @@
-import type { Rect, VectorGraphics } from '@llamaindex/liteparse';
-
-export interface TableCell {
-  text: string;
-  rowspan?: number;
-  colspan?: number;
+export interface Rect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
 export type TableRow = (string | null)[];
@@ -12,14 +11,12 @@ export interface ExtractedTable {
   headingPath?: string[];
   context?: string[];
   columns: string[];
-  /** Data only. Missing cells and positions covered by a merge are null. */
+  /** Data only. Missing cells are null. */
   rows: TableRow[];
   /** Number of source rows used to build the column names. */
   headerRows: number;
   /** Positions still using generated names rather than document labels. */
   missingColumns: number[];
-  /** Zero-based positions in the source grid, including its headers. */
-  merges: { row: number; column: number; rowspan: number; colspan: number }[];
   /** Data row ranges in a multi-page table, excluding repeated headers. */
   sources?: {
     pageNumber: number;
@@ -63,7 +60,7 @@ export interface ParsedContent {
   blocks: ExtractedBlock[];
   tables: ExtractedTable[];
   images: ExtractedImage[];
-  vectorGraphics?: VectorGraphics;
+  vectorGraphics?: { shapes: Rect[]; lines: Rect[] };
 }
 
 export interface TextChunk {

@@ -1,48 +1,40 @@
-﻿import type { LiteParse, ParsedPage } from '@llamaindex/liteparse';
-import { loadImage } from '@napi-rs/canvas';
+﻿import * as canvas from '@napi-rs/canvas';
+import type { PDFPageProxy } from 'unpdf/pdfjs';
 import type { ParsedContent } from '../extraction.types.js';
 import { drawingRegions } from '../utils/drawing-regions.js';
-import { cropDrawing } from '../utils/crop-drawing.js';
-import { placeImage } from '../utils/place-image.js';
+import { renderDrawing } from '../utils/render-drawing.js';
+
+// Direct page rendering bypasses unpdf's canvas setup. Pattern fills need a
+// complete DOMMatrix even when PDF.js has installed a minimal placeholder.
+Reflect.set(globalThis, Symbol.for('unpdf.canvasModule'), canvas);
+
+for (const name of ['Path2D', 'DOMMatrix', 'ImageData'] as const) {
+  if (name === 'DOMMatrix' || !(name in globalThis)) {
+    Object.defineProperty(globalThis, name, {
+      value: canvas[name],
+      configurable: true,
+      writable: true,
+    });
+  }
+}
 
 /**
- * Renders only pages with likely drawings, one at a time to bound memory.
- * @param parser Local PDF renderer sharing the parser's page coordinates.
- * @param bytes Original PDF, needed to render paths rather than their boxes.
- * @param page Layout and drawing primitives for this page.
- * @param content Destination for the ordered image blocks.
- * @throws If the PDF renderer cannot produce the requested page.
+ * Renders drawings sequentially so only one full canvas is active per page.
+ * @param page Original PDF page.
+ * @param content Receives vector images after the original embedded images.
  */
 export async function renderDrawings(
-  parser: LiteParse,
-  bytes: Buffer,
-  page: ParsedPage,
+  page: PDFPageProxy,
   content: ParsedContent,
 ) {
-  const regions = drawingRegions(page);
+  const { drawings, shapes, lines } = await drawingRegions(page);
+  content.vectorGraphics = { shapes, lines };
 
-  if (!regions.length) {
-    return;
-  }
+  for (const drawing of drawings) {
+    const image = await renderDrawing(page, drawing);
 
-  const [shot] = await parser.screenshot(bytes, [page.pageNum]);
-
-  if (!shot || shot.pageNum !== page.pageNum) {
-    throw new Error('Missing PDF drawing page');
-  }
-
-  if (shot.isSolidFill) {
-    return;
-  }
-
-  const raster = await loadImage(shot.imageBuffer);
-
-  for (const region of regions) {
-    const crop = cropDrawing(raster, page, region);
-
-    if (crop) {
-      content.images.push({ ...crop, mimeType: 'image/png', source: 'vector' });
-      placeImage(content, content.images.length - 1);
+    if (image) {
+      content.images.push(image);
     }
   }
 }
