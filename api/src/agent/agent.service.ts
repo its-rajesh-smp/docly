@@ -5,8 +5,7 @@ import {
 } from '@nestjs/common';
 import { ToolLoopAgent, stepCountIs, type ModelMessage } from 'ai';
 import { LlmService } from '../llm/llm.service.js';
-import type { FolderScope } from '../rag/rag.types.js';
-import { AgentToolService } from './agent-tool.service.js';
+import { AgentToolService, type FolderScope } from './agent-tool.service.js';
 import { SYSTEM_PROMPT } from './agent.prompts.js';
 import { forwardAgentEvents } from './utils/agent.util.js';
 

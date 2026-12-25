@@ -291,20 +291,18 @@ export class FileRepository {
    * @param userId ID of the signed-in user.
    * @param id ID of the version to update.
    * @param isActive Whether the completed version becomes active.
-   * @param summary Document summary generated for this version.
    * @param tx Optional transaction shared with the caller.
    */
   completeVersion(
     userId: string,
     id: string,
     isActive: boolean,
-    summary: string,
     tx: Prisma.TransactionClient = this.db,
   ) {
     return tx.fileVersion.update({
       where: { id, userId },
       select: versionFields,
-      data: { uploadedAt: new Date(), isActive, summary },
+      data: { uploadedAt: new Date(), isActive },
     });
   }
 }

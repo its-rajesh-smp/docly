@@ -7,7 +7,6 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Prisma } from '../generated/prisma/client.js';
 import { FileRepository } from './file.repository.js';
 import { FolderService } from '../folder/folder.service.js';
-import { RagService } from '../rag/rag.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 import { mapFileVersionToResponse } from './utils/file.util.js';
@@ -18,7 +17,6 @@ export class FileService {
     private readonly repository: FileRepository,
     private readonly s3: S3Service,
     private readonly folder: FolderService,
-    private readonly rag: RagService,
   ) {}
 
   /**
@@ -103,8 +101,7 @@ export class FileService {
    * @param versionId ID of the specific file version.
    * @throws NotFoundException if the version does not match the user, folder and file.
    * @throws ConflictException if the object is missing or its metadata differs.
-   * @throws UnprocessableEntityException if the file cannot be indexed.
-   * @throws ServiceUnavailableException if storage, embedding or summarization fails.
+   * @throws ServiceUnavailableException if storage verification fails.
    */
   async complete(
     userId: string,
@@ -125,18 +122,8 @@ export class FileService {
     }
 
     await this.s3.confirm(s3Key, version);
-    const bytes = await this.s3.read(s3Key, version.size);
-
-    // Generating embaddings and file summary
-    const { chunks, summary } = await this.rag.prepare(
-      bytes,
-      version.contentType,
-    );
 
     return this.repository.transaction(async (tx) => {
-      // Store the extracted chunks in the RAG repository, associating them with the specific file version and user context.
-      await this.rag.store({ userId, folderId, versionId }, chunks, tx);
-
       const previous = await this.repository.findActiveVersion(
         userId,
         version.fileId,
@@ -153,9 +140,9 @@ export class FileService {
         userId,
         versionId,
         isActive,
-        summary,
         tx,
       );
+
       return mapFileVersionToResponse(completed);
     });
   }
