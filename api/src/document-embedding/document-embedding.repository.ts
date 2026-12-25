@@ -13,21 +13,24 @@ export class DocumentEmbeddingRepository {
    */
   async insertBatch(
     version: Pick<FileVersion, 'id' | 'userId' | 'folderId'>,
-    embeddings: EmbeddedPart[],
+    embeddings: (EmbeddedPart & { id: string })[],
     tx: Prisma.TransactionClient,
   ) {
-    const batch = JSON.stringify(embeddings);
+    // Keep full table data out of the vector insert, especially for large spreadsheets.
+    const batch = JSON.stringify(
+      embeddings.map(({ table: _table, ...part }) => part),
+    );
 
     await tx.$executeRaw`
       INSERT INTO document_embeddings (
         id, file_version_id, user_id, folder_id, chunk_index,
         chunk_type, content, metadata, embedding
       )
-      SELECT gen_random_uuid(), ${version.id}::uuid, ${version.userId}::uuid,
+      SELECT id, ${version.id}::uuid, ${version.userId}::uuid,
         ${version.folderId}::uuid, "chunkIndex", "chunkType"::"ChunkType",
         content, metadata, embedding::vector
       FROM jsonb_to_recordset(${batch}::jsonb) AS part(
-        "chunkIndex" integer, "chunkType" text, content text,
+        id uuid, "chunkIndex" integer, "chunkType" text, content text,
         metadata jsonb, embedding text
       )
     `;

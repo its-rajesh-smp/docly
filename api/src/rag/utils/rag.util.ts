@@ -10,7 +10,7 @@ const MAX_EXCERPT_LENGTH = 4000;
  * Keeps each searchable text paired with its source. The model gets only the
  * content, while the database keeps page references, table labels and image keys.
  * @param records Enriched pages or worksheets in document order.
- * @returns All nonempty text chunks, table summaries and image descriptions.
+ * @returns Text chunks, logical tables with their original rows, and image descriptions.
  */
 export function documentParts(records: EnrichedContent[]): DocumentPart[] {
   const parts: DocumentPart[] = [];
@@ -29,19 +29,27 @@ export function documentParts(records: EnrichedContent[]): DocumentPart[] {
     for (const [tableIndex, table] of tables.entries()) {
       const { summary, columns, rows, sources } = table;
 
-      if (summary?.trim()) {
-        parts.push({
-          chunkType: 'TABLE',
-          content: summary,
-          metadata: {
-            ...metadata,
-            tableIndex,
-            columns,
-            rowCount: rows.length,
-            sources,
-          },
-        });
+      if (!columns.length) {
+        continue;
       }
+
+      // Every table needs a parent embedding, even when Gemini could not summarize it.
+      const content =
+        summary?.trim() ||
+        `Table with ${rows.length} rows. Columns: ${columns.join(', ').slice(0, 3000)}`;
+
+      parts.push({
+        chunkType: 'TABLE',
+        content,
+        table: { columns, rows },
+        metadata: {
+          ...metadata,
+          tableIndex,
+          columns,
+          rowCount: rows.length,
+          sources,
+        },
+      });
     }
 
     for (const { description, s3Key, mimeType, source, bounds } of images) {

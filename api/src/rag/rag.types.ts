@@ -17,6 +17,8 @@ export interface DocumentPart {
   chunkType: ChunkType;
   content: string;
   metadata: Record<string, unknown>;
+  /** Full source data for storage only. Gemini receives the content string. */
+  table?: Pick<ExtractedTable, 'columns' | 'rows'>;
 }
 
 export interface EmbeddedPart extends DocumentPart {
