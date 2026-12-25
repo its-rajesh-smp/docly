@@ -52,7 +52,7 @@ export function renderExtraction(
   const definitions = [];
 
   for (const [index, content] of contents.entries()) {
-    const { metadata, blocks, tables, images, vectorGraphics } = content;
+    const { metadata, blocks, tables, images } = content;
     let title = `Content ${index + 1}`;
 
     if (metadata.pageNumber !== undefined) {
@@ -70,53 +70,16 @@ export function renderExtraction(
         const i = block.tableIndex;
 
         const table = tables[i];
-        const pages = table.sources?.map((source) => source.pageNumber);
-        const span = pages ? ` (pages ${pages.join(', ')})` : '';
+        const pages = table.sourcePages;
+        const span = pages.length ? ` (pages ${pages.join(', ')})` : '';
 
         sections.push(`### Table ${i + 1}${span}`, renderTable(table));
 
-        if (table.recoveredColumns?.length) {
-          const names = table.recoveredColumns.map((column) =>
-            escapeMarkdown(table.columns[column]),
-          );
-
-          sections.push(`_Labels from context: ${names.join(', ')}_`);
-        }
-
         continue;
       }
 
-      if (block.type === 'table_continuation') {
-        sections.push(
-          `_Continues Table ${block.sourceTableIndex + 1} on page ${block.sourcePage}._`,
-        );
-        continue;
-      }
-
-      if (block.type === 'rule') {
-        sections.push('---');
-        continue;
-      }
-
-      if (block.type === 'heading') {
-        const depth = Math.min(6, 2 + Math.max(1, block.level ?? 1));
-
-        sections.push(`${'#'.repeat(depth)} ${escapeMarkdown(block.text)}`);
-        continue;
-      }
-
-      if (block.type === 'list_item') {
-        const indent = '  '.repeat(Math.max(0, (block.level ?? 1) - 1));
-
-        sections.push(
-          `${indent}${block.marker ?? '-'} ${escapeMarkdown(block.text)}`,
-        );
-        continue;
-      }
-
-      if ('text' in block) {
-        // Keep code, fallback grids and literal document text intact.
-        sections.push(block.text.replace(/^/gm, '    '));
+      if (block.type === 'markdown') {
+        sections.push(block.text);
         continue;
       }
 
@@ -138,14 +101,6 @@ export function renderExtraction(
           `[${id}]: data:${image.mimeType};base64,${image.bytes.toString('base64')}`,
         );
       }
-    }
-
-    if (vectorGraphics) {
-      const { shapes, lines } = vectorGraphics;
-
-      sections.push(
-        `Vector graphics: ${shapes.length} shapes, ${lines.length} lines`,
-      );
     }
   }
 

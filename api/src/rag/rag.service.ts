@@ -44,7 +44,7 @@ export class RagService {
    * @param versionKey S3 key of the original upload.
    * @param contentIndex Position of the extracted content in the source.
    * @param images Images in extraction order.
-   * @returns Ordered image references with their MIME types and bounds.
+   * @returns Ordered image references with their MIME types.
    * @throws If an S3 write fails.
    */
   private async uploadImages(
@@ -63,7 +63,6 @@ export class RagService {
       references.push({
         s3Key,
         mimeType: image.mimeType,
-        bounds: image.bounds,
       });
     }
 
