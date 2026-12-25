@@ -3,9 +3,9 @@ import type {
   ExtractedTable,
 } from '../../extraction/extraction.types.js';
 
-export interface DebugImage {
-  s3Key: string;
-  description: string | null;
+export interface DebugRecord {
+  images: { s3Key: string; description: string | null }[];
+  tables: { summary: string | null }[];
 }
 
 /**
@@ -47,11 +47,11 @@ function renderTable({ columns, rows }: ExtractedTable) {
 /**
  * Builds the S3 extraction report with embedded image previews.
  * @param contents Original extraction in source order.
- * @param references Uploaded image keys and descriptions in extraction order.
+ * @param records Table summaries and uploaded image references in extraction order.
  */
 export function renderExtraction(
   contents: ExtractedContent[],
-  references: DebugImage[][],
+  records: DebugRecord[],
 ) {
   const sections = ['# Document extraction'];
   const definitions = [];
@@ -87,6 +87,17 @@ export function renderExtraction(
         }
 
         sections.push(`### Table ${i + 1}${span}`, renderTable(table));
+
+        const { summary } = records[index].tables[i];
+
+        if (summary) {
+          sections.push(
+            '**Gemini table summary**',
+            summary.replace(/^/gm, '    '),
+          );
+        } else {
+          sections.push('_Table summary unavailable._');
+        }
 
         if (table.recoveredColumns?.length) {
           const names = table.recoveredColumns.map((column) =>
@@ -136,7 +147,7 @@ export function renderExtraction(
       const i = block.imageIndex;
       const image = images[i];
       const id = `image-${index + 1}-${i + 1}`;
-      const { s3Key, description } = references[index][i];
+      const { s3Key, description } = records[index].images[i];
 
       sections.push(
         `### Image ${i + 1} (${image.source})`,

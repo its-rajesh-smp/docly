@@ -9,7 +9,10 @@ import {
   type UserContent,
 } from 'ai';
 import type { Env } from '../config/env.js';
-import { IMAGE_DESCRIPTION_PROMPT } from './llm.prompts.js';
+import {
+  IMAGE_DESCRIPTION_PROMPT,
+  TABLE_SUMMARY_PROMPT,
+} from './llm.prompts.js';
 import { documentBatches, type DocumentInput } from './utils/llm.util.js';
 
 const CHAT_MODEL = 'gemini-3.5-flash-lite';
@@ -47,23 +50,38 @@ export class LlmService {
    * @returns A transcription or visual description suitable for text search.
    * @throws ServiceUnavailableException if Gemini cannot describe the image.
    */
-  async describeImage(bytes: Buffer, mimeType: string): Promise<string> {
+  describeImage(bytes: Buffer, mimeType: string): Promise<string> {
+    return this.describeContent(IMAGE_DESCRIPTION_PROMPT, [
+      { type: 'text', text: 'Describe the attached image.' },
+      { type: 'file', data: bytes, mediaType: mimeType },
+    ]);
+  }
+
+  /**
+   * Summarizes one logical table after continued pages have been joined.
+   * @param sample Bounded JSON with column names, context, row count and sample rows.
+   * @returns Plain text for search, separate from the authoritative rows.
+   * @throws ServiceUnavailableException if Gemini cannot summarize the table.
+   */
+  summarizeTable(sample: string): Promise<string> {
+    return this.describeContent(TABLE_SUMMARY_PROMPT, sample);
+  }
+
+  /**
+   * Applies the same timeout and completeness checks to each upload-time request.
+   * @param instructions Trusted prompt for the specific content type.
+   * @param content Untrusted document content kept in the user message.
+   * @throws ServiceUnavailableException on provider failure or a partial response.
+   */
+  private async describeContent(instructions: string, content: UserContent) {
     const model = this.chatModel();
 
     try {
       const { text, finishReason } = await generateText({
         model,
-        system: IMAGE_DESCRIPTION_PROMPT,
-        messages: [
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: 'Describe the attached image.' },
-              { type: 'file', data: bytes, mediaType: mimeType },
-            ],
-          },
-        ],
-        // Upload confirmation waits for this call. Do not retry each figure on outages.
+        system: instructions,
+        messages: [{ role: 'user', content }],
+        // Upload confirmation waits for this call. Avoid repeated delays during outages.
         maxRetries: 0,
         abortSignal: AbortSignal.timeout(45000),
       });
@@ -71,12 +89,12 @@ export class LlmService {
       const description = text.trim();
 
       if (finishReason !== 'stop' || !description) {
-        throw new Error('Incomplete image description');
+        throw new Error('Incomplete description');
       }
 
       return description;
     } catch {
-      throw new ServiceUnavailableException('Image description failed');
+      throw new ServiceUnavailableException('Content description failed');
     }
   }
 

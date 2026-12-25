@@ -2,11 +2,13 @@ import { Injectable, Logger } from '@nestjs/common';
 import { DebugService } from '../debug/debug.service.js';
 import {
   type ExtractedImage,
+  type ExtractedTable,
   ExtractionService,
 } from '../extraction/extraction.service.js';
 import type { FileVersion } from '../generated/prisma/client.js';
 import { LlmService } from '../llm/llm.service.js';
 import { S3Service } from '../storage/s3.service.js';
+import { tableSample } from './utils/rag.util.js';
 
 type SourceVersion = Pick<FileVersion, 's3Key' | 'size' | 'contentType'>;
 
@@ -22,9 +24,9 @@ export class RagService {
   ) {}
 
   /**
-   * Extracts a verified upload, describes its images and saves the originals and report in S3.
+   * Enriches extracted tables and images, then saves the debug report in S3.
    * @param version Source version whose S3 metadata has been confirmed.
-   * @returns In-memory content with S3 keys in place of image bytes.
+   * @returns Full table rows with summaries and image references with descriptions.
    * @throws If extraction or an S3 operation fails.
    */
   async process(version: SourceVersion) {
@@ -33,14 +35,48 @@ export class RagService {
 
     const records = [];
 
-    for (const [index, { images, ...content }] of contents.entries()) {
+    for (const [index, { images, tables, ...content }] of contents.entries()) {
+      const summarized = await this.summarizeTables(tables, index);
       const references = await this.uploadImages(version.s3Key, index, images);
-      records.push({ ...content, images: references });
+
+      records.push({ ...content, tables: summarized, images: references });
     }
 
     await this.debug.saveExtraction(version.s3Key, contents, records);
 
     return records;
+  }
+
+  /**
+   * Summarizes each merged table once. Continuation blocks refer to the original.
+   * @param tables Normalized tables starting on this page or sheet.
+   * @param contentIndex Source position for diagnostics without logging cell values.
+   * @returns Tables in source order with a null summary when Gemini is unavailable.
+   */
+  private async summarizeTables(
+    tables: ExtractedTable[],
+    contentIndex: number,
+  ) {
+    const results = [];
+
+    for (const [index, table] of tables.entries()) {
+      let summary: string | null = null;
+
+      if (table.columns.length) {
+        try {
+          summary = await this.llm.summarizeTable(tableSample(table));
+        } catch {
+          // A failed summary must not discard the extracted rows or block the upload.
+          this.logger.warn(
+            `Summary unavailable for content ${contentIndex}, table ${index}`,
+          );
+        }
+      }
+
+      results.push({ ...table, summary });
+    }
+
+    return results;
   }
 
   /**
