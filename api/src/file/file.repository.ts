@@ -287,22 +287,24 @@ export class FileRepository {
   }
 
   /**
-   * Records the upload time and applies the caller's decision about activation.
+   * Saves the version's overview and completion state in the same write.
    * @param userId ID of the signed-in user.
    * @param id ID of the version to update.
    * @param isActive Whether the completed version becomes active.
+   * @param summary Generated document overview, or null when unavailable.
    * @param tx Optional transaction shared with the caller.
    */
   completeVersion(
     userId: string,
     id: string,
     isActive: boolean,
+    summary: string | null,
     tx: Prisma.TransactionClient = this.db,
   ) {
     return tx.fileVersion.update({
       where: { id, userId },
       select: versionFields,
-      data: { uploadedAt: new Date(), isActive },
+      data: { uploadedAt: new Date(), isActive, summary },
     });
   }
 }

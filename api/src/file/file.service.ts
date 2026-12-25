@@ -97,7 +97,7 @@ export class FileService {
   }
 
   /**
-   * Verifies and extracts the upload before activating the newest completed version.
+   * Verifies and summarizes the upload before atomically saving the overview and activation state.
    * Repeated calls return the recorded result.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
@@ -128,8 +128,8 @@ export class FileService {
 
     await this.s3.confirm(s3Key, version);
 
-    // Keep parsing and S3 writes outside the activation transaction.
-    await this.rag.process({ ...version, s3Key });
+    // Do not hold a database transaction open during S3 and Gemini requests.
+    const { summary } = await this.rag.process({ ...version, s3Key });
 
     return this.repository.transaction(async (tx) => {
       const previous = await this.repository.findActiveVersion(
@@ -148,6 +148,7 @@ export class FileService {
         userId,
         versionId,
         isActive,
+        summary,
         tx,
       );
 

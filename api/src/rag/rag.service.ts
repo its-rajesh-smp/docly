@@ -8,7 +8,11 @@ import {
 import type { FileVersion } from '../generated/prisma/client.js';
 import { LlmService } from '../llm/llm.service.js';
 import { S3Service } from '../storage/s3.service.js';
-import { tableSample } from './utils/rag.util.js';
+import {
+  documentSample,
+  type SummarySource,
+  tableSample,
+} from './utils/rag.util.js';
 
 type SourceVersion = Pick<FileVersion, 's3Key' | 'size' | 'contentType'>;
 
@@ -24,9 +28,9 @@ export class RagService {
   ) {}
 
   /**
-   * Enriches extracted tables and images, then saves the debug report in S3.
+   * Builds the overview from enriched content before saving the debug report in S3.
    * @param version Source version whose S3 metadata has been confirmed.
-   * @returns Full table rows with summaries and image references with descriptions.
+   * @returns Enriched records and the overview to store with this file version.
    * @throws If extraction or an S3 operation fails.
    */
   async process(version: SourceVersion) {
@@ -42,9 +46,34 @@ export class RagService {
       records.push({ ...content, tables: summarized, images: references });
     }
 
-    await this.debug.saveExtraction(version.s3Key, contents, records);
+    const summary = await this.summarizeDocument(records);
 
-    return records;
+    await this.debug.saveExtraction(version.s3Key, contents, records, summary);
+
+    return { records, summary };
+  }
+
+  /**
+   * Generates an overview without blocking upload completion if Gemini fails.
+   * @param records Enriched pages or worksheets in document order.
+   * @returns The overview, or null if there is no usable content or generation fails.
+   */
+  private async summarizeDocument(
+    records: SummarySource[],
+  ): Promise<string | null> {
+    const sample = documentSample(records);
+
+    if (!sample) {
+      return null;
+    }
+
+    try {
+      return await this.llm.summarizeDocument(sample);
+    } catch {
+      this.logger.warn('Document summary unavailable');
+
+      return null;
+    }
   }
 
   /**

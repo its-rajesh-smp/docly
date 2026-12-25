@@ -14,14 +14,16 @@ export class DebugService {
    * @param versionKey S3 key of the original upload.
    * @param contents Original extraction with embedded image bytes.
    * @param records Table summaries and image references in extraction order.
+   * @param summary Document overview generated from the enriched content, if available.
    */
   async saveExtraction(
     versionKey: string,
     contents: ExtractedContent[],
     records: DebugRecord[],
+    summary: string | null,
   ) {
     try {
-      const markdown = renderExtraction(contents, records);
+      const markdown = renderExtraction(contents, records, summary);
 
       await this.s3.write(
         `${versionKey}/extraction.md`,

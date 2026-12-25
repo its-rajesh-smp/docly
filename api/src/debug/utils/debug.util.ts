@@ -48,13 +48,22 @@ function renderTable({ columns, rows }: ExtractedTable) {
  * Builds the S3 extraction report with embedded image previews.
  * @param contents Original extraction in source order.
  * @param records Table summaries and uploaded image references in extraction order.
+ * @param summary Document overview shown above the source pages.
  */
 export function renderExtraction(
   contents: ExtractedContent[],
   records: DebugRecord[],
+  summary: string | null,
 ) {
-  const sections = ['# Document extraction'];
+  const sections = ['# Document extraction', '## Document summary'];
   const definitions = [];
+
+  // Keep model output literal, including any Markdown copied from the document.
+  sections.push(
+    summary
+      ? summary.replace(/^/gm, '    ')
+      : '_Document summary unavailable._',
+  );
 
   for (const [index, content] of contents.entries()) {
     const { metadata, blocks, tables, images, vectorGraphics } = content;

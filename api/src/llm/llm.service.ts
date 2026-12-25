@@ -10,6 +10,7 @@ import {
 } from 'ai';
 import type { Env } from '../config/env.js';
 import {
+  DOCUMENT_SUMMARY_PROMPT,
   IMAGE_DESCRIPTION_PROMPT,
   TABLE_SUMMARY_PROMPT,
 } from './llm.prompts.js';
@@ -99,26 +100,12 @@ export class LlmService {
   }
 
   /**
-   * Generates a document summary without chat history or tools.
-   * @param instructions System prompt defining what the summary should cover.
-   * @param content Selected text, tables and images from the document.
-   * @throws ServiceUnavailableException if the model fails or returns an empty summary.
+   * Generates one overview without resending image bytes or complete tables.
+   * @param sample Selected text chunks, table summaries and image descriptions.
+   * @throws ServiceUnavailableException if Gemini cannot return a complete summary.
    */
-  async summarizeDocument(instructions: string, content: UserContent) {
-    const model = this.chatModel();
-    try {
-      const { text } = await generateText({
-        model,
-        system: instructions,
-        messages: [{ role: 'user', content }],
-        abortSignal: AbortSignal.timeout(45000),
-      });
-      const summary = text.trim();
-      if (!summary) throw new Error('Empty summary');
-      return summary;
-    } catch {
-      throw new ServiceUnavailableException('Document summarization failed');
-    }
+  summarizeDocument(sample: string): Promise<string> {
+    return this.describeContent(DOCUMENT_SUMMARY_PROMPT, sample);
   }
 
   /**
