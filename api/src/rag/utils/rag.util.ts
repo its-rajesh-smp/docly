@@ -1,48 +1,69 @@
 import type { ExtractedTable } from '../../extraction/extraction.types.js';
+import type { DocumentPart, EnrichedContent } from '../rag.types.js';
 
 const MAX_ROWS = 30;
 const MAX_CHARACTERS = 12_000;
 const MAX_EXCERPTS = 64;
 const MAX_EXCERPT_LENGTH = 4000;
 
-export interface SummarySource {
-  metadata: { pageNumber?: number; sheetName?: string };
-  chunks: { text: string }[];
-  tables: { summary: string | null }[];
-  images: { description: string | null }[];
-}
-
 /**
- * Samples evenly across the document so the final sections have the same
- * chance of inclusion as the opening ones. No S3 keys or binary data leave here.
+ * Keeps each searchable text paired with its source. The model gets only the
+ * content, while the database keeps page references, table labels and image keys.
  * @param records Enriched pages or worksheets in document order.
- * @returns Bounded JSON, or null when no usable evidence was extracted.
+ * @returns All nonempty text chunks, table summaries and image descriptions.
  */
-export function documentSample(records: SummarySource[]): string | null {
-  const parts = [];
+export function documentParts(records: EnrichedContent[]): DocumentPart[] {
+  const parts: DocumentPart[] = [];
 
   for (const { metadata, chunks, tables, images } of records) {
-    const source = { page: metadata.pageNumber, sheet: metadata.sheetName };
-
-    for (const { text } of chunks) {
+    for (const { text, blockIndex, headingPath } of chunks) {
       if (text.trim()) {
-        parts.push({ ...source, kind: 'text', text });
+        parts.push({
+          chunkType: 'TEXT',
+          content: text,
+          metadata: { ...metadata, blockIndex, headingPath },
+        });
       }
     }
 
-    for (const { summary } of tables) {
+    for (const [tableIndex, table] of tables.entries()) {
+      const { summary, columns, rows, sources } = table;
+
       if (summary?.trim()) {
-        parts.push({ ...source, kind: 'table', text: summary });
+        parts.push({
+          chunkType: 'TABLE',
+          content: summary,
+          metadata: {
+            ...metadata,
+            tableIndex,
+            columns,
+            rowCount: rows.length,
+            sources,
+          },
+        });
       }
     }
 
-    for (const { description } of images) {
+    for (const { description, s3Key, mimeType, source, bounds } of images) {
       if (description?.trim()) {
-        parts.push({ ...source, kind: 'image', text: description });
+        parts.push({
+          chunkType: 'IMAGE',
+          content: description,
+          metadata: { ...metadata, imageKey: s3Key, mimeType, source, bounds },
+        });
       }
     }
   }
 
+  return parts;
+}
+
+/**
+ * Samples only the overview input. Embeddings always use every available part.
+ * @param parts Searchable content in document order.
+ * @returns Bounded JSON without storage keys, or null for an empty document.
+ */
+export function documentSample(parts: DocumentPart[]): string | null {
   if (!parts.length) {
     return null;
   }
@@ -54,9 +75,14 @@ export function documentSample(records: SummarySource[]): string | null {
     // Include both endpoints, even when the last page contains only a conclusion.
     const index =
       count === 1 ? 0 : Math.round((i * (parts.length - 1)) / (count - 1));
-    const part = parts[index];
+    const { metadata, chunkType, content } = parts[index];
 
-    excerpts.push({ ...part, text: part.text.slice(0, MAX_EXCERPT_LENGTH) });
+    excerpts.push({
+      page: metadata.pageNumber,
+      sheet: metadata.sheetName,
+      kind: chunkType.toLowerCase(),
+      text: content.slice(0, MAX_EXCERPT_LENGTH),
+    });
   }
 
   return JSON.stringify({ totalParts: parts.length, excerpts });

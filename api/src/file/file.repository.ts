@@ -73,6 +73,26 @@ export class FileRepository {
   }
 
   /**
+   * Checks whether another request completed the upload during processing.
+   * @param userId Owner of the upload.
+   * @param fileId Parent shared by all versions.
+   * @param versionId Pending version being verified.
+   * @param tx Transaction used to read the version before activation.
+   * @returns The completed version on retry, otherwise null.
+   */
+  findCompletedVersion(
+    userId: string,
+    fileId: string,
+    versionId: string,
+    tx: Prisma.TransactionClient,
+  ) {
+    return tx.fileVersion.findFirst({
+      where: { id: versionId, fileId, userId, uploadedAt: { not: null } },
+      select: versionFields,
+    });
+  }
+
+  /**
    * Lists active versions in the user's folder, newest first.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.

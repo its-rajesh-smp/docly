@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import { DebugService } from '../debug/debug.service.js';
+import { DocumentEmbeddingService } from '../document-embedding/document-embedding.service.js';
 import { FolderService } from '../folder/folder.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { RagService } from '../rag/rag.service.js';
@@ -21,6 +22,7 @@ export class FileService {
     private readonly folder: FolderService,
     private readonly rag: RagService,
     private readonly debug: DebugService,
+    private readonly documentEmbedding: DocumentEmbeddingService,
   ) {}
 
   /**
@@ -97,7 +99,7 @@ export class FileService {
   }
 
   /**
-   * Verifies and summarizes the upload before atomically saving the overview and activation state.
+   * Generates embeddings before atomically saving vectors, summary and activation state.
    * Repeated calls return the recorded result.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
@@ -106,7 +108,7 @@ export class FileService {
    * @throws NotFoundException if the version does not match the user, folder and file.
    * @throws ConflictException if the object is missing or its metadata differs.
    * @throws UnprocessableEntityException if extraction fails.
-   * @throws ServiceUnavailableException if storage fails.
+   * @throws ServiceUnavailableException if storage or embedding generation fails.
    */
   async complete(
     userId: string,
@@ -129,9 +131,23 @@ export class FileService {
     await this.s3.confirm(s3Key, version);
 
     // Do not hold a database transaction open during S3 and Gemini requests.
-    const { summary } = await this.rag.process({ ...version, s3Key });
+    const { summary, embeddings } = await this.rag.process({
+      ...version,
+      s3Key,
+    });
 
     return this.repository.transaction(async (tx) => {
+      const existing = await this.repository.findCompletedVersion(
+        userId,
+        fileId,
+        versionId,
+        tx,
+      );
+
+      if (existing) {
+        return mapFileVersionToResponse(existing);
+      }
+
       const previous = await this.repository.findActiveVersion(
         userId,
         version.fileId,
@@ -149,6 +165,12 @@ export class FileService {
         versionId,
         isActive,
         summary,
+        tx,
+      );
+
+      await this.documentEmbedding.storeEmbeddings(
+        { id: completed.id, userId, folderId: completed.folderId },
+        embeddings,
         tx,
       );
 

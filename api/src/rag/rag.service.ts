@@ -8,9 +8,14 @@ import {
 import type { FileVersion } from '../generated/prisma/client.js';
 import { LlmService } from '../llm/llm.service.js';
 import { S3Service } from '../storage/s3.service.js';
+import type {
+  DocumentPart,
+  EmbeddedPart,
+  EnrichedContent,
+} from './rag.types.js';
 import {
+  documentParts,
   documentSample,
-  type SummarySource,
   tableSample,
 } from './utils/rag.util.js';
 
@@ -28,16 +33,16 @@ export class RagService {
   ) {}
 
   /**
-   * Builds the overview from enriched content before saving the debug report in S3.
+   * Prepares the overview and all vectors before the file activation transaction.
    * @param version Source version whose S3 metadata has been confirmed.
-   * @returns Enriched records and the overview to store with this file version.
-   * @throws If extraction or an S3 operation fails.
+   * @returns Enriched records, the overview and vectors for this file version.
+   * @throws If extraction, image storage or embedding generation fails.
    */
   async process(version: SourceVersion) {
     const bytes = await this.s3.read(version.s3Key, version.size);
     const contents = await this.extraction.extract(bytes, version.contentType);
 
-    const records = [];
+    const records: EnrichedContent[] = [];
 
     for (const [index, { images, tables, ...content }] of contents.entries()) {
       const summarized = await this.summarizeTables(tables, index);
@@ -46,22 +51,51 @@ export class RagService {
       records.push({ ...content, tables: summarized, images: references });
     }
 
-    const summary = await this.summarizeDocument(records);
+    const parts = documentParts(records);
+    const [summary, embeddings] = await Promise.all([
+      this.summarizeDocument(parts),
+      this.generateEmbeddings(parts),
+    ]);
 
     await this.debug.saveExtraction(version.s3Key, contents, records, summary);
 
-    return { records, summary };
+    return { records, summary, embeddings };
+  }
+
+  /**
+   * Assigns one index across all chunk types so each vector has a unique
+   * position within its file version, even when several pages have tables.
+   * @param parts Full document content in the order sent to Gemini.
+   * @returns Validated vectors with their source content and model identifier.
+   * @throws If Gemini fails or returns an invalid batch.
+   */
+  private async generateEmbeddings(
+    parts: DocumentPart[],
+  ): Promise<EmbeddedPart[]> {
+    if (!parts.length) {
+      return [];
+    }
+
+    const inputs = parts.map((part) => part.content);
+    const { model, vectors } = await this.llm.embedDocuments(inputs);
+
+    return parts.map((part, chunkIndex) => ({
+      ...part,
+      chunkIndex,
+      metadata: { ...part.metadata, model },
+      embedding: vectors[chunkIndex],
+    }));
   }
 
   /**
    * Generates an overview without blocking upload completion if Gemini fails.
-   * @param records Enriched pages or worksheets in document order.
+   * @param parts Searchable content before sampling.
    * @returns The overview, or null if there is no usable content or generation fails.
    */
   private async summarizeDocument(
-    records: SummarySource[],
+    parts: DocumentPart[],
   ): Promise<string | null> {
-    const sample = documentSample(records);
+    const sample = documentSample(parts);
 
     if (!sample) {
       return null;
