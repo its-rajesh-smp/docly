@@ -1,3 +1,4 @@
+import { GroundedAnswerService } from './grounded-answer.service.js';
 import {
   BadRequestException,
   Injectable,
@@ -5,11 +6,12 @@ import {
 } from '@nestjs/common';
 import { ToolLoopAgent, stepCountIs, type ModelMessage } from 'ai';
 import { LlmService } from '../llm/llm.service.js';
-import { AgentToolService, type FolderScope } from './agent-tool.service.js';
+import { AgentToolService } from './agent-tool.service.js';
+import type { FolderScope } from '../retrieval/retrieval.types.js';
 import { SYSTEM_PROMPT } from './agent.prompts.js';
 import { forwardAgentEvents } from './utils/agent.util.js';
 
-const MAX_AGENT_STEPS = 5;
+const MAX_AGENT_STEPS = 8;
 
 export interface AgentStream {
   signal: AbortSignal;
@@ -21,6 +23,7 @@ export class AgentService {
   constructor(
     private readonly llm: LlmService,
     private readonly agentTools: AgentToolService,
+    private readonly grounded: GroundedAnswerService,
   ) {}
 
   /**
@@ -43,13 +46,39 @@ export class AgentService {
 
     if (!prompt) throw new BadRequestException('Question is required');
 
-    const { tools, sourceFileIds } = this.agentTools.create(scope);
+    const fileIds = await this.agentTools.namedFiles(scope, prompt);
+
+    if (!fileIds) {
+      const answer =
+        'I could not identify the requested file in this folder. Please check its name.';
+
+      stream.emit('delta', answer);
+
+      return { answer, sourceFileIds: [] as string[] };
+    }
+
+    const { tools, evidence } = this.agentTools.create(scope);
+
+    evidence.fileIds = fileIds;
+
+    // A preview cannot answer an aggregate. Keep discovery available while
+    // reserving the actual computation for a full-table query.
+    const aggregate =
+      /\b(sum|average|avg|maximum|minimum|total|group by)\b/i.test(prompt);
+
+    if (
+      aggregate &&
+      !/\b(?:number of|how many|total) (?:extracted )?tables\b/i.test(prompt)
+    ) {
+      delete tools.list_tables;
+      delete tools.get_tables;
+    }
 
     const agent = new ToolLoopAgent({
       model: this.llm.chatModel(),
       instructions: SYSTEM_PROMPT,
       tools,
-      stopWhen: stepCountIs(MAX_AGENT_STEPS),
+      stopWhen: [stepCountIs(MAX_AGENT_STEPS), () => !!evidence.tableResult],
 
       // Reserve the final step for the answer.
       prepareStep: ({ stepNumber }) =>
@@ -71,6 +100,20 @@ export class AgentService {
 
       await forwardAgentEvents(result.fullStream, stream);
 
+      abortSignal.throwIfAborted();
+
+      const calls = (await result.steps).flatMap((step) => step.toolCalls);
+      const listed = calls.at(-1)?.toolName === 'list_tables';
+      const formatted =
+        evidence.tableResult ?? (listed ? evidence.inventory : null);
+
+      if (formatted) {
+        stream.emit('status', 'Preparing answer');
+        stream.emit('delta', formatted.answer);
+
+        return formatted;
+      }
+
       // The SDK returns only the final step's text, excluding tool preambles.
       const finishReason = await result.finishReason;
       const answer = (await result.text).trim();
@@ -81,7 +124,17 @@ export class AgentService {
         throw new Error('Incomplete model response');
       }
 
-      return { answer, sourceFileIds: [...sourceFileIds] };
+      if (calls.length) {
+        return await this.grounded.verify(
+          prompt,
+          answer,
+          evidence,
+          stream,
+          abortSignal,
+        );
+      }
+
+      return { answer, sourceFileIds: [] as string[] };
     } catch {
       throw new ServiceUnavailableException('Unable to generate an answer');
     }

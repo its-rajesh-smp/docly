@@ -33,6 +33,31 @@ export class S3Service {
   readonly key = buildStorageKey;
 
   /**
+   * Limit visual evidence before downloading because derived objects have
+   * no upload-size record of their own.
+   * @param key Image key checked against the active version by retrieval.
+   * @throws If storage is unavailable or the object changes during the read.
+   */
+  async readImage(key: string) {
+    const { size, contentType } = await this.run(() =>
+      this.repository.metadata(key),
+    );
+
+    if (
+      !size ||
+      size > 5 * 1024 * 1024 ||
+      !contentType ||
+      !['image/png', 'image/jpeg', 'image/webp'].includes(contentType)
+    ) {
+      return null;
+    }
+
+    const bytes = await this.read(key, size);
+
+    return { bytes, contentType };
+  }
+
+  /**
    * Reads a confirmed upload for server-side processing.
    * @param key Storage key of the verified version.
    * @param size Expected number of bytes.
