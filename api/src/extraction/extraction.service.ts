@@ -9,6 +9,7 @@ import { parseDocx } from './parsers/docx.parser.js';
 import { parsePdf } from './parsers/pdf.parser.js';
 import { parseTxt } from './parsers/txt.parser.js';
 import { parseXlsx } from './parsers/xlsx.parser.js';
+import { recoverTableHeaders } from './helpers/recover-table-headers.js';
 
 export type {
   ExtractedBlock,
@@ -56,6 +57,10 @@ export class ExtractionService {
 
     try {
       contents = await parse(bytes);
+
+      for (const content of contents) {
+        recoverTableHeaders(content);
+      }
     } catch (error) {
       throw new UnprocessableEntityException('Unable to parse document', {
         cause: error,
@@ -66,7 +71,7 @@ export class ExtractionService {
       (content) =>
         content.blocks.some((block) => 'text' in block && block.text.trim()) ||
         content.images.length ||
-        content.tables.some((table) => table.rows.length) ||
+        content.tables.some((table) => table.rows.length || table.headerRows) ||
         content.vectorGraphics?.shapes.length ||
         content.vectorGraphics?.lines.length,
     );

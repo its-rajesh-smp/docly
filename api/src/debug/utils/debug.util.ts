@@ -17,25 +17,23 @@ function escapeMarkdown(value: string) {
 }
 
 /**
- * Preserves every data row when the parser did not identify a header.
- * @param table Extracted rows, which may have different widths.
+ * Renders normalized columns and leaves missing values blank.
+ * @param table Header names and aligned data rows.
  */
-function renderTable({ rows, headerRows }: ExtractedTable) {
-  const width = rows.reduce((max, row) => Math.max(max, row.length), 0);
-
-  if (!width) {
+function renderTable({ columns, rows }: ExtractedTable) {
+  if (!columns.length) {
     return '_Empty table_';
   }
 
-  const columns = Array.from({ length: width }, (_, i) => `Column ${i + 1}`);
-  const header = headerRows ? rows[0] : columns;
   const lines = [
-    `| ${columns.map((_, i) => escapeMarkdown(header[i] ?? '')).join(' | ')} |`,
+    `| ${columns.map(escapeMarkdown).join(' | ')} |`,
     `| ${columns.map(() => '---').join(' | ')} |`,
   ];
 
-  for (const row of rows.slice(headerRows ? 1 : 0)) {
-    lines.push(`| ${row.map(escapeMarkdown).join(' | ')} |`);
+  for (const row of rows) {
+    lines.push(
+      `| ${row.map((cell) => escapeMarkdown(cell ?? '')).join(' | ')} |`,
+    );
   }
 
   return lines.join('\n');
@@ -71,7 +69,27 @@ export function renderExtraction(
       if (block.type === 'table') {
         const i = block.tableIndex;
 
-        sections.push(`### Table ${i + 1}`, renderTable(tables[i]));
+        const table = tables[i];
+        const pages = table.sources?.map((source) => source.pageNumber);
+        const span = pages ? ` (pages ${pages.join(', ')})` : '';
+
+        sections.push(`### Table ${i + 1}${span}`, renderTable(table));
+
+        if (table.recoveredColumns?.length) {
+          const names = table.recoveredColumns.map((column) =>
+            escapeMarkdown(table.columns[column]),
+          );
+
+          sections.push(`_Labels from context: ${names.join(', ')}_`);
+        }
+
+        continue;
+      }
+
+      if (block.type === 'table_continuation') {
+        sections.push(
+          `_Continues Table ${block.sourceTableIndex + 1} on page ${block.sourcePage}._`,
+        );
         continue;
       }
 

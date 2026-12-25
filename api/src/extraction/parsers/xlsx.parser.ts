@@ -2,7 +2,9 @@ import type {
   ExtractedBlock,
   ExtractedImage,
   ExtractedContent,
+  TableCell,
 } from '../extraction.types.js';
+import { normalizeTable } from '../utils/normalize-table.js';
 
 /**
  * Preserves worksheet names, blank column positions and embedded images.
@@ -15,13 +17,17 @@ export async function parseXlsx(bytes: Buffer): Promise<ExtractedContent[]> {
   await book.xlsx.load(new Uint8Array(bytes).buffer);
 
   return book.worksheets.map((sheet) => {
-    const rows: string[][] = [];
+    const rows: (string | TableCell)[][] = [];
+    const merged = new Map<string, TableCell>();
+    let firstRow = 0;
     const images: ExtractedImage[] = [];
     const positioned: { row: number; col: number; block: ExtractedBlock }[] =
       [];
 
     sheet.eachRow((row) => {
       if (!rows.length) {
+        firstRow = row.number;
+
         positioned.push({
           row: row.number - 1,
           col: 0,
@@ -29,10 +35,28 @@ export async function parseXlsx(bytes: Buffer): Promise<ExtractedContent[]> {
         });
       }
 
-      const values = Array<string>(row.cellCount).fill('');
+      const values = Array<string | TableCell>(row.cellCount).fill('');
 
       row.eachCell((cell, column) => {
-        values[column - 1] = cell.text;
+        if (!cell.isMerged) {
+          values[column - 1] = cell.text;
+          return;
+        }
+
+        // ExcelJS repeats the master value in every covered position.
+        const master = cell.master;
+        const origin = merged.get(master.address) ?? { text: master.text };
+
+        origin.rowspan = row.number - Number(master.row) + 1;
+        origin.colspan = Math.max(
+          origin.colspan ?? 1,
+          column - Number(master.col) + 1,
+        );
+        merged.set(master.address, origin);
+
+        if (cell === master) {
+          values[column - 1] = origin;
+        }
       });
 
       rows.push(values);
@@ -58,10 +82,20 @@ export async function parseXlsx(bytes: Buffer): Promise<ExtractedContent[]> {
     // Keep the worksheet as one table anchored at its first populated row.
     positioned.sort((a, b) => a.row - b.row || a.col - b.col);
 
+    // Only promote an explicit Excel table header at the start of this sheet's data.
+    const tables = sheet.getTables().flat();
+    const table = tables.length === 1 ? tables[0] : undefined;
+    const model =
+      table && 'model' in table
+        ? (table.model as { tableRef?: string })
+        : undefined;
+    const start = model?.tableRef?.split(':')[0];
+    const headerRows = table?.headerRow && start === `A${firstRow}` ? 1 : 0;
+
     return {
       metadata: { sheetName: sheet.name },
       blocks: positioned.map(({ block }) => block),
-      tables: rows.length ? [{ rows }] : [],
+      tables: rows.length ? [normalizeTable(rows, { headerRows })] : [],
       images,
     };
   });

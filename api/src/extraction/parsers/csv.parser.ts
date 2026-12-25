@@ -1,5 +1,6 @@
 import { parse } from 'csv-parse/sync';
 import type { ExtractedContent } from '../extraction.types.js';
+import { normalizeTable } from '../utils/normalize-table.js';
 
 /**
  * Reads CSV cells as strings to preserve identifiers and leading zeros.
@@ -16,7 +17,7 @@ export function parseCsv(bytes: Buffer): ExtractedContent[] {
     {
       metadata: {},
       blocks: [{ type: 'table', tableIndex: 0 }],
-      tables: [{ rows }],
+      tables: [normalizeTable(rows)],
       images: [],
     },
   ];

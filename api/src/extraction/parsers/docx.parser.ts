@@ -4,6 +4,7 @@ import type {
   ExtractedContent,
   ExtractedTable,
 } from '../extraction.types.js';
+import { normalizeTable } from '../utils/normalize-table.js';
 
 /**
  * Extracts Word content without assuming fixed pagination.
@@ -49,18 +50,25 @@ export async function parseDocx(bytes: Buffer): Promise<ExtractedContent[]> {
     }
 
     if (node.type === 'tag' && node.name === 'table') {
-      const rows = $(node)
-        .find('tr')
+      const table = $(node);
+      const headerRows = table.children('thead').children('tr').length;
+      const rows = table
+        .children('thead,tbody,tfoot')
+        .children('tr')
         .toArray()
         .map((row) =>
           $(row)
             .children('td,th')
             .toArray()
-            .map((cell) => $(cell).text()),
+            .map((cell) => ({
+              text: $(cell).text(),
+              rowspan: Number($(cell).attr('rowspan')) || 1,
+              colspan: Number($(cell).attr('colspan')) || 1,
+            })),
         );
 
       blocks.push({ type: 'table', tableIndex: tables.length });
-      tables.push({ rows });
+      tables.push(normalizeTable(rows, { headerRows, compact: true }));
 
       // Cell text is already in the table. Keep embedded images alongside it.
       $(node).find('img').toArray().forEach(visit);

@@ -7,6 +7,8 @@ import type {
   ExtractedContent,
   ExtractedTable,
 } from '../extraction.types.js';
+import { mergePdfTables } from '../helpers/merge-pdf-tables.js';
+import { normalizeTable } from '../utils/normalize-table.js';
 
 const parser = new LiteParse({
   extractBlocks: true,
@@ -38,7 +40,7 @@ export async function parsePdf(bytes: Buffer): Promise<ExtractedContent[]> {
     pageImages.set(image.page, images);
   }
 
-  return result.pages.map<ExtractedContent>((page) => {
+  const contents = result.pages.map<ExtractedContent>((page) => {
     const tables: ExtractedTable[] = [];
     const blocks: ExtractedBlock[] = [];
 
@@ -66,11 +68,13 @@ export async function parsePdf(bytes: Buffer): Promise<ExtractedContent[]> {
 
         // Capture the next index before insertion so the block can point to the grid.
         blocks.push({ type: 'table', tableIndex: tables.length, bounds });
-        tables.push({
-          rows: rows.map((row) => row.map((cell) => cell.text)),
-          headerRows: block.headerRows ?? header.length,
-          bounds,
-        });
+        tables.push(
+          normalizeTable(rows, {
+            headerRows: block.headerRows ?? header.length,
+            bounds,
+            compact: type === 'merged_table',
+          }),
+        );
       } else if (type === 'figure') {
         const imageIndex = block.id ? indices.get(block.id) : undefined;
 
@@ -129,4 +133,8 @@ export async function parsePdf(bytes: Buffer): Promise<ExtractedContent[]> {
       vectorGraphics: page.vectorGraphics,
     };
   });
+
+  mergePdfTables(contents, result.pages);
+
+  return contents;
 }
