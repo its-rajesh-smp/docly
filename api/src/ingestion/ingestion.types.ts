@@ -14,6 +14,16 @@ export interface TextLine {
   };
 }
 
+export interface ExtractedTable {
+  rows: string[][];
+  bounds: Rect | null;
+  // Raw grid edges include empty tracks removed from rows.
+  columnBoundaries: number[];
+  rowBoundaries: number[];
+  // Same indices as rows. Null means the cell extent could not be resolved.
+  cellBounds: (Rect | null)[][];
+}
+
 export interface ExtractedPage {
   pageNumber: number;
   bounds: Rect;
@@ -23,7 +33,7 @@ export interface ExtractedPage {
     bbox: TextLine['bbox'];
     lines: TextLine[];
   }[];
-  tables: { rows: string[][] }[];
+  tables: ExtractedTable[];
   images: {
     bounds: Rect;
     width: number;
@@ -38,6 +48,5 @@ export interface ExtractedPage {
     isStroked: boolean;
     isRectangle: boolean;
   }[];
-  needsOcr: boolean;
   pngBase64?: string;
 }

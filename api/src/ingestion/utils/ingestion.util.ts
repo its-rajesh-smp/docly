@@ -1,7 +1,10 @@
-import type { Page } from 'mupdf';
-import type { ExtractedPage } from '../ingestion.types.js';
+import type { Page, Rect } from 'mupdf';
+import type { ExtractedTable } from '../ingestion.types.js';
 
 interface Block {
+  type?: string;
+  xpos?: number[];
+  ypos?: number[];
   std?: string;
   contents?: Block[];
   lines?: { text: string }[];
@@ -12,12 +15,12 @@ interface Block {
  * @param page Open MuPDF page.
  * @returns Page-local tables with the first row preserved, even without a header.
  */
-export function extractTables(page: Page): ExtractedPage['tables'] {
+export function extractTables(page: Page): ExtractedTable[] {
   const content = page.toStructuredText('segment,table-hunt,vectors');
 
   try {
     const data = JSON.parse(content.asJSON()) as { blocks: Block[] };
-    const tables: ExtractedPage['tables'] = [];
+    const tables: ExtractedTable[] = [];
 
     /*
     `mupdf` have a way to extract PDFs but it won't return PDFs as is it returns this following struture.
@@ -36,13 +39,15 @@ export function extractTables(page: Page): ExtractedPage['tables'] {
 
     // 	Finds tables and rows inside nested JSON
     for (const table of descendants(data.blocks, 'Table')) {
-      const rows = readRows(table); // Converts cells into arrays and removes empty rows and columns
+      const extracted = readTable(table);
 
       // A paragraph above a two-part footer can look like a table to MuPDF.
-      const populated = rows.filter((row) => row.filter(Boolean).length >= 2);
+      const populated = extracted.rows.filter(
+        (row) => row.filter(Boolean).length >= 2,
+      );
 
       if (populated.length >= 2) {
-        tables.push({ rows });
+        tables.push(extracted);
       }
     }
 
@@ -83,14 +88,25 @@ function cellText(block: Block): string {
 }
 
 /**
- * Remove completely empty grid tracks while keeping individual blank cells aligned.
+ * Preserve the original grid indices before dropping empty rows and columns.
  * @param table MuPDF table structure.
  */
-function readRows(table: Block): string[][] {
-  const rows: string[][] = [];
+function readTable(table: Block): ExtractedTable {
+  const blocks = table.contents ?? [];
+  const grid = blocks.find((block) => block.type === 'grid');
+  const x = grid?.xpos ?? [];
+  const y = grid?.ypos ?? [];
+
+  const bounds: Rect | null =
+    x.length >= 2 && y.length >= 2
+      ? [x[0], y[0], x[x.length - 1], y[y.length - 1]]
+      : null;
+
+  const sourceRows = descendants(blocks, 'TR');
+  const retained: { index: number; values: string[] }[] = [];
   const columns = new Set<number>();
 
-  for (const row of descendants(table.contents ?? [], 'TR')) {
+  for (const [index, row] of sourceRows.entries()) {
     const cells = (row.contents ?? []).filter(
       (block) => block.std === 'TD' || block.std === 'TH',
     );
@@ -100,7 +116,7 @@ function readRows(table: Block): string[][] {
 
     if (!values.some(Boolean)) continue;
 
-    rows.push(values);
+    retained.push({ index, values });
 
     values.forEach((value, index) => {
       if (value) columns.add(index);
@@ -109,5 +125,21 @@ function readRows(table: Block): string[][] {
 
   const indices = [...columns].sort((a, b) => a - b);
 
-  return rows.map((row) => indices.map((index) => row[index] ?? ''));
+  const rows = retained.map(({ values }) =>
+    indices.map((column) => values[column] ?? ''),
+  );
+
+  const cellBounds = retained.map(({ index, values }) => {
+    // Merged cells can leave fewer TD elements than grid columns.
+    const aligned =
+      y.length === sourceRows.length + 1 && x.length === values.length + 1;
+
+    return indices.map((column): Rect | null => {
+      if (!aligned || column >= values.length) return null;
+
+      return [x[column], y[index], x[column + 1], y[index + 1]];
+    });
+  });
+
+  return { rows, bounds, columnBoundaries: x, rowBoundaries: y, cellBounds };
 }

@@ -120,7 +120,6 @@ export class IngestionService {
         tables,
         images,
         vectors,
-        needsOcr: !text.trim() && images.length > 0,
       };
 
       const pixmap = page.toPixmap(
