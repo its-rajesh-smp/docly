@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import mupdf, { type Page, type Pixmap, type StructuredText } from 'mupdf';
-import type { ExtractedPage, ExtractionOptions } from './ingestion.types.js';
+import type { ExtractedPage } from './ingestion.types.js';
 import { extractTables } from './utils/ingestion.util.js';
 
 @Injectable()
@@ -8,11 +8,10 @@ export class IngestionService {
   /**
    * Extract a PDF sequentially without storage or database side effects.
    * @param bytes Original PDF contents.
-   * @param options Opt into PNG data only when needed to limit memory usage.
    * @returns JSON-compatible pages in document order.
    * @throws When MuPDF cannot read the document or a password is required.
    */
-  extractPdf(bytes: Uint8Array, options: ExtractionOptions = {}) {
+  extractPdf(bytes: Uint8Array) {
     // Opens the PDF using MuPDF.
     const document = mupdf.Document.openDocument(bytes, 'application/pdf');
 
@@ -31,7 +30,7 @@ export class IngestionService {
 
         try {
           // Processes each page sequentially using extractPage().
-          pages.push(this.extractPage(page, index + 1, options));
+          pages.push(this.extractPage(page, index + 1));
         } finally {
           // Releases memory after processing each page.
           page.destroy();
@@ -49,14 +48,8 @@ export class IngestionService {
    * Read text, image placements and vector bounds in page coordinates.
    * @param page Open MuPDF page.
    * @param pageNumber One-based page number for citations.
-   * @param options Optional image and page rendering settings.
-   *
    */
-  private extractPage(
-    page: Page,
-    pageNumber: number,
-    options: ExtractionOptions,
-  ): ExtractedPage {
+  private extractPage(page: Page, pageNumber: number): ExtractedPage {
     // Asking mupdf to preserve images, vectors, whitespaces etc...
     const content = page.toStructuredText(
       'preserve-images,vectors,preserve-whitespace,preserve-ligatures,preserve-spans',
@@ -91,9 +84,7 @@ export class IngestionService {
         //  - onImageBlock — Extract images, dimensions and coordinates.
         onImageBlock: (bounds, _transform, image) => {
           try {
-            const pngBase64 = options.includeImageData
-              ? this.encodePng(image.toPixmap())
-              : undefined;
+            const pngBase64 = this.encodePng(image.toPixmap());
 
             images.push({
               bounds,
@@ -127,14 +118,12 @@ export class IngestionService {
         needsOcr: !text.trim() && images.length > 0,
       };
 
-      if (options.renderPages) {
-        const pixmap = page.toPixmap(
-          mupdf.Matrix.identity,
-          mupdf.ColorSpace.DeviceRGB,
-          false,
-        );
-        result.pngBase64 = this.encodePng(pixmap);
-      }
+      const pixmap = page.toPixmap(
+        mupdf.Matrix.identity,
+        mupdf.ColorSpace.DeviceRGB,
+        false,
+      );
+      result.pngBase64 = this.encodePng(pixmap);
 
       return result;
     } finally {

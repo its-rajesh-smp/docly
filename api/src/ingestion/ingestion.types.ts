@@ -1,10 +1,5 @@
 import type { Color, Rect } from 'mupdf';
 
-export interface ExtractionOptions {
-  includeImageData?: boolean;
-  renderPages?: boolean;
-}
-
 export interface TextLine {
   text: string;
   x: number;
