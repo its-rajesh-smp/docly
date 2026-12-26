@@ -24,13 +24,19 @@ export class ChatFeedbackController {
    * @param dto Rating and optional comment.
    */
   @Put()
-  upsert(
+  createOrUpdate(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
     @Param('threadId', ParseUUIDPipe) threadId: string,
     @Param('messageId', ParseUUIDPipe) messageId: string,
     @Body() dto: UpsertChatFeedbackDto,
   ) {
-    return this.feedback.upsert(userId, folderId, threadId, messageId, dto);
+    return this.feedback.createOrUpdate(
+      userId,
+      folderId,
+      threadId,
+      messageId,
+      dto,
+    );
   }
 }

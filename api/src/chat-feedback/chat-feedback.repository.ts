@@ -30,7 +30,7 @@ export class ChatFeedbackRepository {
    * @param messageId ID of the verified reply.
    * @param data Rating and comment to persist.
    */
-  upsert(messageId: string, data: UpsertChatFeedbackDto) {
+  createOrUpdate(messageId: string, data: UpsertChatFeedbackDto) {
     return this.db.chatFeedback.upsert({
       where: { messageId },
       create: {

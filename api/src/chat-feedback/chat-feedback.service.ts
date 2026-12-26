@@ -15,7 +15,7 @@ export class ChatFeedbackService {
    * @param dto Rating and optional comment.
    * @throws NotFoundException if the user's thread has no matching AI reply.
    */
-  async upsert(
+  async createOrUpdate(
     userId: string,
     folderId: string,
     threadId: string,
@@ -30,7 +30,7 @@ export class ChatFeedbackService {
     );
     if (!reply) throw new NotFoundException('Message not found');
 
-    return this.repository.upsert(reply.id, {
+    return this.repository.createOrUpdate(reply.id, {
       isPositive: dto.isPositive,
       feedback: dto.feedback || null,
     });
