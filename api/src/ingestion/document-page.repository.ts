@@ -15,6 +15,7 @@ export class DocumentPageRepository {
     tx: Prisma.TransactionClient,
   ) {
     // Concurrent completions must not interleave deletion and insertion.
+    // Using Row level lock, the lock will release in our ingestion.service.ts
     await tx.$queryRaw`SELECT id FROM files WHERE id = ${fileId}::uuid FOR UPDATE`;
 
     await tx.documentPage.deleteMany({ where: { fileId } });
