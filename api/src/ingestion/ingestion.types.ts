@@ -1,6 +1,6 @@
 import type { Color, Rect } from 'mupdf';
 
-export interface TextLine {
+export type TextLine = {
   text: string;
   x: number;
   y: number;
@@ -12,7 +12,7 @@ export interface TextLine {
     style: string;
     family: string;
   };
-}
+};
 
 export interface ExtractedTable {
   rows: string[][];

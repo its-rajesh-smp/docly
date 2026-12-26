@@ -1,4 +1,8 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../database/prisma.service.js';
+import { DocumentImageService } from './document-image.service.js';
+import { DocumentPageService } from './document-page.service.js';
+import { DocumentTableRowService } from './document-table-row.service.js';
 import mupdf, { type Page, type Pixmap, type StructuredText } from 'mupdf';
 import type { ExtractedPage } from './ingestion.types.js';
 import { ImageProcessingService } from './image-processing.service.js';
@@ -6,7 +10,34 @@ import { extractTables } from './utils/ingestion.util.js';
 
 @Injectable()
 export class IngestionService {
-  constructor(private readonly imageProcessing: ImageProcessingService) {}
+  constructor(
+    private readonly imageProcessing: ImageProcessingService,
+    private readonly db: PrismaService,
+    private readonly documentPages: DocumentPageService,
+    private readonly documentImages: DocumentImageService,
+    private readonly tableRows: DocumentTableRowService,
+  ) {}
+
+  /**
+   * Store image assets, then atomically replace the file's relational data.
+   * @param fileId Original file ID.
+   * @param key Verified PDF object key.
+   * @param pages Extracted pages with deduplicated images.
+   * @throws If storage fails or the database transaction rolls back.
+   */
+  async store(fileId: string, key: string, pages: ExtractedPage[]) {
+    const images = await this.documentImages.upload(fileId, key, pages);
+
+    await this.db.$transaction(
+      async (tx) => {
+        const stored = await this.documentPages.replace(fileId, pages, tx);
+
+        await this.documentImages.sync(fileId, images, tx);
+        await this.tableRows.save(stored, tx);
+      },
+      { timeout: 30000 },
+    );
+  }
 
   /**
    * Extract a PDF sequentially without storage or database side effects.

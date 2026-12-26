@@ -1,9 +1,27 @@
 import { Module } from '@nestjs/common';
+import { DatabaseModule } from '../database/database.module.js';
+import { StorageModule } from '../storage/storage.module.js';
+import { DocumentImageRepository } from './document-image.repository.js';
+import { DocumentImageService } from './document-image.service.js';
+import { DocumentPageRepository } from './document-page.repository.js';
+import { DocumentPageService } from './document-page.service.js';
+import { DocumentTableRowRepository } from './document-table-row.repository.js';
+import { DocumentTableRowService } from './document-table-row.service.js';
 import { ImageProcessingService } from './image-processing.service.js';
 import { IngestionService } from './ingestion.service.js';
 
 @Module({
-  providers: [ImageProcessingService, IngestionService],
+  imports: [DatabaseModule, StorageModule],
+  providers: [
+    DocumentImageRepository,
+    DocumentImageService,
+    DocumentPageRepository,
+    DocumentPageService,
+    DocumentTableRowRepository,
+    DocumentTableRowService,
+    ImageProcessingService,
+    IngestionService,
+  ],
   exports: [IngestionService],
 })
 export class IngestionModule {}

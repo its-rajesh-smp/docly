@@ -74,21 +74,23 @@ export class FileService {
     await this.s3.confirm(s3Key, file);
 
     if (file.contentType === 'application/pdf') {
-      await this.processPdf(s3Key, file.name);
+      await this.processPdf(fileId, s3Key, file.name);
     }
 
     return this.repository.complete(userId, folderId, fileId);
   }
 
   /**
-   * Rebuild the debug output from the original S3 object.
+   * Persist the extracted document and refresh its debug report.
+   * @param fileId Original file ID.
    * @param key Verified source object key.
    * @param name Original display name.
    */
-  private async processPdf(key: string, name: string) {
+  private async processPdf(fileId: string, key: string, name: string) {
     const bytes = await this.s3.read(key);
     const { pages } = this.ingestion.extractPdf(bytes);
 
+    await this.ingestion.store(fileId, key, pages);
     await this.debug.save(key, name, pages);
   }
 
@@ -134,7 +136,7 @@ export class FileService {
   async reprocess(userId: string, folderId: string, fileId: string) {
     const file = await this.verifiedPdf(userId, folderId, fileId);
 
-    await this.processPdf(file.s3Key, file.name);
+    await this.processPdf(fileId, file.s3Key, file.name);
   }
 
   /**

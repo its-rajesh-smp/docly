@@ -14,20 +14,6 @@ export class DebugService {
    * @param pages Extracted pages with image hashes and placement metadata.
    */
   async save(key: string, name: string, pages: ExtractedPage[]) {
-    for (const page of pages) {
-      for (const image of page.images) {
-        if (image.status !== 'candidate' || !image.hash) continue;
-
-        const bytes = Buffer.from(image.pngBase64, 'base64');
-
-        await this.s3.write(
-          `${key}/images/${image.hash}.png`,
-          bytes,
-          'image/png',
-        );
-      }
-    }
-
     const markdown = renderReport(name, pages);
 
     await this.s3.write(
