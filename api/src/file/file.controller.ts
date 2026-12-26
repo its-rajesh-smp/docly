@@ -9,13 +9,16 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  UseFilters,
   UseGuards,
 } from '@nestjs/common';
 import { CurrentUserId, JwtGuard } from '../auth/jwt.guard.js';
+import { PrismaExceptionFilter } from '../common/filters/prisma-exception.filter.js';
 import { UpdateFileDto, UploadFileDto } from './file.dto.js';
 import { FileService } from './file.service.js';
 
 @Controller('folders/:folderId/files')
+@UseFilters(PrismaExceptionFilter)
 @UseGuards(JwtGuard)
 export class FileController {
   constructor(private readonly files: FileService) {}
@@ -24,7 +27,7 @@ export class FileController {
    * Request an S3 PUT URL for a new file.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
-   * @param dto File metadata and optional replacement ID.
+   * @param dto File metadata.
    */
   @Post('upload-url')
   @Header('Cache-Control', 'no-store')
@@ -50,46 +53,42 @@ export class FileController {
   }
 
   /**
-   * Verifies the upload and indexes its contents before completing the version.
+   * Verifies S3 metadata and completes the upload.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
-   * @param fileId ID shared by all versions of the file.
-   * @param versionId ID of the specific file version.
+   * @param fileId ID of the file.
    */
-  @Post(':fileId/versions/:versionId/complete')
+  @Post(':fileId/complete')
   @HttpCode(200)
   complete(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
     @Param('fileId', ParseUUIDPipe) fileId: string,
-    @Param('versionId', ParseUUIDPipe) versionId: string,
   ) {
-    return this.files.complete(userId, folderId, fileId, versionId);
+    return this.files.complete(userId, folderId, fileId);
   }
 
   /**
    * Request an S3 GET URL.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
-   * @param fileId ID shared by all versions of the file.
-   * @param versionId ID of the specific file version.
+   * @param fileId ID of the file.
    */
-  @Get(':fileId/versions/:versionId/download-url')
+  @Get(':fileId/download-url')
   @Header('Cache-Control', 'no-store')
   download(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
     @Param('fileId', ParseUUIDPipe) fileId: string,
-    @Param('versionId', ParseUUIDPipe) versionId: string,
   ) {
-    return this.files.download(userId, folderId, fileId, versionId);
+    return this.files.download(userId, folderId, fileId);
   }
 
   /**
    * Change a file's display name.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
-   * @param fileId ID shared by all versions of the file.
+   * @param fileId ID of the file.
    * @param dto New display name for the file.
    */
   @Patch(':fileId')
@@ -106,7 +105,7 @@ export class FileController {
    * Remove a file and its metadata.
    * @param userId ID of the signed-in user.
    * @param folderId ID of the containing folder.
-   * @param fileId ID shared by all versions of the file.
+   * @param fileId ID of the file.
    */
   @Delete(':fileId')
   @HttpCode(204)

@@ -34,41 +34,8 @@ export class S3Repository {
   }
 
   /**
-   * Reads the object bytes for ingestion, checking the expected upload size.
-   * @param key Storage key of the verified version.
-   * @param size Expected number of bytes.
-   */
-  async read(key: string, size: number) {
-    const result = await this.client.send(
-      new GetObjectCommand({ Bucket: this.bucket, Key: key }),
-    );
-    if (!result.Body || result.ContentLength !== size) {
-      if (result.Body && 'destroy' in result.Body) result.Body.destroy();
-      throw new Error('Unexpected object size');
-    }
-    return Buffer.from(await result.Body.transformToByteArray());
-  }
-
-  /**
-   * Writes a derived object directly from the API.
-   * @param key Object key under the source version.
-   * @param bytes Object contents.
-   * @param contentType Object MIME type.
-   */
-  async write(key: string, bytes: Buffer, contentType: string) {
-    await this.client.send(
-      new PutObjectCommand({
-        Bucket: this.bucket,
-        Key: key,
-        Body: bytes,
-        ContentType: contentType,
-      }),
-    );
-  }
-
-  /**
    * Signs a PUT with the expected size, content type and a condition preventing overwrites.
-   * @param key S3 object key for the file version.
+   * @param key S3 object key for the file.
    * @param file Expected file size in bytes and MIME type.
    * @param expiresIn URL lifetime in seconds.
    */
@@ -92,7 +59,7 @@ export class S3Repository {
 
   /**
    * Reads the stored size and content type with a HEAD request.
-   * @param key S3 object key for the file version.
+   * @param key S3 object key for the file.
    */
   async metadata(key: string) {
     const result = await this.client.send(
@@ -103,7 +70,7 @@ export class S3Repository {
 
   /**
    * Signs a GET that serves the object as an attachment with the supplied filename.
-   * @param key S3 object key for the file version.
+   * @param key S3 object key for the file.
    * @param name Filename suggested to the browser.
    * @param expiresIn URL lifetime in seconds.
    */
@@ -119,7 +86,7 @@ export class S3Repository {
 
   /**
    * Deletes the object identified by its key from the configured bucket.
-   * @param key S3 object key for the file version.
+   * @param key S3 object key for the file.
    */
   async remove(key: string) {
     await this.client.send(

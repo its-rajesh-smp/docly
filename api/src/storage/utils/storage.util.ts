@@ -1,13 +1,13 @@
 /**
- * Builds a storage key from the owner, folder and immutable version ID.
+ * Builds a storage key from the owner, folder and immutable file ID.
  * @param userId ID of the signed-in user.
  * @param folderId ID of the containing folder.
- * @param versionId ID of the specific file version.
+ * @param fileId ID of the specific file.
  */
 export function buildStorageKey(
   userId: string,
   folderId: string,
-  versionId: string,
+  fileId: string,
 ) {
-  return ['users', userId, 'folders', folderId, 'files', versionId].join('/');
+  return ['users', userId, 'folders', folderId, 'files', fileId].join('/');
 }

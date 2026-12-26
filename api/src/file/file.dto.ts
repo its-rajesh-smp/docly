@@ -19,7 +19,6 @@ const FileNameSchema = z.strictObject({
 export const UpdateFileSchema = FileNameSchema;
 
 export const UploadFileSchema = FileNameSchema.extend({
-  replaceId: z.uuid().optional(),
   contentType: z.enum([
     'application/pdf',
     'text/plain',

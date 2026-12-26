@@ -15,7 +15,6 @@ export const envSchema = z.object({
   // AWS
   AWS_BUCKET_NAME: z.string().optional(),
   AWS_REGION: z.string().optional(),
-  GEMINI_API_KEY: z.string().trim().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

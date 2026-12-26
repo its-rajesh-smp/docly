@@ -33,54 +33,8 @@ export class S3Service {
   readonly key = buildStorageKey;
 
   /**
-   * Limit visual evidence before downloading because derived objects have
-   * no upload-size record of their own.
-   * @param key Image key checked against the active version by retrieval.
-   * @throws If storage is unavailable or the object changes during the read.
-   */
-  async readImage(key: string) {
-    const { size, contentType } = await this.run(() =>
-      this.repository.metadata(key),
-    );
-
-    if (
-      !size ||
-      size > 5 * 1024 * 1024 ||
-      !contentType ||
-      !['image/png', 'image/jpeg', 'image/webp'].includes(contentType)
-    ) {
-      return null;
-    }
-
-    const bytes = await this.read(key, size);
-
-    return { bytes, contentType };
-  }
-
-  /**
-   * Reads a confirmed upload for server-side processing.
-   * @param key Storage key of the verified version.
-   * @param size Expected number of bytes.
-   * @throws ServiceUnavailableException if the object cannot be read.
-   */
-  read(key: string, size: number) {
-    return this.run(() => this.repository.read(key, size));
-  }
-
-  /**
-   * Stores an extracted image or Markdown report in the configured bucket.
-   * @param key Object key under the source version.
-   * @param bytes Object contents.
-   * @param contentType Object MIME type.
-   * @throws ServiceUnavailableException if storage fails.
-   */
-  write(key: string, bytes: Buffer, contentType: string) {
-    return this.run(() => this.repository.write(key, bytes, contentType));
-  }
-
-  /**
    * Returns a signed PUT URL, its lifetime in seconds and the required request headers.
-   * @param key S3 object key for the file version.
+   * @param key S3 object key for the file.
    * @param file Expected file size in bytes and MIME type.
    * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
@@ -98,7 +52,7 @@ export class S3Service {
 
   /**
    * Checks the stored size and content type against the pending upload.
-   * @param key S3 object key for the file version.
+   * @param key S3 object key for the file.
    * @param file Expected file size in bytes and MIME type.
    * @throws ConflictException if the object is missing or its metadata differs.
    * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
@@ -112,7 +66,7 @@ export class S3Service {
 
   /**
    * Returns a signed attachment URL and its lifetime in seconds.
-   * @param key S3 object key for the file version.
+   * @param key S3 object key for the file.
    * @param name Filename suggested to the browser.
    * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
@@ -125,8 +79,8 @@ export class S3Service {
   }
 
   /**
-   * Removes one stored object by its version-specific key.
-   * @param key S3 object key for the file version.
+   * Removes one stored object by its key.
+   * @param key S3 object key for the file.
    * @throws ServiceUnavailableException if storage is unconfigured or the operation fails.
    */
   async remove(key: string) {

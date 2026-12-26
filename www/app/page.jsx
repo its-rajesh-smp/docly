@@ -1,10 +1,10 @@
-﻿import {
+import {
   ArrowUpRight,
   FileText,
   FolderOpen,
   Layers,
-  MessagesSquare,
-  ChartColumn,
+  Upload,
+  Download,
   Plus,
 } from "lucide-react";
 import Preview from "./Preview";
@@ -17,35 +17,37 @@ const features = [
     FolderOpen,
     "Organize",
     "by project",
-    "Keep briefs, notes and reports in a folder so you can ask about one project at a time.",
+    "Keep field notes, spreadsheets and reports in a folder for each project.",
   ],
   [
-    MessagesSquare,
-    "Ask",
-    "across files",
-    "Compare details from text, tables and images in the same folder.",
+    Upload,
+    "Upload",
+    "your documents",
+    "Add PDFs, spreadsheets and notes to the folder where you need them.",
   ],
   [
-    ChartColumn,
-    "Compare",
-    "the numbers",
-    "Ask how measurements differ across sites, dates or reports.",
+    Download,
+    "Download",
+    "your files",
+    "Open a folder and download the document you need.",
   ],
 ];
+
 const questions = [
   [
-    "Which files does a chat use?",
-    "Docly looks through the files that are ready in the folder you have open.",
+    "Which files can I upload?",
+    "Docly accepts PDF, DOCX, XLSX, CSV and TXT files up to 50 MiB each.",
   ],
   [
-    "Can I download my files?",
-    "Yes. Open the folder and use the download action beside the file.",
+    "Can two files have the same name?",
+    "Yes, in different folders. Within a folder, choose a unique name for each file.",
   ],
   [
-    "Can I ask a follow-up question?",
-    "Yes. Keep chatting in the same thread to build on your earlier questions.",
+    "What happens when I delete a file?",
+    "Deleting a file permanently removes it from storage.",
   ],
 ];
+
 function Start() {
   return (
     <a className="button" href={app + "/sign-up"}>
@@ -66,20 +68,21 @@ export default function Home() {
             fetchPriority="high"
           />
           <h1>
-            Ask your files.
+            Your files.
             <br />
-            Find <span>answers.</span>
+            One <span>workspace.</span>
           </h1>
           <p>
-            Explore text, tables and images across the documents in a folder.
+            Upload documents, organize them by project and download them when
+            you need them.
           </p>
           <Start />
           <Preview />
         </section>
         <section id="features">
           <div className="badge">How it works</div>
-          <h2>From folder to conversation</h2>
-          <p className="intro">Keep your files and conversations together.</p>
+          <h2>From upload to download</h2>
+          <p className="intro">Keep each project’s files in one place.</p>
           <div className="cards">
             {features.map(([Icon, verb, title, copy], i) => (
               <article key={verb}>
@@ -106,17 +109,19 @@ export default function Home() {
                     </>
                   ) : i === 1 ? (
                     <>
-                      <div className="bubble">How clear was the water?</div>
-                      <div>Visibility reached 8.2 m.</div>
+                      <div>
+                        <FileText />
+                        Field notes.pdf · v1
+                      </div>
+                      <div>
+                        <Upload />
+                        Field notes.pdf · v2
+                      </div>
                     </>
                   ) : (
-                    <div className="excerpt">
-                      <FileText />
-                      Visibility in metres
-                      <hr />
-                      North Cove<mark>8.2 m</mark>
-                      <hr />
-                      East Bay<mark>5.6 m</mark>
+                    <div>
+                      <Download />
+                      Water samples.csv · 84 KB
                     </div>
                   )}
                 </div>
@@ -147,7 +152,7 @@ export default function Home() {
               <Layers />
               Docly
             </a>
-            <p>Organize your files and ask questions across them.</p>
+            <p>One place for your files and folders.</p>
           </div>
           <div>
             <strong>Product</strong>
@@ -163,7 +168,7 @@ export default function Home() {
         <div className="word" aria-hidden="true">
           Docly
         </div>
-        ? {new Date().getFullYear()} Docly
+        © {new Date().getFullYear()} Docly
       </footer>
     </>
   );

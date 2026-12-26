@@ -13,12 +13,6 @@ enum MessageRole {
   AI
 }
 
-enum ChunkType {
-  TEXT
-  TABLE
-  IMAGE
-}
-
 model User {
   id        String   @id @default(uuid()) @db.Uuid
   name      String?
@@ -59,36 +53,13 @@ model File {
 
   folder Folder @relation(fields: [folderId, userId], references: [id, userId], onDelete: Restrict)
 
-  versions FileVersion[]
-
-  @@unique([id, userId, folderId])
-  @@index([userId, folderId])
-  @@map("files")
-}
-
-/// The initial SQL migration enforces one active version per file.
-model FileVersion {
-  id          String    @id @default(uuid()) @db.Uuid
-  fileId      String    @map("file_id") @db.Uuid
-  userId      String    @map("user_id") @db.Uuid
-  folderId    String    @map("folder_id") @db.Uuid
-  version     Int
   s3Key       String    @unique @map("s3_key")
   contentType String    @map("content_type")
   size        Int
-  isActive    Boolean   @default(false) @map("is_active")
-  summary     String?
   uploadedAt  DateTime? @map("uploaded_at")
-  createdAt   DateTime  @default(now()) @map("created_at")
-  updatedAt   DateTime  @updatedAt @map("updated_at")
 
-  file       File                @relation(fields: [fileId, userId, folderId], references: [id, userId, folderId], onDelete: Cascade)
-  embeddings DocumentEmbedding[]
-
-  @@unique([id, userId, folderId])
-  @@unique([fileId, version])
-  @@index([userId, folderId, isActive])
-  @@map("file_versions")
+  @@index([userId, folderId])
+  @@map("files")
 }
 
 model ChatThread {
@@ -141,34 +112,4 @@ model ChatFeedback {
   message ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
 
   @@map("chat_feedback")
-}
-
-model DocumentEmbedding {
-  id            String                     @id @default(uuid()) @db.Uuid
-  fileVersionId String                     @map("file_version_id") @db.Uuid
-  userId        String                     @map("user_id") @db.Uuid
-  folderId      String                     @map("folder_id") @db.Uuid
-  chunkIndex    Int                        @map("chunk_index")
-  chunkType     ChunkType                  @map("chunk_type")
-  content       String
-  metadata      Json                       @db.JsonB
-  embedding     Unsupported("vector(768)")
-
-  fileVersion FileVersion        @relation(fields: [fileVersionId, userId, folderId], references: [id, userId, folderId], onDelete: Cascade)
-  tableRows   DocumentTableRow[]
-
-  @@unique([fileVersionId, chunkIndex])
-  @@index([userId, folderId, chunkType])
-  @@map("document_embeddings")
-}
-
-model DocumentTableRow {
-  id          String            @id @default(uuid()) @db.Uuid
-  embeddingId String            @map("embedding_id") @db.Uuid
-  rowNumber   Int               @map("row_number")
-  data        Json              @db.JsonB
-  embedding   DocumentEmbedding @relation(fields: [embeddingId], references: [id], onDelete: Cascade)
-
-  @@unique([embeddingId, rowNumber])
-  @@map("document_table_rows")
 }

@@ -1,63 +1,73 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { Layers, FileText } from "lucide-react";
-const examples = [
-  [
-    "Water clarity",
-    "Which site had the clearest water?",
-    "North Cove had the clearest water. Visibility reached 8.2 metres there, compared with 5.6 metres at East Bay.",
-    "Water samples.pdf",
-  ],
-  [
-    "Fieldwork",
-    "When did the team visit North Cove?",
-    "The team arrived at North Cove at 7:30 am on June 12, just before low tide.",
-    "Field notes.pdf",
-  ],
-  [
-    "Survey goals",
-    "Why were these sites selected?",
-    "The researchers wanted to compare a sheltered cove with an exposed bay.",
-    "Survey brief.pdf",
-  ],
+
+const folders = [
+  {
+    name: "Coastal survey",
+    files: [
+      ["Field notes.pdf", "2.4 MB"],
+      ["Water samples.csv", "84 KB"],
+      ["Survey brief.docx", "165 KB"],
+    ],
+  },
+  {
+    name: "Field trips",
+    files: [
+      ["Travel plan.pdf", "1.8 MB"],
+      ["Packing list.txt", "6 KB"],
+      ["Expenses.xlsx", "245 KB"],
+    ],
+  },
+  {
+    name: "Reports",
+    files: [
+      ["North Cove.pdf", "3.2 MB"],
+      ["East Bay.pdf", "2.9 MB"],
+      ["Annual review.docx", "450 KB"],
+    ],
+  },
 ];
+
 export default function Preview() {
-  const [index, choose] = useState(0);
-  const [, question, answer] = examples[index];
+  const [folder, selectFolder] = useState(folders[0]);
   return (
-    <figure aria-label="Interactive sample folder chat">
-      <figcaption>Try a sample question</figcaption>
+    <figure aria-label="Sample file workspace">
+      <figcaption>Explore sample folders</figcaption>
       <div className="tabs">
-        {examples.map(([label], i) => (
+        {folders.map((item) => (
           <button
-            key={label}
-            aria-pressed={index === i}
-            onClick={() => choose(i)}
+            key={item.name}
+            aria-pressed={folder === item}
+            onClick={() => selectFolder(item)}
           >
-            {label}
+            {item.name}
           </button>
         ))}
       </div>
-      <div className="window">
+      <div className="window" aria-live="polite">
         <header>
-          <Layers size={20} /> Docly <span>/</span> Coastal survey
+          <Layers size={20} /> Docly <span>/</span> {folder.name}
         </header>
-        <div className="columns">
-          <div className="files">
-            <strong>Documents</strong>
-            {examples.map((row, i) => (
-              <div key={row[3]} className={index === i ? "selected" : ""}>
-                <FileText size={17} />
-                {row[3]}
-              </div>
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            {folder.files.map(([name, size]) => (
+              <tr key={name}>
+                <td>
+                  <FileText size={17} />
+                  {name}
+                </td>
+                <td>{size}</td>
+              </tr>
             ))}
-          </div>
-          <div className="chat" aria-live="polite" key={index}>
-            <strong>Chat with files</strong>
-            <p className="question">{question}</p>
-            <p>{answer}</p>
-          </div>
-        </div>
+          </tbody>
+        </table>
       </div>
     </figure>
   );
