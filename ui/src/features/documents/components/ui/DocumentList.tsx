@@ -1,10 +1,10 @@
 import { FileText, Download, RefreshCw, LoaderCircle } from "lucide-react"
 import { ItemMenu } from "@/components/ui/ItemMenu"
-import type { DriveFile } from "../../types/file"
+import type { DriveFile, FileAction } from "../../types/file"
 interface Props {
   files: DriveFile[]
   select: (file: DriveFile, deleting: boolean) => void
-  act: (file: DriveFile) => void
+  act: (file: DriveFile, action: FileAction) => void
   active?: string
 }
 export function DocumentList({ files, select, act, active }: Props) {
@@ -12,6 +12,7 @@ export function DocumentList({ files, select, act, active }: Props) {
     <ul className="mt-2 divide-y">
       {files.map((file) => {
         const label = file.uploadedAt ? "Download" : "Verify"
+        const canInspect = file.uploadedAt && file.contentType === "application/pdf"
         const Icon =
           active === file.id
             ? LoaderCircle
@@ -38,7 +39,7 @@ export function DocumentList({ files, select, act, active }: Props) {
               disabled={!!active}
               aria-label={label + " " + file.name}
               title={label}
-              onClick={() => act(file)}
+              onClick={() => act(file, file.uploadedAt ? "download" : "verify")}
               className="rounded-md p-2 hover:bg-muted"
             >
               <Icon
@@ -49,6 +50,11 @@ export function DocumentList({ files, select, act, active }: Props) {
             <ItemMenu
               name={file.name}
               editLabel="Rename"
+              disabled={!!active}
+              extraActions={canInspect ? [
+                { label: "Debug", run: () => act(file, "debug") },
+                { label: "Re-Process", run: () => act(file, "reprocess") },
+              ] : []}
               onSelect={(action) => select(file, action === "delete")}
             />
           </li>

@@ -2,7 +2,34 @@ import axios from "axios"
 import { api } from "@/lib/api"
 import { store } from "@/stores/session"
 import { uploadSchema } from "../schemas/upload"
-import type { UploadTicket } from "../types/file"
+import type { DriveFile, UploadTicket } from "../types/file"
+
+export async function reprocess(folderId: string, fileId: string) {
+  await api.post(`/folders/${folderId}/files/${fileId}/reprocess`, undefined, {
+    timeout: 300000,
+  })
+}
+
+export async function downloadDebug(folderId: string, file: DriveFile) {
+  const token = store.getState().token
+  const { data } = await api.get<Blob>(
+    `/folders/${folderId}/files/${file.id}/debug`,
+    { responseType: "blob", timeout: 300000 },
+  ).catch((error: unknown) => {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      throw new Error("Report unavailable. Use Re-Process to generate it.")
+    }
+    throw error
+  })
+  if (token !== store.getState().token) return
+
+  const link = document.createElement("a")
+  const url = URL.createObjectURL(data)
+  link.href = url
+  link.download = file.name.replace(/\.pdf$/i, "") + "_debug.md"
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
 
 export async function complete(folderId: string, fileId: string) {
   await api.post("/folders/" + folderId + "/files/" + fileId + "/complete", undefined, {

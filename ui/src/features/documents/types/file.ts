@@ -1,3 +1,5 @@
+export type FileAction = "debug" | "reprocess" | "download" | "verify"
+
 export interface DriveFile {
   id: string
   name: string

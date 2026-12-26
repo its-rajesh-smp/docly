@@ -3,8 +3,8 @@ import { useState } from "react"
 import { api } from "@/lib/api"
 import { store } from "@/stores/session"
 import { getAPIError } from "@/utils/error"
-import { complete, download, upload } from "../services/files"
-import type { DriveFile } from "../types/file"
+import { complete, download, downloadDebug, reprocess, upload } from "../services/files"
+import type { DriveFile, FileAction } from "../types/file"
 
 export function useFileList(folderId: string) {
   return useQuery<DriveFile[]>({
@@ -43,12 +43,13 @@ export function useFiles(folderId: string) {
     onSuccess: refresh,
   })
   const action = useMutation({
-    mutationFn: async (file: DriveFile) => {
-      if (file.uploadedAt) await download(folderId, file.id)
-      else {
-        await complete(folderId, file.id)
-        await refresh()
-      }
+    mutationFn: async ({ file, kind }: { file: DriveFile; kind: FileAction }) => {
+      if (kind === "debug") return downloadDebug(folderId, file)
+      if (kind === "reprocess") return reprocess(folderId, file.id)
+      if (kind === "download") return download(folderId, file.id)
+
+      await complete(folderId, file.id)
+      await refresh()
     },
   })
   return { save, action }

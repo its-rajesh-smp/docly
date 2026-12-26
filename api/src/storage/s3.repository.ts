@@ -2,6 +2,7 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -81,6 +82,51 @@ export class S3Repository {
     if (!result.Body) throw new Error('Missing S3 response body');
 
     return result.Body.transformToByteArray();
+  }
+
+  /**
+   * Persist an API-generated artifact in the configured bucket.
+   * @param key Destination object key.
+   * @param body Generated file contents.
+   * @param contentType MIME type of the artifact.
+   */
+  async write(key: string, body: Uint8Array, contentType: string) {
+    await this.client.send(
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: key,
+        Body: body,
+        ContentType: contentType,
+      }),
+    );
+  }
+
+  /**
+   * Delete generated objects without touching the original file.
+   * @param key Original file key without a trailing slash.
+   */
+  async removeArtifacts(key: string) {
+    const prefix = key + '/';
+
+    let token: string | undefined;
+
+    do {
+      const result = await this.client.send(
+        new ListObjectsV2Command({
+          Bucket: this.bucket,
+          Prefix: prefix,
+          ContinuationToken: token,
+        }),
+      );
+
+      for (const object of result.Contents ?? []) {
+        if (object.Key?.startsWith(prefix)) {
+          await this.remove(object.Key);
+        }
+      }
+
+      token = result.NextContinuationToken;
+    } while (token);
   }
 
   /**

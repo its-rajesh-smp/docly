@@ -47,6 +47,11 @@ export function DocumentsPanel({
         </div>
       )}
       {action.isError && <RequestError error={action.error} />}
+      {action.isSuccess && action.variables.kind === "reprocess" && (
+        <p role="status" className="mt-3 text-sm text-muted-foreground">
+          Re-processed {action.variables.file.name}. The updated report is ready under Debug.
+        </p>
+      )}
       {files.isPending && <p className="mt-4 text-sm">Loading files...</p>}
       {files.isError && (
         <RequestError error={files.error} retry={files.refetch} />
@@ -87,10 +92,10 @@ export function DocumentsPanel({
       )}
       <DocumentList
         files={visibleFiles}
-        active={action.isPending ? action.variables.id : undefined}
-        act={(file) => {
+        active={action.isPending ? action.variables.file.id : undefined}
+        act={(file, kind) => {
           if (!batch.isPending) batch.reset()
-          action.mutate(file)
+          action.mutate({ file, kind })
         }}
         select={(file, deleting) => setDialog({ file, deleting })}
       />

@@ -9,6 +9,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  StreamableFile,
   UseFilters,
   UseGuards,
 } from '@nestjs/common';
@@ -66,6 +67,48 @@ export class FileController {
     @Param('fileId', ParseUUIDPipe) fileId: string,
   ) {
     return this.files.complete(userId, folderId, fileId);
+  }
+
+  /**
+   * Download the PDF's Markdown report with embedded images.
+   * @param userId Signed-in user.
+   * @param folderId Containing folder.
+   * @param fileId Original PDF identifier.
+   */
+  @Get(':fileId/debug')
+  @Header('Cache-Control', 'private, no-store')
+  async debug(
+    @CurrentUserId() userId: string,
+    @Param('folderId', ParseUUIDPipe) folderId: string,
+    @Param('fileId', ParseUUIDPipe) fileId: string,
+  ) {
+    const { name, bytes } = await this.files.downloadDebug(
+      userId,
+      folderId,
+      fileId,
+    );
+    const encoded = encodeURIComponent(name).replace(/'/g, '%27');
+
+    return new StreamableFile(bytes, {
+      type: 'text/markdown; charset=utf-8',
+      disposition: `attachment; filename="file_debug.md"; filename*=UTF-8''${encoded}`,
+    });
+  }
+
+  /**
+   * Regenerate the PDF's extracted images and debug report.
+   * @param userId Signed-in user.
+   * @param folderId Containing folder.
+   * @param fileId Original PDF identifier.
+   */
+  @Post(':fileId/reprocess')
+  @HttpCode(204)
+  reprocess(
+    @CurrentUserId() userId: string,
+    @Param('folderId', ParseUUIDPipe) folderId: string,
+    @Param('fileId', ParseUUIDPipe) fileId: string,
+  ) {
+    return this.files.reprocess(userId, folderId, fileId);
   }
 
   /**

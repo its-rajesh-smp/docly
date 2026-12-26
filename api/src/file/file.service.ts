@@ -9,6 +9,7 @@ import { IngestionService } from '../ingestion/ingestion.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 import { FileRepository } from './file.repository.js';
+import { DebugService } from '../debug/debug.service.js';
 
 @Injectable()
 export class FileService {
@@ -17,6 +18,7 @@ export class FileService {
     private readonly s3: S3Service,
     private readonly folder: FolderService,
     private readonly ingestion: IngestionService,
+    private readonly debug: DebugService,
   ) {}
 
   /**
@@ -71,11 +73,68 @@ export class FileService {
 
     await this.s3.confirm(s3Key, file);
 
-    const bytes = await this.s3.read(s3Key);
-
-    this.ingestion.extractPdf(bytes);
+    if (file.contentType === 'application/pdf') {
+      await this.processPdf(s3Key, file.name);
+    }
 
     return this.repository.complete(userId, folderId, fileId);
+  }
+
+  /**
+   * Rebuild the debug output from the original S3 object.
+   * @param key Verified source object key.
+   * @param name Original display name.
+   */
+  private async processPdf(key: string, name: string) {
+    const bytes = await this.s3.read(key);
+    const { pages } = this.ingestion.extractPdf(bytes);
+
+    await this.debug.save(key, name, pages);
+  }
+
+  /**
+   * Check access and eligibility for both ingestion actions.
+   * @param userId Signed-in user.
+   * @param folderId Containing folder.
+   * @param fileId Original PDF identifier.
+   * @throws ConflictException for pending uploads and unsupported formats.
+   */
+  private async verifiedPdf(userId: string, folderId: string, fileId: string) {
+    const file = await this.findOrThrow(userId, folderId, fileId);
+
+    if (!file.uploadedAt) throw new ConflictException('Upload is pending');
+
+    if (file.contentType !== 'application/pdf') {
+      throw new ConflictException('Ingestion requires a PDF');
+    }
+
+    return file;
+  }
+
+  /**
+   * Download the most recent ingestion report.
+   * @param userId Signed-in user.
+   * @param folderId Containing folder.
+   * @param fileId Original PDF identifier.
+   */
+  async downloadDebug(userId: string, folderId: string, fileId: string) {
+    const file = await this.verifiedPdf(userId, folderId, fileId);
+    const name = file.name.replace(/\.pdf$/i, '') + '_debug.md';
+    const bytes = await this.debug.download(file.s3Key);
+
+    return { name, bytes };
+  }
+
+  /**
+   * Run extraction again without changing the upload timestamp.
+   * @param userId Signed-in user.
+   * @param folderId Containing folder.
+   * @param fileId Original PDF identifier.
+   */
+  async reprocess(userId: string, folderId: string, fileId: string) {
+    const file = await this.verifiedPdf(userId, folderId, fileId);
+
+    await this.processPdf(file.s3Key, file.name);
   }
 
   /**
@@ -113,6 +172,10 @@ export class FileService {
    */
   async remove(userId: string, folderId: string, fileId: string) {
     const file = await this.findOrThrow(userId, folderId, fileId);
+
+    if (file.contentType === 'application/pdf') {
+      await this.s3.removeArtifacts(file.s3Key);
+    }
 
     await this.s3.remove(file.s3Key);
 
