@@ -6,9 +6,16 @@ import { FileController } from './file.controller.js';
 import { FileService } from './file.service.js';
 import { FolderModule } from '../folder/folder.module.js';
 import { FileRepository } from './file.repository.js';
+import { IngestionModule } from '../ingestion/ingestion.module.js';
 
 @Module({
-  imports: [AuthModule, DatabaseModule, FolderModule, StorageModule],
+  imports: [
+    AuthModule,
+    DatabaseModule,
+    FolderModule,
+    StorageModule,
+    IngestionModule,
+  ],
   controllers: [FileController],
   providers: [FileRepository, FileService],
   exports: [FileService],

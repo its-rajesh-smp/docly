@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import { FolderService } from '../folder/folder.service.js';
+import { IngestionService } from '../ingestion/ingestion.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 import { FileRepository } from './file.repository.js';
@@ -15,6 +16,7 @@ export class FileService {
     private readonly repository: FileRepository,
     private readonly s3: S3Service,
     private readonly folder: FolderService,
+    private readonly ingestion: IngestionService,
   ) {}
 
   /**
@@ -68,6 +70,10 @@ export class FileService {
     if (file.uploadedAt) return file;
 
     await this.s3.confirm(s3Key, file);
+
+    const bytes = await this.s3.read(s3Key);
+
+    this.ingestion.extractPdf(bytes);
 
     return this.repository.complete(userId, folderId, fileId);
   }

@@ -69,6 +69,21 @@ export class S3Repository {
   }
 
   /**
+   * Fetches object bytes for server-side processing.
+   * @param key Verified S3 object key.
+   * @throws When S3 fails to return a readable object.
+   */
+  async read(key: string) {
+    const result = await this.client.send(
+      new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+    );
+
+    if (!result.Body) throw new Error('Missing S3 response body');
+
+    return result.Body.transformToByteArray();
+  }
+
+  /**
    * Signs a GET that serves the object as an attachment with the supplied filename.
    * @param key S3 object key for the file.
    * @param name Filename suggested to the browser.

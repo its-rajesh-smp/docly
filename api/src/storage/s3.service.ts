@@ -65,6 +65,15 @@ export class S3Service {
   }
 
   /**
+   * Reads a verified upload for processing in the API.
+   * @param key S3 object key for the file.
+   * @throws ServiceUnavailableException if S3 cannot return the object.
+   */
+  read(key: string) {
+    return this.run(() => this.repository.read(key));
+  }
+
+  /**
    * Returns a signed attachment URL and its lifetime in seconds.
    * @param key S3 object key for the file.
    * @param name Filename suggested to the browser.
