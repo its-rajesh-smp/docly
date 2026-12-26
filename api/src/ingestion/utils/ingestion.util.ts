@@ -55,7 +55,7 @@ export function extractTables(page: Page): ExtractedPage['tables'] {
 /**
  * Find matching structure tags through nested sections and row groups.
  * @param blocks Current level of the MuPDF structure tree.
- * @param tag Standard PDF structure tag to collect.
+ * @param tag Standard PDF structure tag to collect. The tag tells the function which elements to collect.
  */
 function descendants(blocks: Block[], tag: string): Block[] {
   const matches: Block[] = [];

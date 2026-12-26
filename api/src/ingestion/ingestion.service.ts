@@ -1,10 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import mupdf, { type Page, type Pixmap, type StructuredText } from 'mupdf';
 import type { ExtractedPage } from './ingestion.types.js';
+import { ImageProcessingService } from './image-processing.service.js';
 import { extractTables } from './utils/ingestion.util.js';
 
 @Injectable()
 export class IngestionService {
+  constructor(private readonly imageProcessing: ImageProcessingService) {}
+
   /**
    * Extract a PDF sequentially without storage or database side effects.
    * @param bytes Original PDF contents.
@@ -36,6 +39,8 @@ export class IngestionService {
           page.destroy();
         }
       }
+
+      this.imageProcessing.process(pages);
 
       return { pageCount, pages };
     } finally {

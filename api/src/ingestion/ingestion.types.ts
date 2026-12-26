@@ -28,7 +28,9 @@ export interface ExtractedPage {
     bounds: Rect;
     width: number;
     height: number;
-    pngBase64?: string;
+    pngBase64: string;
+    hash?: string;
+    status?: 'candidate' | 'duplicate' | 'filtered';
   }[];
   vectors: {
     bounds: Rect;
