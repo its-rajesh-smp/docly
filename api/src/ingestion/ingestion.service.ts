@@ -30,7 +30,11 @@ export class IngestionService {
 
     await this.db.$transaction(
       async (tx) => {
-        const stored = await this.documentPages.replace(fileId, pages, tx);
+        const stored = await this.documentPages.deleteExistingAndCreate(
+          fileId,
+          pages,
+          tx,
+        );
 
         await this.documentImages.sync(fileId, images, tx);
         await this.tableRows.save(stored, tx);

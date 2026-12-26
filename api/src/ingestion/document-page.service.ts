@@ -9,13 +9,13 @@ export class DocumentPageService {
   constructor(private readonly repository: DocumentPageRepository) {}
 
   /**
-   * Replace page metadata without duplicating image bytes or table values.
+   * Save all extracted pages, replacing any previous extraction for this file.
    * @param fileId Original file ID.
    * @param pages Extracted pages in document order.
    * @param tx Transaction shared by the extraction.
    * @returns Page IDs paired with the source tables for row insertion.
    */
-  async replace(
+  async deleteExistingAndCreate(
     fileId: string,
     pages: ExtractedPage[],
     tx: Prisma.TransactionClient,
@@ -53,7 +53,7 @@ export class DocumentPageService {
       };
     });
 
-    await this.repository.replace(fileId, records, tx);
+    await this.repository.deleteExistingAndCreate(fileId, records, tx);
 
     return records.map(({ id }, index) => ({
       pageId: id,
