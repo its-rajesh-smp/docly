@@ -19,6 +19,37 @@ export class FileRepository {
   constructor(private readonly db: PrismaService) {}
 
   /**
+   * Read only the extraction fields displayed by the preview.
+   * @param fileId ID of the verified PDF owned by the caller.
+   */
+  previewPages(fileId: string) {
+    return this.db.documentPage.findMany({
+      where: { fileId },
+      orderBy: { pageNumber: 'asc' },
+      select: {
+        pageNumber: true,
+        text: true,
+        images: true,
+        tableRows: {
+          orderBy: [{ tableIndex: 'asc' }, { rowNumber: 'asc' }],
+          select: { tableIndex: true, data: true },
+        },
+      },
+    });
+  }
+
+  /**
+   * Load the stored assets used to sign image previews once per digest.
+   * @param fileId ID of the verified PDF owned by the caller.
+   */
+  previewImages(fileId: string) {
+    return this.db.documentImage.findMany({
+      where: { fileId },
+      select: { hash: true, width: true, height: true, s3Key: true },
+    });
+  }
+
+  /**
    * Reserves the name using the folder's case-insensitive unique index.
    * @param data Pending upload metadata and storage key.
    */

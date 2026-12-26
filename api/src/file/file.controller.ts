@@ -9,7 +9,6 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
-  StreamableFile,
   UseFilters,
   UseGuards,
 } from '@nestjs/common';
@@ -23,6 +22,22 @@ import { FileService } from './file.service.js';
 @UseGuards(JwtGuard)
 export class FileController {
   constructor(private readonly files: FileService) {}
+
+  /**
+   * Load the saved extraction for the preview tabs.
+   * @param userId Signed-in user.
+   * @param folderId Containing folder.
+   * @param fileId Original PDF identifier.
+   */
+  @Get(':fileId/preview')
+  @Header('Cache-Control', 'private, no-store')
+  preview(
+    @CurrentUserId() userId: string,
+    @Param('folderId', ParseUUIDPipe) folderId: string,
+    @Param('fileId', ParseUUIDPipe) fileId: string,
+  ) {
+    return this.files.preview(userId, folderId, fileId);
+  }
 
   /**
    * Request an S3 PUT URL for a new file.
@@ -70,29 +85,19 @@ export class FileController {
   }
 
   /**
-   * Download the PDF's Markdown report with embedded images.
+   * Request a signed download URL for the self-contained Markdown report.
    * @param userId Signed-in user.
    * @param folderId Containing folder.
    * @param fileId Original PDF identifier.
    */
   @Get(':fileId/debug')
   @Header('Cache-Control', 'private, no-store')
-  async debug(
+  debug(
     @CurrentUserId() userId: string,
     @Param('folderId', ParseUUIDPipe) folderId: string,
     @Param('fileId', ParseUUIDPipe) fileId: string,
   ) {
-    const { name, bytes } = await this.files.downloadDebug(
-      userId,
-      folderId,
-      fileId,
-    );
-    const encoded = encodeURIComponent(name).replace(/'/g, '%27');
-
-    return new StreamableFile(bytes, {
-      type: 'text/markdown; charset=utf-8',
-      disposition: `attachment; filename="file_debug.md"; filename*=UTF-8''${encoded}`,
-    });
+    return this.files.downloadDebug(userId, folderId, fileId);
   }
 
   /**

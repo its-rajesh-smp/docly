@@ -45,7 +45,11 @@ export function useFiles(folderId: string) {
   const action = useMutation({
     mutationFn: async ({ file, kind }: { file: DriveFile; kind: FileAction }) => {
       if (kind === "debug") return downloadDebug(folderId, file)
-      if (kind === "reprocess") return reprocess(folderId, file.id)
+      if (kind === "reprocess") {
+        await reprocess(folderId, file.id)
+        client.removeQueries({ queryKey: ["preview", folderId, file.id] })
+        return
+      }
       if (kind === "download") return download(folderId, file.id)
 
       await complete(folderId, file.id)

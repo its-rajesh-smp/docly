@@ -1,18 +1,23 @@
 import { FileText, Download, RefreshCw, LoaderCircle } from "lucide-react"
 import { ItemMenu } from "@/components/ui/ItemMenu"
+import { useNavigate } from "react-router-dom"
 import type { DriveFile, FileAction } from "../../types/file"
 interface Props {
+  folderId: string
   files: DriveFile[]
   select: (file: DriveFile, deleting: boolean) => void
   act: (file: DriveFile, action: FileAction) => void
   active?: string
 }
-export function DocumentList({ files, select, act, active }: Props) {
+export function DocumentList({ folderId, files, select, act, active }: Props) {
+  const navigate = useNavigate()
+
   return (
     <ul className="mt-2 divide-y">
       {files.map((file) => {
         const label = file.uploadedAt ? "Download" : "Verify"
-        const canInspect = file.uploadedAt && file.contentType === "application/pdf"
+        const canInspect =
+          file.uploadedAt && file.contentType === "application/pdf"
         const Icon =
           active === file.id
             ? LoaderCircle
@@ -51,10 +56,24 @@ export function DocumentList({ files, select, act, active }: Props) {
               name={file.name}
               editLabel="Rename"
               disabled={!!active}
-              extraActions={canInspect ? [
-                { label: "Debug", run: () => act(file, "debug") },
-                { label: "Re-Process", run: () => act(file, "reprocess") },
-              ] : []}
+              extraActions={
+                canInspect
+                  ? [
+                      {
+                        label: "Preview",
+                        run: () =>
+                          navigate(
+                            `/folders/${folderId}/files/${file.id}/preview`,
+                          ),
+                      },
+                      { label: "Debug", run: () => act(file, "debug") },
+                      {
+                        label: "Re-Process",
+                        run: () => act(file, "reprocess"),
+                      },
+                    ]
+                  : []
+              }
               onSelect={(action) => select(file, action === "delete")}
             />
           </li>

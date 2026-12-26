@@ -29,6 +29,13 @@ export const router = createBrowserRouter([
             }),
           },
           {
+            path: "folders/:id/files/:fileId/preview",
+            lazy: async () => ({
+              Component: (await import("@/pages/preview/PreviewPage"))
+                .PreviewPage,
+            }),
+          },
+          {
             path: "folders/:id",
             lazy: async () => ({
               Component: (await import("@/pages/workspace/WorkspacePage"))

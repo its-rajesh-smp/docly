@@ -9,6 +9,7 @@ import { IngestionService } from '../ingestion/ingestion.service.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 import { FileRepository } from './file.repository.js';
+import { buildPreviewPages } from './utils/file.util.js';
 import { DebugService } from '../debug/debug.service.js';
 
 @Injectable()
@@ -114,7 +115,51 @@ export class FileService {
   }
 
   /**
-   * Download the most recent ingestion report.
+   * Return ordered page text, visible image placements and table cells.
+   * @param userId Signed-in user.
+   * @param folderId Containing folder.
+   * @param fileId Original PDF identifier.
+   */
+  async preview(userId: string, folderId: string, fileId: string) {
+    const file = await this.verifiedPdf(userId, folderId, fileId);
+
+    const [records, byHash, pdf] = await Promise.all([
+      this.repository.previewPages(fileId),
+      this.signedPreviewImages(fileId),
+      this.s3.preview(file.s3Key),
+    ]);
+
+    const pages = buildPreviewPages(records, byHash);
+
+    return {
+      name: file.name,
+      pdfUrl: pdf.url,
+      expiresIn: pdf.expiresIn,
+      pages,
+    };
+  }
+
+  /**
+   * Sign each stored image once, including images placed on multiple pages.
+   * @param fileId ID of the verified PDF owned by the caller.
+   * @returns Preview images indexed by their SHA-256 digest.
+   */
+  private async signedPreviewImages(fileId: string) {
+    const assets = await this.repository.previewImages(fileId);
+
+    const signed = await Promise.all(
+      assets.map(async ({ s3Key, ...image }) => {
+        const { url } = await this.s3.preview(s3Key);
+
+        return { ...image, url };
+      }),
+    );
+
+    return new Map(signed.map((image) => [image.hash, image]));
+  }
+
+  /**
+   * Sign the most recent ingestion report for download.
    * @param userId Signed-in user.
    * @param folderId Containing folder.
    * @param fileId Original PDF identifier.
@@ -122,9 +167,8 @@ export class FileService {
   async downloadDebug(userId: string, folderId: string, fileId: string) {
     const file = await this.verifiedPdf(userId, folderId, fileId);
     const name = file.name.replace(/\.pdf$/i, '') + '_debug.md';
-    const bytes = await this.debug.download(file.s3Key);
 
-    return { name, bytes };
+    return this.debug.download(file.s3Key, name);
   }
 
   /**

@@ -62,7 +62,7 @@ function renderText(page: ExtractedPage) {
 }
 
 /**
- * Format readable page contents and point image references at sibling S3 assets.
+ * Embed a resized copy of each unique PNG so the report stays readable offline.
  * @param name Original PDF display name.
  * @param pages Extracted pages in source order.
  */
@@ -85,7 +85,9 @@ export function renderReport(name: string, pages: ExtractedPage[]) {
       );
 
       if (image.status === 'candidate') {
-        references.push(`[img-${image.hash}]: images/${image.hash}.png`);
+        const png = reportImage(Buffer.from(image.pngBase64, 'base64'));
+
+        references.push(`[img-${image.hash}]: data:image/png;base64,${png}`);
       }
     }
   }
@@ -94,8 +96,8 @@ export function renderReport(name: string, pages: ExtractedPage[]) {
 }
 
 /**
- * Resize only the downloaded copy since standard Markdown lacks image sizing.
- * @param bytes Full-resolution PNG from S3.
+ * Resize only the report copy since standard Markdown lacks image sizing.
+ * @param bytes Full-resolution PNG.
  * @returns Base64 PNG at its original aspect ratio.
  */
 export function reportImage(bytes: Uint8Array) {

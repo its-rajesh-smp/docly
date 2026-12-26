@@ -91,6 +91,7 @@ export function DocumentsPanel({
         </>
       )}
       <DocumentList
+        folderId={folder.id}
         files={visibleFiles}
         active={action.isPending ? action.variables.file.id : undefined}
         act={(file, kind) => {

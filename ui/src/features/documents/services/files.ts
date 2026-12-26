@@ -11,30 +11,17 @@ export async function reprocess(folderId: string, fileId: string) {
 }
 
 export async function downloadDebug(folderId: string, file: DriveFile) {
-  const token = store.getState().token
-  const { data } = await api.get<Blob>(
-    `/folders/${folderId}/files/${file.id}/debug`,
-    { responseType: "blob", timeout: 300000 },
-  ).catch((error: unknown) => {
-    if (axios.isAxiosError(error) && error.response?.status === 404) {
-      throw new Error("Report unavailable. Use Re-Process to generate it.")
-    }
-    throw error
-  })
-  if (token !== store.getState().token) return
-
-  const link = document.createElement("a")
-  const url = URL.createObjectURL(data)
-  link.href = url
-  link.download = file.name.replace(/\.pdf$/i, "") + "_debug.md"
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  await download(folderId, file.id, "debug")
 }
 
 export async function complete(folderId: string, fileId: string) {
-  await api.post("/folders/" + folderId + "/files/" + fileId + "/complete", undefined, {
-    timeout: 300000,
-  })
+  await api.post(
+    "/folders/" + folderId + "/files/" + fileId + "/complete",
+    undefined,
+    {
+      timeout: 300000,
+    },
+  )
 }
 export async function upload(
   folderId: string,
@@ -71,10 +58,18 @@ export async function upload(
     )
   }
 }
-export async function download(folderId: string, fileId: string) {
+export async function download(
+  folderId: string,
+  fileId: string,
+  action: "download-url" | "debug" = "download-url",
+) {
+  const token = store.getState().token
   const { data } = await api.get<{ url: string }>(
-    "/folders/" + folderId + "/files/" + fileId + "/download-url",
+    `/folders/${folderId}/files/${fileId}/${action}`,
+    { timeout: 120000 },
   )
+  if (token !== store.getState().token) return
+
   const link = document.createElement("a")
   link.href = data.url
   link.rel = "noreferrer"

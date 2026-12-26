@@ -66,7 +66,12 @@ export class S3Repository {
     const result = await this.client.send(
       new HeadObjectCommand({ Bucket: this.bucket, Key: key }),
     );
-    return { size: result.ContentLength, contentType: result.ContentType };
+    return {
+      size: result.ContentLength,
+      contentType: result.ContentType,
+      metadata: result.Metadata,
+      etag: result.ETag,
+    };
   }
 
   /**
@@ -89,14 +94,22 @@ export class S3Repository {
    * @param key Destination object key.
    * @param body Generated file contents.
    * @param contentType MIME type of the artifact.
+   * @param options Optional object metadata and conditional write guard.
    */
-  async write(key: string, body: Uint8Array, contentType: string) {
+  async write(
+    key: string,
+    body: Uint8Array,
+    contentType: string,
+    options?: { metadata?: Record<string, string>; ifMatch?: string },
+  ) {
     await this.client.send(
       new PutObjectCommand({
         Bucket: this.bucket,
         Key: key,
         Body: body,
         ContentType: contentType,
+        Metadata: options?.metadata,
+        IfMatch: options?.ifMatch,
       }),
     );
   }
@@ -130,17 +143,21 @@ export class S3Repository {
   }
 
   /**
-   * Signs a GET that serves the object as an attachment with the supplied filename.
+   * Sign a GET for inline viewing or a named attachment.
    * @param key S3 object key for the file.
-   * @param name Filename suggested to the browser.
+   * @param name Attachment filename, omitted for inline previews.
    * @param expiresIn URL lifetime in seconds.
    */
-  signDownload(key: string, name: string, expiresIn: number) {
-    const encoded = encodeURIComponent(name).replace(/'/g, '%27');
+  signDownload(key: string, name: string | undefined, expiresIn: number) {
+    const disposition = name
+      ? "attachment; filename*=UTF-8''" +
+        encodeURIComponent(name).replace(/'/g, '%27')
+      : 'inline';
+
     const command = new GetObjectCommand({
       Bucket: this.bucket,
       Key: key,
-      ResponseContentDisposition: "attachment; filename*=UTF-8''" + encoded,
+      ResponseContentDisposition: disposition,
     });
     return getSignedUrl(this.client, command, { expiresIn });
   }

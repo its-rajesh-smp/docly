@@ -16,20 +16,49 @@ export class DebugService {
   async save(key: string, name: string, pages: ExtractedPage[]) {
     const markdown = renderReport(name, pages);
 
-    await this.s3.write(
-      `${key}/file_debug.md`,
+    await this.publish(`${key}/file_debug.md`, markdown);
+  }
+
+  /**
+   * Mark self-contained reports so later downloads require only a HEAD and signing.
+   * @param reportKey Markdown object key.
+   * @param markdown Portable report text.
+   * @param ifMatch Original ETag when upgrading a legacy report.
+   */
+  private publish(reportKey: string, markdown: string, ifMatch?: string) {
+    return this.s3.write(
+      reportKey,
       Buffer.from(markdown),
       'text/markdown; charset=utf-8',
+      { metadata: { 'report-version': '2' }, ifMatch },
     );
   }
 
   /**
-   * Embed each private S3 image once so the download works without expiring URLs.
+   * Sign a report and upgrade older relative image links once if needed.
    * @param key Owned PDF object key.
-   * @returns Self-contained UTF-8 Markdown.
+   * @param name Download filename.
    */
-  async download(key: string) {
-    const bytes = await this.s3.read(`${key}/file_debug.md`);
+  async download(key: string, name: string) {
+    const reportKey = `${key}/file_debug.md`;
+    const { metadata, etag } = await this.s3.artifactMetadata(reportKey);
+
+    if (!metadata?.['report-version']) {
+      const markdown = await this.embedLegacyImages(key, reportKey);
+
+      await this.publish(reportKey, markdown, etag);
+    }
+
+    return this.s3.download(reportKey, name);
+  }
+
+  /**
+   * Convert legacy reports using only images under this file's prefix.
+   * @param key Owned PDF object key.
+   * @param reportKey Legacy Markdown object key.
+   */
+  private async embedLegacyImages(key: string, reportKey: string) {
+    const bytes = await this.s3.read(reportKey);
     const markdown = new TextDecoder().decode(bytes);
 
     // Resolve only generated image definitions within this PDF's prefix.
@@ -48,6 +77,6 @@ export class DebugService {
 
     parts.push(markdown.slice(offset));
 
-    return Buffer.from(parts.join(''));
+    return parts.join('');
   }
 }

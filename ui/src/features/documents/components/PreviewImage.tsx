@@ -1,0 +1,82 @@
+import { useState } from "react"
+import { Dialog } from "radix-ui"
+import { Expand, X } from "lucide-react"
+import { RequestError } from "@/components/ui/RequestError"
+
+interface Props {
+  url: string
+  label: string
+  width: number
+  height: number
+  refresh: () => void
+  expiresAt: number
+}
+
+export function PreviewImage({
+  url,
+  label,
+  width,
+  height,
+  refresh,
+  expiresAt,
+}: Props) {
+  const [failed, setFailed] = useState(false)
+
+  function handleError() {
+    setFailed(true)
+    if (Date.now() >= expiresAt) refresh()
+  }
+
+  return (
+    <div className="mt-2 min-h-32">
+      {failed ? (
+        <RequestError
+          error={new Error("Could not load this image.")}
+          retry={refresh}
+        />
+      ) : (
+        <Dialog.Root>
+          <Dialog.Trigger
+            className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border bg-white p-2"
+            aria-label={"Expand " + label}
+          >
+            <img
+              className="mx-auto max-h-80 object-contain"
+              src={url}
+              loading="lazy"
+              width={width}
+              height={height}
+              referrerPolicy="no-referrer"
+              onError={handleError}
+              alt={label}
+            />
+            <Expand className="absolute top-2 right-2 size-8 rounded-md border bg-background p-2 opacity-70 group-hover:opacity-100" />
+          </Dialog.Trigger>
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-40 bg-black/75" />
+            <Dialog.Content
+              aria-describedby={undefined}
+              className="fixed top-1/2 left-1/2 z-50 max-h-[95dvh] w-fit max-w-[96vw] -translate-1/2 overflow-auto rounded-xl bg-background p-4"
+            >
+              <div className="mb-3 flex items-center justify-between gap-6">
+                <Dialog.Title className="text-sm font-medium">
+                  {label}
+                </Dialog.Title>
+                <Dialog.Close aria-label="Close image">
+                  <X size={18} />
+                </Dialog.Close>
+              </div>
+              <img
+                src={url}
+                referrerPolicy="no-referrer"
+                onError={handleError}
+                alt={label}
+                className="max-h-[80dvh] max-w-[88vw] bg-white object-contain"
+              />
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      )}
+    </div>
+  )
+}
