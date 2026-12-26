@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, Minus, Plus, FileText } from "lucide-react"
 import {
   getDocument,
@@ -25,8 +25,34 @@ export function PdfViewer({ url, page, go, refresh }: Props) {
   const [pdf, setPdf] = useState<PDFDocumentProxy>()
   const [error, setError] = useState<unknown>()
   const [zoom, setZoom] = useState(100)
+  const [fitWidth, setFitWidth] = useState(false)
   const viewport = useRef<HTMLDivElement>(null)
-  const canvas = useRef<HTMLCanvasElement>(null)
+  const visiblePage = useRef(page)
+  const viewportSize = useRef({ width: 0, height: 0 })
+
+  function changeZoom(value: number) {
+    setFitWidth(false)
+    setZoom(value)
+  }
+
+  function stepZoom(direction: 1 | -1) {
+    const container = viewport.current
+    const slot = container?.children[page - 1]
+    const canvas = slot?.querySelector("canvas")
+    if (!fitWidth || !container || !slot || !canvas) {
+      changeZoom(zoom + direction * 25)
+      return
+    }
+
+    // Start from the displayed scale so zooming in from Fit width never shrinks the page.
+    const padding = parseFloat(getComputedStyle(slot).paddingTop) * 2
+    const fitHeight = Math.max(1, container.clientHeight - padding)
+    const percent = Math.max(100, (canvas.clientHeight / fitHeight) * 100)
+    const step =
+      direction > 0 ? Math.floor(percent / 25) + 1 : Math.ceil(percent / 25) - 1
+    if (direction > 0 && step > 10) return
+    changeZoom(Math.min(250, step * 25))
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -56,38 +82,61 @@ export function PdfViewer({ url, page, go, refresh }: Props) {
     }
   }, [url])
 
-  useEffect(() => {
-    const node = canvas.current
+  // Only explicit navigation should reposition the viewport. Scrolling updates
+  // the same page number without snapping the reader back to the page top.
+  useLayoutEffect(() => {
     const container = viewport.current
-    if (!node || !container || !pdf) return
+    if (!pdf || !container) return
 
-    let cancelled = false
-    let render: RenderTask | undefined
-    container.scrollTo(0, 0)
-
-    async function draw(doc: PDFDocumentProxy, target: HTMLCanvasElement) {
-      const source = await doc.getPage(page)
-      if (cancelled) return
-      const original = source.getViewport({ scale: 1 })
-      const scale = Math.min(
-        (2 * zoom) / 100,
-        4096 / Math.max(original.width, original.height),
-      )
-      const view = source.getViewport({ scale })
-      target.width = Math.ceil(view.width)
-      target.height = Math.ceil(view.height)
-      render = source.render({ canvas: target, viewport: view })
-      await render.promise
+    function align() {
+      if (!container) return
+      const target = container.children[visiblePage.current - 1]
+      if (!(target instanceof HTMLElement)) return
+      viewportSize.current = {
+        width: container.clientWidth,
+        height: container.clientHeight,
+      }
+      container.scrollTo(0, target.offsetTop)
     }
 
-    draw(pdf, node).catch((err) => {
-      if (!cancelled) setError(err)
-    })
-    return () => {
-      cancelled = true
-      render?.cancel()
+    align()
+    const observer = new ResizeObserver(align)
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [pdf, zoom, fitWidth])
+
+  useLayoutEffect(() => {
+    if (visiblePage.current === page) return
+    visiblePage.current = page
+    const container = viewport.current
+    const target = container?.children[page - 1]
+    if (container && target instanceof HTMLElement) {
+      container.scrollTo(0, target.offsetTop)
     }
-  }, [pdf, page, zoom])
+  }, [page])
+
+  function trackPage() {
+    const container = viewport.current
+    if (!pdf || !container || error) return
+    // Resizing can fire a scroll event before the observer realigns the pages.
+    const { width, height } = viewportSize.current
+    if (height !== container.clientHeight || width !== container.clientWidth)
+      return
+    const center = container.scrollTop + container.clientHeight / 2
+    // Fit width allows portrait and landscape pages to have different heights.
+    let current = 1
+    let last = pdf.numPages
+    while (current < last) {
+      const middle = Math.ceil((current + last) / 2)
+      const slot = container.children[middle - 1] as HTMLElement
+      if (slot.offsetTop <= center) current = middle
+      else last = middle - 1
+    }
+    if (current === visiblePage.current) return
+
+    visiblePage.current = current
+    go(current)
+  }
 
   return (
     <section
@@ -145,22 +194,34 @@ export function PdfViewer({ url, page, go, refresh }: Props) {
           <button
             className={control}
             disabled={zoom <= 50}
-            onClick={() => setZoom(zoom - 25)}
+            onClick={() => stepZoom(-1)}
             aria-label="Zoom out"
           >
             <Minus size={15} />
           </button>
-          <button
-            title="Fit full page"
-            className="w-12 tabular-nums"
-            onClick={() => setZoom(100)}
+          <select
+            aria-label="PDF zoom"
+            className="w-21 cursor-pointer rounded-md bg-background px-1 py-1.5 text-xs tabular-nums hover:bg-muted"
+            value={fitWidth ? "width" : zoom}
+            onChange={(event) => {
+              const value = event.target.value
+              if (value === "width") {
+                setZoom(100)
+                setFitWidth(true)
+              } else changeZoom(Number(value))
+            }}
           >
-            {zoom}%
-          </button>
+            <option value="width">Fit width</option>
+            {[50, 75, 100, 125, 150, 175, 200, 225, 250].map((value) => (
+              <option key={value} value={value}>
+                {value === 100 ? "Fit page" : value + "%"}
+              </option>
+            ))}
+          </select>
           <button
             className={control}
             disabled={zoom >= 250}
-            onClick={() => setZoom(zoom + 25)}
+            onClick={() => stepZoom(1)}
             aria-label="Zoom in"
           >
             <Plus size={15} />
@@ -169,20 +230,44 @@ export function PdfViewer({ url, page, go, refresh }: Props) {
       </div>
       <div
         ref={viewport}
-        className="min-h-0 flex-1 overflow-auto bg-muted p-3 md:p-4"
+        tabIndex={0}
+        aria-label="Scrollable PDF pages"
+        onScroll={trackPage}
+        className="relative min-h-0 flex-1 overflow-auto overscroll-contain bg-muted [overflow-anchor:none] [scrollbar-width:thin]"
       >
         {error ? (
           <RequestError error={error} retry={refresh} />
         ) : pdf ? (
-          <div className="flex h-full w-full">
-            <canvas
-              key={page}
-              ref={canvas}
-              aria-label={`PDF page ${page}`}
-              className="m-auto block flex-none bg-white shadow-md"
-              style={{ maxWidth: zoom + "%", maxHeight: zoom + "%" }}
-            />
-          </div>
+          Array.from({ length: pdf.numPages }, (_, index) => {
+            const number = index + 1
+            return (
+              <div
+                key={number}
+                className="flex min-h-full w-full p-3 md:p-4"
+                style={{
+                  height: fitWidth ? "auto" : Math.max(100, zoom) + "%",
+                }}
+              >
+                <div
+                  className={
+                    fitWidth
+                      ? "my-auto w-full [aspect-ratio:var(--page-ratio,1/1.414)]"
+                      : "flex h-full w-full"
+                  }
+                >
+                  {Math.abs(number - page) <= 1 && (
+                    <PdfPage
+                      pdf={pdf}
+                      page={number}
+                      zoom={zoom}
+                      fitWidth={fitWidth}
+                      onError={setError}
+                    />
+                  )}
+                </div>
+              </div>
+            )
+          })
         ) : (
           <p
             role="status"
@@ -193,5 +278,82 @@ export function PdfViewer({ url, page, go, refresh }: Props) {
         )}
       </div>
     </section>
+  )
+}
+
+// Keep only the current page and its neighbors rendered for long PDFs.
+function PdfPage({
+  pdf,
+  page,
+  zoom,
+  fitWidth,
+  onError,
+}: {
+  pdf: PDFDocumentProxy
+  page: number
+  zoom: number
+  fitWidth: boolean
+  onError: (error: unknown) => void
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const node = canvas.current
+    if (!node) return
+
+    let cancelled = false
+    let render: RenderTask | undefined
+
+    async function draw(target: HTMLCanvasElement) {
+      const source = await pdf.getPage(page)
+      if (cancelled) return
+      const original = source.getViewport({ scale: 1 })
+      // Retain each page's proportions when its canvas is virtualized away.
+      const wrapper = target.parentElement
+      const slot = wrapper?.parentElement
+      const scroller = slot?.parentElement
+      const previousHeight = slot?.offsetHeight ?? 0
+      wrapper?.style.setProperty(
+        "--page-ratio",
+        String(original.width / original.height),
+      )
+      if (
+        slot &&
+        scroller &&
+        slot.offsetTop + previousHeight <= scroller.scrollTop + 1
+      ) {
+        scroller.scrollTop += slot.offsetHeight - previousHeight
+      }
+      const scale = Math.min(
+        (2 * zoom) / 100,
+        4096 / Math.max(original.width, original.height),
+      )
+      const view = source.getViewport({ scale })
+      target.width = Math.ceil(view.width)
+      target.height = Math.ceil(view.height)
+      render = source.render({ canvas: target, viewport: view })
+      await render.promise
+    }
+
+    draw(node).catch((err) => {
+      if (!cancelled) onError(err)
+    })
+    return () => {
+      cancelled = true
+      render?.cancel()
+    }
+  }, [pdf, page, zoom, onError])
+
+  return (
+    <canvas
+      ref={canvas}
+      aria-label={`PDF page ${page}`}
+      className="m-auto block flex-none bg-white shadow-md"
+      style={
+        fitWidth
+          ? { width: "100%", height: "auto" }
+          : { maxWidth: zoom + "%", maxHeight: Math.min(100, zoom) + "%" }
+      }
+    />
   )
 }
