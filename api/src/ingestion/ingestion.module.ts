@@ -15,6 +15,7 @@ import { DocumentTableRowService } from './document-table-row.service.js';
 import { ImageProcessingService } from './image-processing.service.js';
 import { ImageChunkingService } from './image-chunking.service.js';
 import { IngestionService } from './ingestion.service.js';
+import { TableAnalysisService } from './table-analysis.service.js';
 import { VectorImageService } from './vector-image.service.js';
 
 @Module({
@@ -31,6 +32,7 @@ import { VectorImageService } from './vector-image.service.js';
     DocumentTableRowService,
     ImageProcessingService,
     ImageChunkingService,
+    TableAnalysisService,
     VectorImageService,
     IngestionService,
   ],

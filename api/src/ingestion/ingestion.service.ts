@@ -9,6 +9,7 @@ import mupdf, { type Page, type Pixmap, type StructuredText } from 'mupdf';
 import type { ExtractedPage } from './ingestion.types.js';
 import { ImageProcessingService } from './image-processing.service.js';
 import { ImageChunkingService } from './image-chunking.service.js';
+import { TableAnalysisService } from './table-analysis.service.js';
 import { VectorImageService } from './vector-image.service.js';
 import { extractTables } from './utils/ingestion.util.js';
 
@@ -24,10 +25,11 @@ export class IngestionService {
     private readonly textChunking: TextChunkingService,
     private readonly documentEmbeddings: DocumentEmbeddingService,
     private readonly imageChunking: ImageChunkingService,
+    private readonly tableAnalysis: TableAnalysisService,
   ) {}
 
   /**
-   * Save the PDF and its text, then add image descriptions before embedding both.
+   * Save the PDF, embed text and image descriptions, then summarize the tables.
    * This keeps network calls to Gemini outside the database transaction.
    * @param fileId Original file ID.
    * @param key Verified PDF object key.
@@ -38,7 +40,7 @@ export class IngestionService {
     const chunks = this.textChunking.chunk(pages);
     const images = await this.documentImages.upload(fileId, key, pages);
 
-    const { textRecords, firstPageId } = await this.db.$transaction(
+    const { textRecords, pageIds } = await this.db.$transaction(
       async (tx) => {
         const stored = await this.documentPages.deleteExistingAndCreate(
           fileId,
@@ -55,12 +57,13 @@ export class IngestionService {
           tx,
         );
 
-        return { textRecords, firstPageId: stored[0]?.pageId };
+        return { textRecords, pageIds: stored.map(({ pageId }) => pageId) };
       },
       { timeout: 30000 },
     );
 
     const records: { id: string; content: string }[] = [...textRecords];
+    const firstPageId = pageIds[0];
 
     if (images.length && firstPageId) {
       const analyzed = await this.documentImages.analyze(fileId, pages);
@@ -76,6 +79,8 @@ export class IngestionService {
     }
 
     await this.documentEmbeddings.generate(records);
+
+    await this.tableAnalysis.analyze(pages, pageIds);
   }
 
   /**

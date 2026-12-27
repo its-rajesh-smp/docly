@@ -6,6 +6,7 @@ import type { Env } from '../config/env.js';
 
 @Injectable()
 export class LlmService {
+  readonly languageModel?: LanguageModel;
   readonly visionModel?: LanguageModel;
   readonly embeddingModel?: Exclude<EmbeddingModel, string>;
 
@@ -15,9 +16,11 @@ export class LlmService {
     if (!apiKey) return;
 
     const google = createGoogleGenerativeAI({ apiKey });
-    const modelId = config.get('GEMINI_VISION_MODEL', { infer: true });
+    const languageModelId = config.get('GEMINI_LANGUAGE_MODEL', { infer: true });
+    const visionModelId = config.get('GEMINI_VISION_MODEL', { infer: true });
 
-    this.visionModel = google(modelId);
+    this.languageModel = google(languageModelId);
+    this.visionModel = google(visionModelId);
     this.embeddingModel = google.embeddingModel('gemini-embedding-2');
   }
 }

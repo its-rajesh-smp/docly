@@ -9,6 +9,23 @@ export class DocumentPageService {
   constructor(private readonly repository: DocumentPageRepository) {}
 
   /**
+   * Save Gemini's suggestions alongside the table positions without changing any cells.
+   * @param pageId ID of the page from this extraction.
+   * @param page Page containing the analyzed tables.
+   */
+  saveTableAnalysis(pageId: string, page: ExtractedPage) {
+    return this.repository.saveTableAnalysis(pageId, this.tableMetadata(page));
+  }
+
+  /**
+   * Keep the original rows in document_table_rows and store the remaining fields on the page.
+   * @param page Page whose tables are being saved.
+   */
+  private tableMetadata(page: ExtractedPage) {
+    return page.tables.map(({ rows: _rows, ...metadata }) => metadata);
+  }
+
+  /**
    * Save all extracted pages, replacing any previous extraction for this file.
    * @param fileId Original file ID.
    * @param pages Extracted pages in document order.
@@ -32,22 +49,6 @@ export class DocumentPageService {
         }),
       );
 
-      const tables = page.tables.map(
-        ({
-          extractionMethod,
-          bounds,
-          columnBoundaries,
-          rowBoundaries,
-          cellBounds,
-        }) => ({
-          extractionMethod,
-          bounds,
-          columnBoundaries,
-          rowBoundaries,
-          cellBounds,
-        }),
-      );
-
       return {
         id: randomUUID(),
         fileId,
@@ -57,7 +58,7 @@ export class DocumentPageService {
         textBlocks: page.textBlocks,
         vectors: page.vectors,
         images,
-        tables,
+        tables: this.tableMetadata(page),
       };
     });
 

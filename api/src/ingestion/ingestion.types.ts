@@ -29,6 +29,9 @@ export type TextLine = {
 };
 
 export interface ExtractedTable {
+  summary?: string;
+  // Each suggestion matches a column. Null leaves its original heading alone.
+  suggestedHeaders?: (string | null)[];
   extractionMethod: 'structured' | 'geometric';
   rows: string[][];
   bounds: Rect | null;

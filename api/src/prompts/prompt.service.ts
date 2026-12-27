@@ -15,6 +15,7 @@ type Prompt = Readonly<z.infer<typeof promptSchema>>;
 export class PromptService {
   private readonly prompts = {
     'image-analysis': this.load('image-analysis.yml'),
+    'table-summary': this.load('table-summary.yml'),
   };
 
   /**

@@ -1,8 +1,23 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../database/prisma.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
 
 @Injectable()
 export class DocumentPageRepository {
+  constructor(private readonly db: PrismaService) {}
+
+  /**
+   * Save table summaries only if a newer extraction hasn't replaced this page.
+   * @param pageId ID assigned when the PDF was extracted.
+   * @param tables Original table positions with summaries and any suggested headings.
+   */
+  saveTableAnalysis(pageId: string, tables: Prisma.InputJsonArray) {
+    return this.db.documentPage.updateMany({
+      where: { id: pageId },
+      data: { tables },
+    });
+  }
+
   /**
    * Save the full page set, replacing any previous pages and their table rows.
    * @param fileId Original file ID.
