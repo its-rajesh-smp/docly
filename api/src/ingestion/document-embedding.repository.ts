@@ -21,13 +21,13 @@ export class DocumentEmbeddingRepository {
   }
 
   /**
-   * Image analysis runs after the pages are saved. Check that a newer run
+   * Image and table analysis run after the pages are saved. Check that a newer run
    * hasn't replaced them, then keep that page in place until the insert finishes.
    * @param pageId First page ID assigned by the original transaction.
-   * @param chunks Image descriptions and transcripts from that run.
+   * @param chunks Image and table chunks from that run.
    * @returns Whether these pages still belong to the current extraction.
    */
-  async insertImages(
+  async insertForCurrentPages(
     pageId: string,
     chunks: Prisma.DocumentEmbeddingCreateManyInput[],
   ) {

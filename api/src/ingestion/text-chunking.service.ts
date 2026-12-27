@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { countTokens } from 'gpt-tokenizer/encoding/cl100k_base';
 import type { ExtractedPage, TextLine } from './ingestion.types.js';
 
-const MAX_TOKENS = 800;
+export const MAX_TOKENS = 800;
 const OVERLAP = 80;
 const TARGET = MAX_TOKENS - OVERLAP;
 const tokenOptions = { disallowedSpecial: new Set<string>() };
@@ -186,21 +186,8 @@ export class TextChunkingService {
 
       while (this.tokens(current) > MAX_TOKENS) {
         const characters = Array.from(current.slice(0, 8192));
-        let low = 1;
-        let high = characters.length;
-
-        while (low < high) {
-          const middle = Math.ceil((low + high) / 2);
-          const prefix = characters.slice(0, middle).join('');
-
-          if (this.tokens(prefix) <= TARGET) {
-            low = middle;
-          } else {
-            high = middle - 1;
-          }
-        }
-
-        const prefix = characters.slice(0, low).join('');
+        const length = this.fittingLength(characters, 0, TARGET);
+        const prefix = characters.slice(0, length).join('');
         const space = prefix.lastIndexOf(' ');
         const end = space > prefix.length / 2 ? space : prefix.length;
 
@@ -259,10 +246,34 @@ export class TextChunkingService {
   }
 
   /**
+   * Find a split that fits the token budget without cutting a Unicode character in half.
+   * @param characters Text split into Unicode code points.
+   * @param offset First character still to include.
+   * @param budget Tokens available for this part.
+   */
+  fittingLength(characters: string[], offset: number, budget: number) {
+    let low = 1;
+    let high = Math.min(8192, characters.length - offset);
+
+    while (low < high) {
+      const middle = Math.ceil((low + high) / 2);
+      const candidate = characters.slice(offset, offset + middle).join('');
+
+      if (this.tokens(candidate) <= budget) {
+        low = middle;
+      } else {
+        high = middle - 1;
+      }
+    }
+
+    return low;
+  }
+
+  /**
    * Estimate size locally so chunking never needs a network request.
    * @param text PDF text, including any literal tokenizer control strings.
    */
-  private tokens(text: string) {
+  tokens(text: string) {
     return countTokens(text, tokenOptions);
   }
 }

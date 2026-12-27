@@ -8,6 +8,7 @@ import type { ExtractedPage, ExtractedTable } from './ingestion.types.js';
 
 const tableAnalysisSchema = z.object({
   summary: z.string().trim().min(1),
+  hasHeader: z.boolean(),
   suggestedHeaders: z.array(z.string().trim().nullable()),
 });
 
@@ -58,6 +59,7 @@ export class TableAnalysisService {
           });
 
           table.summary = output.summary;
+          table.hasHeader = output.hasHeader;
 
           // A missing entry could shift every suggestion into the wrong column.
           const suggestions = output.suggestedHeaders.map(

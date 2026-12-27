@@ -10,6 +10,7 @@ import type { ExtractedPage } from './ingestion.types.js';
 import { ImageProcessingService } from './image-processing.service.js';
 import { ImageChunkingService } from './image-chunking.service.js';
 import { TableAnalysisService } from './table-analysis.service.js';
+import { TableChunkingService } from './table-chunking.service.js';
 import { VectorImageService } from './vector-image.service.js';
 import { extractTables } from './utils/ingestion.util.js';
 
@@ -26,10 +27,11 @@ export class IngestionService {
     private readonly documentEmbeddings: DocumentEmbeddingService,
     private readonly imageChunking: ImageChunkingService,
     private readonly tableAnalysis: TableAnalysisService,
+    private readonly tableChunking: TableChunkingService,
   ) {}
 
   /**
-   * Save the PDF, embed text and image descriptions, then summarize the tables.
+   * Save the PDF, analyze its images and tables, then embed all three content types.
    * This keeps network calls to Gemini outside the database transaction.
    * @param fileId Original file ID.
    * @param key Verified PDF object key.
@@ -62,25 +64,26 @@ export class IngestionService {
       { timeout: 30000 },
     );
 
-    const records: { id: string; content: string }[] = [...textRecords];
     const firstPageId = pageIds[0];
 
-    if (images.length && firstPageId) {
-      const analyzed = await this.documentImages.analyze(fileId, pages);
-      const imageChunks = this.imageChunking.chunk(pages, analyzed);
-      const imageRecords = await this.documentEmbeddings.saveImages(
-        fileId,
-        firstPageId,
-        imageChunks,
-        textRecords.length,
-      );
+    if (!firstPageId) return;
 
-      records.push(...imageRecords);
-    }
-
-    await this.documentEmbeddings.generate(records);
+    const analyzed = images.length
+      ? await this.documentImages.analyze(fileId, pages)
+      : [];
 
     await this.tableAnalysis.analyze(pages, pageIds);
+
+    const imageChunks = this.imageChunking.chunk(pages, analyzed);
+    const tableChunks = this.tableChunking.chunk(pages);
+    const additional = await this.documentEmbeddings.saveImagesAndTables(
+      fileId,
+      firstPageId,
+      { images: imageChunks, tables: tableChunks },
+      textRecords.length,
+    );
+
+    await this.documentEmbeddings.generate([...textRecords, ...additional]);
   }
 
   /**

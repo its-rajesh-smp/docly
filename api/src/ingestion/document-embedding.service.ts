@@ -5,6 +5,7 @@ import type { Prisma } from '../generated/prisma/client.js';
 import { LlmService } from '../llm/llm.service.js';
 import { DocumentEmbeddingRepository } from './document-embedding.repository.js';
 import type { ImageChunk } from './image-chunking.service.js';
+import type { TableChunk } from './table-chunking.service.js';
 import type { TextChunk } from './text-chunking.service.js';
 
 const DIMENSIONS = 768;
@@ -45,30 +46,40 @@ export class DocumentEmbeddingService {
   }
 
   /**
-   * Append image chunks after the file's text chunks so their indices stay unique.
-   * @param fileId PDF that owns the images.
+   * Append image and table chunks after the text so each index is unique within the file.
+   * @param fileId PDF that owns the chunks.
    * @param pageId First saved page ID for this extraction.
-   * @param chunks Descriptions and transcripts ready for embedding.
+   * @param chunks Image descriptions and table rows ready for embedding.
    * @param startIndex Next free chunk index in this file.
    * @returns Saved records, or an empty list if the file was reprocessed.
    */
-  async saveImages(
+  async saveImagesAndTables(
     fileId: string,
     pageId: string,
-    chunks: ImageChunk[],
+    chunks: { images: ImageChunk[]; tables: TableChunk[] },
     startIndex: number,
   ) {
-    if (!chunks.length) return [];
+    const additional = [
+      ...chunks.images.map((chunk) => ({
+        ...chunk,
+        chunkType: 'IMAGE' as const,
+      })),
+      ...chunks.tables.map((chunk) => ({
+        ...chunk,
+        chunkType: 'TABLE' as const,
+      })),
+    ];
 
-    const records = chunks.map((chunk, index) => ({
+    if (!additional.length) return [];
+
+    const records = additional.map((chunk, index) => ({
       ...chunk,
       id: randomUUID(),
       fileId,
       chunkIndex: startIndex + index,
-      chunkType: 'IMAGE' as const,
     }));
 
-    const saved = await this.repository.insertImages(pageId, records);
+    const saved = await this.repository.insertForCurrentPages(pageId, records);
 
     return saved ? records : [];
   }
