@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
+import { DocumentEmbeddingService } from './document-embedding.service.js';
+import { TextChunkingService } from './text-chunking.service.js';
 import { DocumentImageService } from './document-image.service.js';
 import { DocumentPageService } from './document-page.service.js';
 import { DocumentTableRowService } from './document-table-row.service.js';
@@ -18,10 +20,12 @@ export class IngestionService {
     private readonly documentImages: DocumentImageService,
     private readonly tableRows: DocumentTableRowService,
     private readonly vectorImages: VectorImageService,
+    private readonly textChunking: TextChunkingService,
+    private readonly documentEmbeddings: DocumentEmbeddingService,
   ) {}
 
   /**
-   * Save the extracted PDF before asking Gemini to analyze its images.
+   * Save the extracted PDF and chunks before Gemini analyzes images and embeds text.
    * This keeps network calls to Gemini outside the database transaction.
    * @param fileId Original file ID.
    * @param key Verified PDF object key.
@@ -29,9 +33,10 @@ export class IngestionService {
    * @throws If storage fails or the database transaction rolls back.
    */
   async store(fileId: string, key: string, pages: ExtractedPage[]) {
+    const chunks = this.textChunking.chunk(pages);
     const images = await this.documentImages.upload(fileId, key, pages);
 
-    await this.db.$transaction(
+    const records = await this.db.$transaction(
       async (tx) => {
         const stored = await this.documentPages.deleteExistingAndCreate(
           fileId,
@@ -41,6 +46,8 @@ export class IngestionService {
 
         await this.documentImages.sync(fileId, images, tx);
         await this.tableRows.save(stored, tx);
+
+        return this.documentEmbeddings.saveText(fileId, chunks, tx);
       },
       { timeout: 30000 },
     );
@@ -48,6 +55,8 @@ export class IngestionService {
     if (images.length) {
       await this.documentImages.analyze(fileId, pages);
     }
+
+    await this.documentEmbeddings.generate(records);
   }
 
   /**

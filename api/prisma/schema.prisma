@@ -76,11 +76,37 @@ model DocumentPage {
   images     Json   @db.JsonB
   tables     Json   @db.JsonB
 
-  file      File               @relation(fields: [fileId], references: [id], onDelete: Cascade)
-  tableRows DocumentTableRow[]
+  file       File                @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  tableRows  DocumentTableRow[]
+  embeddings DocumentEmbedding[]
 
   @@unique([fileId, pageNumber])
   @@map("document_pages")
+}
+
+enum ChunkType {
+  TEXT
+  TABLE
+  IMAGE
+}
+
+model DocumentEmbedding {
+  id         String                      @id @default(uuid()) @db.Uuid
+  fileId     String                      @map("file_id") @db.Uuid
+  pageNumber Int                         @map("page_number")
+  chunkIndex Int                         @map("chunk_index")
+  chunkType  ChunkType                   @map("chunk_type")
+  content    String
+  tokenCount Int                         @map("token_count")
+  metadata   Json                        @db.JsonB
+  model      String?
+  embedding  Unsupported("vector(768)")?
+
+  page DocumentPage @relation(fields: [fileId, pageNumber], references: [fileId, pageNumber], onDelete: Cascade)
+
+  @@unique([fileId, chunkIndex])
+  @@index([fileId, pageNumber])
+  @@map("document_embeddings")
 }
 
 model DocumentImage {
