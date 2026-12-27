@@ -6,6 +6,7 @@ import { RequestError } from "@/components/ui/RequestError"
 interface Props {
   url: string
   label: string
+  summary: string | null
   width: number
   height: number
   refresh: () => void
@@ -15,6 +16,7 @@ interface Props {
 export function PreviewImage({
   url,
   label,
+  summary,
   width,
   height,
   refresh,
@@ -28,7 +30,7 @@ export function PreviewImage({
   }
 
   return (
-    <div className="mt-2 min-h-32">
+    <figure className="mt-2 min-h-32">
       {failed ? (
         <RequestError
           error={new Error("Could not load this image.")}
@@ -77,6 +79,14 @@ export function PreviewImage({
           </Dialog.Portal>
         </Dialog.Root>
       )}
-    </div>
+      {summary && (
+        <figcaption className="mt-3 mb-4 text-sm leading-6 wrap-anywhere">
+          <span className="block text-xs font-medium text-muted-foreground">
+            Image summary
+          </span>
+          {summary}
+        </figcaption>
+      )}
+    </figure>
   )
 }

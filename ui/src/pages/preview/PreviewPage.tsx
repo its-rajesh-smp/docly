@@ -22,7 +22,13 @@ interface Preview {
   pages: {
     pageNumber: number
     text: string
-    images: { hash: string; url: string; width: number; height: number }[]
+    images: {
+      hash: string
+      url: string
+      width: number
+      height: number
+      summary: string | null
+    }[]
     tables: string[][][]
   }[]
 }

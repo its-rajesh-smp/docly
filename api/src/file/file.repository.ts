@@ -39,13 +39,19 @@ export class FileRepository {
   }
 
   /**
-   * Load the stored assets used to sign image previews once per digest.
+   * Load each image and its saved analysis once for the file preview.
    * @param fileId ID of the verified PDF owned by the caller.
    */
   previewImages(fileId: string) {
     return this.db.documentImage.findMany({
       where: { fileId },
-      select: { hash: true, width: true, height: true, s3Key: true },
+      select: {
+        hash: true,
+        width: true,
+        height: true,
+        s3Key: true,
+        analysis: true,
+      },
     });
   }
 

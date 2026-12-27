@@ -6,6 +6,7 @@ import {
 import { v4 as uuidv4 } from 'uuid';
 import { FolderService } from '../folder/folder.service.js';
 import { IngestionService } from '../ingestion/ingestion.service.js';
+import { imageAnalysisSchema } from '../ingestion/ingestion.types.js';
 import { S3Service } from '../storage/s3.service.js';
 import type { UploadFileDto } from './file.dto.js';
 import { FileRepository } from './file.repository.js';
@@ -140,7 +141,7 @@ export class FileService {
   }
 
   /**
-   * Sign each stored image once, including images placed on multiple pages.
+   * Share one signed URL and summary across all pages that use the same image.
    * @param fileId ID of the verified PDF owned by the caller.
    * @returns Preview images indexed by their SHA-256 digest.
    */
@@ -148,10 +149,12 @@ export class FileService {
     const assets = await this.repository.previewImages(fileId);
 
     const signed = await Promise.all(
-      assets.map(async ({ s3Key, ...image }) => {
+      assets.map(async ({ s3Key, analysis, ...image }) => {
         const { url } = await this.s3.preview(s3Key);
+        const summary =
+          imageAnalysisSchema.safeParse(analysis).data?.summary ?? null;
 
-        return { ...image, url };
+        return { ...image, url, summary };
       }),
     );
 

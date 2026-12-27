@@ -101,7 +101,7 @@ export class DocumentImageService {
           role: 'user',
           content: [
             { type: 'text', text: prompt.user },
-            { type: 'image', image: pngBase64, mediaType: 'image/png' },
+            { type: 'file', data: pngBase64, mediaType: 'image/png' },
           ],
         },
       ],

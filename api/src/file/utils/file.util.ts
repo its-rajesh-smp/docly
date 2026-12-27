@@ -7,6 +7,7 @@ export interface SignedPreviewImage {
   width: number;
   height: number;
   url: string;
+  summary: string | null;
 }
 
 /**
