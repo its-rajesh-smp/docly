@@ -32,7 +32,14 @@ export class DocumentPageService {
       );
 
       const tables = page.tables.map(
-        ({ bounds, columnBoundaries, rowBoundaries, cellBounds }) => ({
+        ({
+          extractionMethod,
+          bounds,
+          columnBoundaries,
+          rowBoundaries,
+          cellBounds,
+        }) => ({
+          extractionMethod,
           bounds,
           columnBoundaries,
           rowBoundaries,

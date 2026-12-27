@@ -15,9 +15,10 @@ export type TextLine = {
 };
 
 export interface ExtractedTable {
+  extractionMethod: 'structured' | 'geometric';
   rows: string[][];
   bounds: Rect | null;
-  // Raw grid edges include empty tracks removed from rows.
+  // Tagged tables have text bounds but no grid edges.
   columnBoundaries: number[];
   rowBoundaries: number[];
   // Same indices as rows. Null means the cell extent could not be resolved.
