@@ -26,9 +26,24 @@ export class TextChunkingService {
   });
 
   /**
-   * Keep each chunk on one page so a search result points to the right PDF page.
+   * Split PDF text into chunks locally. Start fresh on each page so a search
+   * result points to one page, even when a paragraph continues on the next.
+   *
+   * 1. Join wrapped lines into paragraphs. Start a new paragraph at a blank
+   *    line, a new MuPDF text block, or a table. Skip lines whose center
+   *    falls inside a detected table.
+   * 2. Group whole paragraphs, aiming for 720 tokens of new text per chunk.
+   *    Keep a single paragraph intact if it fits within 800 tokens.
+   * 3. Split longer paragraphs at sentence boundaries. If a sentence is still
+   *    too long, split at a space or, as a last resort, between characters.
+   * 4. When space allows, prepend up to 80 tokens of whole words from the
+   *    previous chunk's last paragraph. The 800-token limit includes overlap.
+   *
+   * Token counts use the local cl100k_base tokenizer and may differ from Gemini's.
+   *
    * @param pages Extracted pages in reading order.
-   * @returns Text chunks in file order, with references to the original text blocks.
+   * @returns Chunks in file order with page numbers, source block indices,
+   * total token counts and overlap token counts.
    */
   chunk(pages: ExtractedPage[]): TextChunk[] {
     return pages.flatMap((page) => {
