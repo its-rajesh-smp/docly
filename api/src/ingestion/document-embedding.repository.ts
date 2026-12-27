@@ -21,6 +21,30 @@ export class DocumentEmbeddingRepository {
   }
 
   /**
+   * Image analysis runs after the pages are saved. Check that a newer run
+   * hasn't replaced them, then keep that page in place until the insert finishes.
+   * @param pageId First page ID assigned by the original transaction.
+   * @param chunks Image descriptions and transcripts from that run.
+   * @returns Whether these pages still belong to the current extraction.
+   */
+  async insertImages(
+    pageId: string,
+    chunks: Prisma.DocumentEmbeddingCreateManyInput[],
+  ) {
+    return this.db.$transaction(async (tx) => {
+      const pages = await tx.$queryRaw<{ id: string }[]>`
+        SELECT id FROM document_pages WHERE id = ${pageId}::uuid FOR KEY SHARE
+      `;
+
+      if (!pages.length) return false;
+
+      await this.insert(chunks, tx);
+
+      return true;
+    });
+  }
+
+  /**
    * Save one batch of vectors. IDs from an older run cannot update newer chunks.
    * @param model Gemini model used to generate these vectors.
    * @param rows Chunk IDs paired with validated vectors.

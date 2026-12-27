@@ -13,6 +13,7 @@ import { DocumentPageService } from './document-page.service.js';
 import { DocumentTableRowRepository } from './document-table-row.repository.js';
 import { DocumentTableRowService } from './document-table-row.service.js';
 import { ImageProcessingService } from './image-processing.service.js';
+import { ImageChunkingService } from './image-chunking.service.js';
 import { IngestionService } from './ingestion.service.js';
 import { VectorImageService } from './vector-image.service.js';
 
@@ -29,6 +30,7 @@ import { VectorImageService } from './vector-image.service.js';
     DocumentTableRowRepository,
     DocumentTableRowService,
     ImageProcessingService,
+    ImageChunkingService,
     VectorImageService,
     IngestionService,
   ],

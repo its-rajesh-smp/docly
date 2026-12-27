@@ -46,33 +46,62 @@ export class TextChunkingService {
    * total token counts and overlap token counts.
    */
   chunk(pages: ExtractedPage[]): TextChunk[] {
-    return pages.flatMap((page) => {
-      const chunks: TextChunk[] = [];
-      let group: Paragraph[] = [];
-      let previous: Paragraph[] = [];
-      let size = 0;
+    return pages.flatMap((page) =>
+      this.groupParagraphs(page.pageNumber, this.paragraphs(page)),
+    );
+  }
 
-      for (const paragraph of this.paragraphs(page)) {
-        const tokens = this.tokens(paragraph.text);
+  /**
+   * Keep a summary and transcript together unless they exceed the text limit.
+   * @param content Text describing one image, including any readable words.
+   * @param pageNumber First page where the image appears.
+   * @returns Text parts with token counts and overlap, without PDF text block references.
+   */
+  chunkContent(content: string, pageNumber: number) {
+    const parts = this.splitLongParagraph(content).map((text, blockIndex) => ({
+      text,
+      blockIndex,
+    }));
 
-        // Leave room for a blank line between paragraphs.
-        if (group.length && size + 2 + tokens > TARGET) {
-          chunks.push(this.buildChunk(page.pageNumber, group, previous));
-          previous = group;
-          group = [];
-          size = 0;
-        }
+    return this.groupParagraphs(pageNumber, parts).map((chunk) => ({
+      pageNumber,
+      content: chunk.content,
+      tokenCount: chunk.tokenCount,
+      overlapTokens: chunk.metadata.overlapTokens,
+    }));
+  }
 
-        group.push(paragraph);
-        size += tokens + 2;
+  /**
+   * Combine paragraphs within the token budget and overlap adjacent chunks.
+   * @param pageNumber Page to cite for this content.
+   * @param paragraphs Paragraphs already split to fit the maximum chunk size.
+   */
+  private groupParagraphs(pageNumber: number, paragraphs: Paragraph[]) {
+    const chunks: TextChunk[] = [];
+    let group: Paragraph[] = [];
+    let previous: Paragraph[] = [];
+    let size = 0;
+
+    for (const paragraph of paragraphs) {
+      const tokens = this.tokens(paragraph.text);
+
+      // Leave room for a blank line between paragraphs.
+      if (group.length && size + 2 + tokens > TARGET) {
+        chunks.push(this.buildChunk(pageNumber, group, previous));
+        previous = group;
+        group = [];
+        size = 0;
       }
 
-      if (group.length) {
-        chunks.push(this.buildChunk(page.pageNumber, group, previous));
-      }
+      group.push(paragraph);
+      size += tokens + 2;
+    }
 
-      return chunks;
-    });
+    if (group.length) {
+      chunks.push(this.buildChunk(pageNumber, group, previous));
+    }
+
+    return chunks;
   }
 
   /**

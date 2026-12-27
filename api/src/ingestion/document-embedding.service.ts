@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import type { Prisma } from '../generated/prisma/client.js';
 import { LlmService } from '../llm/llm.service.js';
 import { DocumentEmbeddingRepository } from './document-embedding.repository.js';
+import type { ImageChunk } from './image-chunking.service.js';
 import type { TextChunk } from './text-chunking.service.js';
 
 const DIMENSIONS = 768;
@@ -41,6 +42,35 @@ export class DocumentEmbeddingService {
     await this.repository.insert(records, tx);
 
     return records;
+  }
+
+  /**
+   * Append image chunks after the file's text chunks so their indices stay unique.
+   * @param fileId PDF that owns the images.
+   * @param pageId First saved page ID for this extraction.
+   * @param chunks Descriptions and transcripts ready for embedding.
+   * @param startIndex Next free chunk index in this file.
+   * @returns Saved records, or an empty list if the file was reprocessed.
+   */
+  async saveImages(
+    fileId: string,
+    pageId: string,
+    chunks: ImageChunk[],
+    startIndex: number,
+  ) {
+    if (!chunks.length) return [];
+
+    const records = chunks.map((chunk, index) => ({
+      ...chunk,
+      id: randomUUID(),
+      fileId,
+      chunkIndex: startIndex + index,
+      chunkType: 'IMAGE' as const,
+    }));
+
+    const saved = await this.repository.insertImages(pageId, records);
+
+    return saved ? records : [];
   }
 
   /**

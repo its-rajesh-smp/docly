@@ -8,6 +8,7 @@ import { DocumentTableRowService } from './document-table-row.service.js';
 import mupdf, { type Page, type Pixmap, type StructuredText } from 'mupdf';
 import type { ExtractedPage } from './ingestion.types.js';
 import { ImageProcessingService } from './image-processing.service.js';
+import { ImageChunkingService } from './image-chunking.service.js';
 import { VectorImageService } from './vector-image.service.js';
 import { extractTables } from './utils/ingestion.util.js';
 
@@ -22,10 +23,11 @@ export class IngestionService {
     private readonly vectorImages: VectorImageService,
     private readonly textChunking: TextChunkingService,
     private readonly documentEmbeddings: DocumentEmbeddingService,
+    private readonly imageChunking: ImageChunkingService,
   ) {}
 
   /**
-   * Save the extracted PDF and chunks before Gemini analyzes images and embeds text.
+   * Save the PDF and its text, then add image descriptions before embedding both.
    * This keeps network calls to Gemini outside the database transaction.
    * @param fileId Original file ID.
    * @param key Verified PDF object key.
@@ -36,7 +38,7 @@ export class IngestionService {
     const chunks = this.textChunking.chunk(pages);
     const images = await this.documentImages.upload(fileId, key, pages);
 
-    const records = await this.db.$transaction(
+    const { textRecords, firstPageId } = await this.db.$transaction(
       async (tx) => {
         const stored = await this.documentPages.deleteExistingAndCreate(
           fileId,
@@ -47,13 +49,30 @@ export class IngestionService {
         await this.documentImages.sync(fileId, images, tx);
         await this.tableRows.save(stored, tx);
 
-        return this.documentEmbeddings.saveText(fileId, chunks, tx);
+        const textRecords = await this.documentEmbeddings.saveText(
+          fileId,
+          chunks,
+          tx,
+        );
+
+        return { textRecords, firstPageId: stored[0]?.pageId };
       },
       { timeout: 30000 },
     );
 
-    if (images.length) {
-      await this.documentImages.analyze(fileId, pages);
+    const records: { id: string; content: string }[] = [...textRecords];
+
+    if (images.length && firstPageId) {
+      const analyzed = await this.documentImages.analyze(fileId, pages);
+      const imageChunks = this.imageChunking.chunk(pages, analyzed);
+      const imageRecords = await this.documentEmbeddings.saveImages(
+        fileId,
+        firstPageId,
+        imageChunks,
+        textRecords.length,
+      );
+
+      records.push(...imageRecords);
     }
 
     await this.documentEmbeddings.generate(records);

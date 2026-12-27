@@ -8,6 +8,12 @@ export const imageAnalysisSchema = z.object({
 
 export type ImageAnalysis = z.infer<typeof imageAnalysisSchema>;
 
+export interface AnalyzedImage {
+  imageId: string;
+  hash: string;
+  analysis: ImageAnalysis;
+}
+
 export type TextLine = {
   text: string;
   x: number;

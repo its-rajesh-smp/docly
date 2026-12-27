@@ -7,6 +7,7 @@ import { S3Service } from '../storage/s3.service.js';
 import { DocumentImageRepository } from './document-image.repository.js';
 import {
   imageAnalysisSchema,
+  type AnalyzedImage,
   type ExtractedPage,
   type ImageAnalysis,
 } from './ingestion.types.js';
@@ -46,30 +47,32 @@ export class DocumentImageService {
    *
    * @param fileId The PDF that owns the saved images.
    * @param pages Extracted pages with the original PNGs still in memory.
+   * @returns Existing and newly generated analyses with their image IDs.
    */
   async analyze(fileId: string, pages: ExtractedPage[]) {
     const records = await this.repository.findAnalyses(fileId);
     const byHash = new Map(records.map((record) => [record.hash, record]));
+    const analyzed: AnalyzedImage[] = [];
 
     for (const [hash, image] of this.collectCandidates(pages)) {
       const record = byHash.get(hash);
       if (!record) continue;
 
-      const cached = imageAnalysisSchema.safeParse(record.analysis);
-
-      if (cached.success) {
-        image.analysis = cached.data;
-        continue;
-      }
+      const existingAnalysis = imageAnalysisSchema.safeParse(record.analysis);
 
       try {
-        const analysis = await this.analyzeImage(image.pngBase64);
+        const analysis = existingAnalysis.success
+          ? existingAnalysis.data
+          : await this.analyzeImage(image.pngBase64);
 
         if (!analysis) continue;
 
-        await this.repository.saveAnalysis(record.id, analysis);
+        if (!existingAnalysis.success) {
+          await this.repository.saveAnalysis(record.id, analysis);
+        }
 
         image.analysis = analysis;
+        analyzed.push({ imageId: record.id, hash, analysis });
       } catch (error) {
         // SDK errors can contain the request body, including the original PNG.
         const reason = error instanceof Error ? error.name : 'Unknown error';
@@ -77,6 +80,8 @@ export class DocumentImageService {
         this.logger.warn(`Image analysis failed for ${record.id} (${reason})`);
       }
     }
+
+    return analyzed;
   }
 
   /**
