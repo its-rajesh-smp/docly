@@ -11,7 +11,7 @@ export interface SignedPreviewImage {
 }
 
 /**
- * Resolve visible image placements and group ordered table rows by page.
+ * Match images, table rows and saved summaries to their positions on each page.
  * @param records Extracted page data in document order.
  * @param byHash Signed image previews indexed by their digest.
  */
@@ -19,7 +19,8 @@ export function buildPreviewPages(
   records: PreviewRecords,
   byHash: ReadonlyMap<string, SignedPreviewImage>,
 ) {
-  return records.map(({ pageNumber, text, images, tableRows }) => {
+  return records.map((page) => {
+    const { pageNumber, text, images, tableRows } = page;
     const placements = Array.isArray(images) ? images : [];
     const visible: (SignedPreviewImage & { source: 'vector' | 'embedded' })[] =
       [];
@@ -50,6 +51,19 @@ export function buildPreviewPages(
       rows.push(data.map(String));
     }
 
-    return { pageNumber, text, images: visible, tables };
+    const metadata = Array.isArray(page.tables) ? page.tables : [];
+    const tableSummaries = tables.map((_, index) => {
+      const table = metadata[index];
+
+      if (!table || typeof table !== 'object' || Array.isArray(table)) {
+        return null;
+      }
+
+      return typeof table.summary === 'string'
+        ? table.summary.trim() || null
+        : null;
+    });
+
+    return { pageNumber, text, images: visible, tables, tableSummaries };
   });
 }

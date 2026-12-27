@@ -30,6 +30,7 @@ export class FileRepository {
         pageNumber: true,
         text: true,
         images: true,
+        tables: true,
         tableRows: {
           orderBy: [{ tableIndex: 'asc' }, { rowNumber: 'asc' }],
           select: { tableIndex: true, data: true },

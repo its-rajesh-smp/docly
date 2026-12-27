@@ -31,6 +31,7 @@ interface Preview {
       summary: string | null
     }[]
     tables: string[][][]
+    tableSummaries?: (string | null)[]
   }[]
 }
 
@@ -194,33 +195,40 @@ function DocumentPreview({
                           ))}
                         {key === "tables" &&
                           item.tables.map((rows, index) => (
-                            <div
-                              key={index}
-                              className="mt-3 overflow-x-auto rounded-lg border"
-                            >
-                              <table
-                                aria-label={`Table ${index + 1} on page ${number}`}
-                                className="w-full text-left text-[13px] tabular-nums"
-                              >
-                                <tbody className="divide-y">
-                                  {rows.map((row, r) => (
-                                    <tr
-                                      key={r}
-                                      className="even:bg-sidebar hover:bg-muted"
-                                    >
-                                      {row.map((cell, c) => (
-                                        <td
-                                          key={c}
-                                          className="min-w-20 border-r px-3 py-2 align-top break-words last:border-r-0"
-                                        >
-                                          {cell}
-                                        </td>
-                                      ))}
-                                    </tr>
-                                  ))}
-                                </tbody>
-                              </table>
-                            </div>
+                            <figure key={index} className="mt-3 mb-4">
+                              <div className="overflow-x-auto rounded-lg border">
+                                <table
+                                  aria-label={`Table ${index + 1} on page ${number}`}
+                                  className="w-full text-left text-[13px] tabular-nums"
+                                >
+                                  <tbody className="divide-y">
+                                    {rows.map((row, r) => (
+                                      <tr
+                                        key={r}
+                                        className="even:bg-sidebar hover:bg-muted"
+                                      >
+                                        {row.map((cell, c) => (
+                                          <td
+                                            key={c}
+                                            className="min-w-20 border-r px-3 py-2 align-top break-words last:border-r-0"
+                                          >
+                                            {cell}
+                                          </td>
+                                        ))}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                              {item.tableSummaries?.[index] && (
+                                <figcaption className="mt-3 text-sm leading-6 wrap-anywhere">
+                                  <span className="block text-xs font-medium text-muted-foreground">
+                                    Table summary
+                                  </span>
+                                  {item.tableSummaries[index]}
+                                </figcaption>
+                              )}
+                            </figure>
                           ))}
                       </section>
                     )
