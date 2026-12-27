@@ -23,6 +23,7 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.149",
     "@aws-sdk/client-s3": "^3.1189.0",
     "@aws-sdk/s3-request-presigner": "^3.1189.0",
     "@nestjs/common": "^12.0.1",
@@ -32,6 +33,7 @@
     "@nestjs/platform-express": "^12.0.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "ai": "^7.1.20",
     "bcrypt": "^6.0.0",
     "mupdf": "1.28.6",
     "nestjs-zod": "^5.6.0",
@@ -39,6 +41,7 @@
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "uuid": "^14.0.3",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

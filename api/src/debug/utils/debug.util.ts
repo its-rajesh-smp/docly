@@ -62,7 +62,7 @@ function renderText(page: ExtractedPage) {
 }
 
 /**
- * Embed a resized copy of each unique PNG so the report stays readable offline.
+ * Embed each unique PNG and show its summary and transcript when available.
  * @param name Original PDF display name.
  * @param pages Extracted pages in source order.
  */
@@ -88,6 +88,18 @@ export function renderReport(name: string, pages: ExtractedPage[]) {
         const png = reportImage(Buffer.from(image.pngBase64, 'base64'));
 
         references.push(`[img-${image.hash}]: data:image/png;base64,${png}`);
+
+        if (image.analysis) {
+          const { summary, transcription } = image.analysis;
+
+          body.push(`**Image summary**\n\n${escapeText(summary)}`);
+
+          if (transcription.trim()) {
+            const lines = transcription.split(/\r?\n/).map(escapeText);
+
+            body.push(`**Transcription**\n\n${lines.join('  \n')}`);
+          }
+        }
       }
     }
   }

@@ -15,6 +15,14 @@ export const envSchema = z.object({
   // AWS
   AWS_BUCKET_NAME: z.string().optional(),
   AWS_REGION: z.string().optional(),
+
+  // Gemini vision
+  GEMINI_API_KEY: z.string().trim().optional(),
+  GEMINI_VISION_MODEL: z
+    .string()
+    .trim()
+    .min(1)
+    .default('gemini-3.5-flash-lite'),
 });
 
 export type Env = z.infer<typeof envSchema>;

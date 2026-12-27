@@ -1,4 +1,12 @@
 import type { Color, Rect } from 'mupdf';
+import { z } from 'zod';
+
+export const imageAnalysisSchema = z.object({
+  summary: z.string().trim().min(1),
+  transcription: z.string(),
+});
+
+export type ImageAnalysis = z.infer<typeof imageAnalysisSchema>;
 
 export type TextLine = {
   text: string;
@@ -42,6 +50,7 @@ export interface ExtractedPage {
     pngBase64: string;
     hash?: string;
     status?: 'candidate' | 'duplicate' | 'filtered';
+    analysis?: ImageAnalysis;
   }[];
   vectors: {
     bounds: Rect;

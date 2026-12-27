@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../database/database.module.js';
+import { LlmModule } from '../llm/llm.module.js';
+import { PromptModule } from '../prompts/prompt.module.js';
 import { StorageModule } from '../storage/storage.module.js';
 import { DocumentImageRepository } from './document-image.repository.js';
 import { DocumentImageService } from './document-image.service.js';
@@ -11,7 +13,7 @@ import { ImageProcessingService } from './image-processing.service.js';
 import { IngestionService } from './ingestion.service.js';
 
 @Module({
-  imports: [DatabaseModule, StorageModule],
+  imports: [DatabaseModule, StorageModule, LlmModule, PromptModule],
   providers: [
     DocumentImageRepository,
     DocumentImageService,

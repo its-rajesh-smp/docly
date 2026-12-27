@@ -19,7 +19,8 @@ export class IngestionService {
   ) {}
 
   /**
-   * Store image assets, then atomically replace the file's relational data.
+   * Save the extracted PDF before asking Gemini to analyze its images.
+   * This keeps network calls to Gemini outside the database transaction.
    * @param fileId Original file ID.
    * @param key Verified PDF object key.
    * @param pages Extracted pages with deduplicated images.
@@ -41,6 +42,10 @@ export class IngestionService {
       },
       { timeout: 30000 },
     );
+
+    if (images.length) {
+      await this.documentImages.analyze(fileId, pages);
+    }
   }
 
   /**
