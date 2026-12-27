@@ -6,6 +6,7 @@ import { DocumentTableRowService } from './document-table-row.service.js';
 import mupdf, { type Page, type Pixmap, type StructuredText } from 'mupdf';
 import type { ExtractedPage } from './ingestion.types.js';
 import { ImageProcessingService } from './image-processing.service.js';
+import { VectorImageService } from './vector-image.service.js';
 import { extractTables } from './utils/ingestion.util.js';
 
 @Injectable()
@@ -16,6 +17,7 @@ export class IngestionService {
     private readonly documentPages: DocumentPageService,
     private readonly documentImages: DocumentImageService,
     private readonly tableRows: DocumentTableRowService,
+    private readonly vectorImages: VectorImageService,
   ) {}
 
   /**
@@ -90,14 +92,14 @@ export class IngestionService {
   }
 
   /**
-   * Read text, image placements and vector bounds in page coordinates.
+   * Read the page and turn groups of vector drawings into images with their labels.
    * @param page Open MuPDF page.
    * @param pageNumber One-based page number for citations.
    */
   private extractPage(page: Page, pageNumber: number): ExtractedPage {
     // Asking mupdf to preserve images, vectors, whitespaces etc...
     const content = page.toStructuredText(
-      'preserve-images,vectors,preserve-whitespace,preserve-ligatures,preserve-spans',
+      'preserve-images,vectors,preserve-whitespace,preserve-ligatures',
     );
 
     try {
@@ -132,6 +134,7 @@ export class IngestionService {
             const pngBase64 = this.encodePng(image.toPixmap());
 
             images.push({
+              source: 'embedded',
               bounds,
               width: image.getWidth(),
               height: image.getHeight(),
@@ -167,7 +170,15 @@ export class IngestionService {
         mupdf.ColorSpace.DeviceRGB,
         false,
       );
-      result.pngBase64 = this.encodePng(pixmap);
+
+      try {
+        const drawings = this.vectorImages.extract(result, pixmap);
+
+        drawings.forEach((drawing) => images.push(drawing));
+        result.pngBase64 = Buffer.from(pixmap.asPNG()).toString('base64');
+      } finally {
+        pixmap.destroy();
+      }
 
       return result;
     } finally {

@@ -21,7 +21,8 @@ export function buildPreviewPages(
 ) {
   return records.map(({ pageNumber, text, images, tableRows }) => {
     const placements = Array.isArray(images) ? images : [];
-    const visible: SignedPreviewImage[] = [];
+    const visible: (SignedPreviewImage & { source: 'vector' | 'embedded' })[] =
+      [];
 
     for (const image of placements) {
       if (!image || typeof image !== 'object' || Array.isArray(image)) {
@@ -31,7 +32,12 @@ export function buildPreviewPages(
       if (image.status !== 'filtered' && typeof image.hash === 'string') {
         const asset = byHash.get(image.hash);
 
-        if (asset) visible.push(asset);
+        if (asset) {
+          visible.push({
+            ...asset,
+            source: image.source === 'vector' ? 'vector' : 'embedded',
+          });
+        }
       }
     }
 

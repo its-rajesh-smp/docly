@@ -23,6 +23,7 @@ interface Preview {
     pageNumber: number
     text: string
     images: {
+      source: "embedded" | "vector"
       hash: string
       url: string
       width: number

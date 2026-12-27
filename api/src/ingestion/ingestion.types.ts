@@ -44,6 +44,7 @@ export interface ExtractedPage {
   }[];
   tables: ExtractedTable[];
   images: {
+    source: 'embedded' | 'vector';
     bounds: Rect;
     width: number;
     height: number;

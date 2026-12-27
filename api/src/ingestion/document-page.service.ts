@@ -22,8 +22,9 @@ export class DocumentPageService {
   ) {
     const records = pages.map((page) => {
       const images = page.images.map(
-        ({ hash, bounds, width, height, status }) => ({
+        ({ hash, source, bounds, width, height, status }) => ({
           hash,
+          source,
           bounds,
           width,
           height,

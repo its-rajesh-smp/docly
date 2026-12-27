@@ -4,6 +4,7 @@ import { Expand, X } from "lucide-react"
 import { RequestError } from "@/components/ui/RequestError"
 
 interface Props {
+  source: "embedded" | "vector"
   url: string
   label: string
   summary: string | null
@@ -14,6 +15,7 @@ interface Props {
 }
 
 export function PreviewImage({
+  source,
   url,
   label,
   summary,
@@ -31,6 +33,11 @@ export function PreviewImage({
 
   return (
     <figure className="mt-2 min-h-32">
+      {source === "vector" && (
+        <span className="mb-2 block text-xs font-medium text-muted-foreground">
+          Vector graphic
+        </span>
+      )}
       {failed ? (
         <RequestError
           error={new Error("Could not load this image.")}

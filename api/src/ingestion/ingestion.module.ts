@@ -11,6 +11,7 @@ import { DocumentTableRowRepository } from './document-table-row.repository.js';
 import { DocumentTableRowService } from './document-table-row.service.js';
 import { ImageProcessingService } from './image-processing.service.js';
 import { IngestionService } from './ingestion.service.js';
+import { VectorImageService } from './vector-image.service.js';
 
 @Module({
   imports: [DatabaseModule, StorageModule, LlmModule, PromptModule],
@@ -22,6 +23,7 @@ import { IngestionService } from './ingestion.service.js';
     DocumentTableRowRepository,
     DocumentTableRowService,
     ImageProcessingService,
+    VectorImageService,
     IngestionService,
   ],
   exports: [IngestionService],
